@@ -273,6 +273,9 @@
             splashScreen.hidden = true;
             window.setTimeout(() => selectChapter('three', false, false), 0);
         } else if (isChapterSelectionView) {
+            const returnUrl = new URL(window.location.href);
+            returnUrl.searchParams.delete('capitulos');
+            window.history.replaceState(null, '', `${returnUrl.pathname}${returnUrl.search}${returnUrl.hash}`);
             chapterNav.hidden = true;
             storyWelcomeScreen.hidden = true;
             chapterFourCinematic.hidden = true;
