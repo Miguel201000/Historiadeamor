@@ -6,6 +6,7 @@
     const cinematic = document.getElementById('chapterFourCinematic');
     const cinematicAudio = document.getElementById('chapterFourCinematicAudio');
     const christmasAudio = document.getElementById('chapterFourChristmasAudio');
+    const wishAudio = document.getElementById('chapterFourWishAudio');
     const cinematicStatus = document.getElementById('chapterFourCinematicStatus');
     const cinematicAudioButton = document.getElementById('chapterFourCinematicAudioButton');
     const countdown = {
@@ -17,8 +18,13 @@
     const treePreview = document.getElementById('treePreview');
 
     if (!isLocalPreview && Date.now() < unlockAt) {
-        let isChristmasSongActive = false;
         let unlockInterval = null;
+        const cinematicTracks = [
+            { audio: cinematicAudio, title: 'Alegremos Corazones', startAt: 0 },
+            { audio: christmasAudio, title: 'Salvemos hoy la Navidad', startAt: 0 },
+            { audio: wishAudio, title: 'Mi deseo eres tú', startAt: 49 }
+        ];
+        let currentCinematicTrack = null;
 
         function reportAudioError(track, title, error) {
             if (cinematic.hidden) return;
@@ -31,28 +37,34 @@
         }
 
         function startCinematicTrack() {
-            const track = isChristmasSongActive ? christmasAudio : cinematicAudio;
-            const title = isChristmasSongActive
-                ? 'Salvemos hoy la Navidad'
-                : 'Alegremos Corazones';
-            track.loop = isChristmasSongActive;
-            track.play().then(() => {
+            const { audio, title } = currentCinematicTrack;
+            audio.loop = false;
+            cinematicTracks.forEach(({ audio: otherAudio }) => {
+                if (otherAudio !== audio) {
+                    otherAudio.pause();
+                    otherAudio.currentTime = 0;
+                }
+            });
+            audio.play().then(() => {
                 cinematicStatus.hidden = true;
                 cinematicAudioButton.hidden = true;
-            }).catch(error => reportAudioError(track, title, error));
+            }).catch(error => reportAudioError(audio, title, error));
         }
 
-        cinematicAudio.addEventListener('ended', () => {
-            if (isChristmasSongActive) return;
-            isChristmasSongActive = true;
-            christmasAudio.currentTime = 0;
+        function startRandomCinematicTrack() {
+            const candidates = cinematicTracks.filter(track => track !== currentCinematicTrack);
+            currentCinematicTrack = candidates[Math.floor(Math.random() * candidates.length)];
+            currentCinematicTrack.audio.currentTime = currentCinematicTrack.startAt;
             startCinematicTrack();
-        });
-        cinematicAudio.addEventListener('error', () => {
-            reportAudioError(cinematicAudio, 'Alegremos Corazones', cinematicAudio.error);
-        });
-        christmasAudio.addEventListener('error', () => {
-            reportAudioError(christmasAudio, 'Salvemos hoy la Navidad', christmasAudio.error);
+        }
+
+        cinematicTracks.forEach(({ audio, title }) => {
+            audio.addEventListener('ended', () => {
+                if (currentCinematicTrack.audio === audio) startRandomCinematicTrack();
+            });
+            audio.addEventListener('error', () => {
+                reportAudioError(audio, title, audio.error);
+            });
         });
         cinematicAudioButton.addEventListener('click', startCinematicTrack);
 
@@ -93,12 +105,11 @@
         document.addEventListener('visibilitychange', syncUnlockCountdown);
         window.addEventListener('pagehide', () => {
             if (unlockInterval !== null) window.clearInterval(unlockInterval);
-            cinematicAudio.pause();
-            christmasAudio.pause();
+            cinematicTracks.forEach(({ audio }) => audio.pause());
         }, { once: true });
         cinematic.hidden = false;
         treePreview.hidden = true;
-        startCinematicTrack();
+        startRandomCinematicTrack();
         syncUnlockCountdown();
         return;
     }
@@ -109,32 +120,77 @@
 
     const storyCreditsFilm = document.getElementById('storyCreditsFilm');
     const storyCreditsFilmRoll = document.getElementById('storyCreditsFilmRoll');
-    const storyCreditsFilmThanksStage = document.getElementById('storyCreditsFilmThanksStage');
-    const storyCreditsFilmThanks = storyCreditsFilmThanksStage.querySelector('.story-credits-film-thanks');
+    const storyCreditsFilmPause = document.getElementById('storyCreditsFilmPause');
+    const storyCreditsFilmClose = document.getElementById('storyCreditsFilmClose');
+    const storyCreditsFilmThanks = document.getElementById('storyCreditsFilmThanks');
     const storyCreditsFilmFade = storyCreditsFilm.querySelector('.story-credits-film-fade');
     let storyCreditsEndingTimeout = null;
+    let storyCreditsTrackingFrame = null;
+    let storyCreditsPaused = false;
+
+    const finishStoryCreditsRoll = () => {
+        if (!storyCreditsFilm.open || storyCreditsFilm.classList.contains('is-final-centered')) return;
+        if (storyCreditsTrackingFrame !== null) {
+            window.cancelAnimationFrame(storyCreditsTrackingFrame);
+            storyCreditsTrackingFrame = null;
+        }
+        storyCreditsFilmRoll.hidden = true;
+        storyCreditsFilmRoll.classList.remove('is-rolling');
+        storyCreditsFilmPause.hidden = true;
+        storyCreditsFilmClose.focus();
+        storyCreditsFilm.append(storyCreditsFilmThanks);
+        storyCreditsFilm.classList.add('is-final-centered');
+        storyCreditsEndingTimeout = window.setTimeout(() => {
+            storyCreditsEndingTimeout = null;
+            if (storyCreditsFilm.open) storyCreditsFilm.classList.add('is-fading');
+        }, 7500);
+    };
+    const trackStoryCreditsFinalPhrase = () => {
+        storyCreditsTrackingFrame = null;
+        if (!storyCreditsFilm.open || storyCreditsPaused || !storyCreditsFilmRoll.classList.contains('is-rolling')) return;
+        const phraseBounds = storyCreditsFilmThanks.getBoundingClientRect();
+        if (phraseBounds.top + phraseBounds.height / 2 <= window.innerHeight / 2) {
+            finishStoryCreditsRoll();
+            return;
+        }
+        storyCreditsTrackingFrame = window.requestAnimationFrame(trackStoryCreditsFinalPhrase);
+    };
 
     document.getElementById('storyCreditsPlay').addEventListener('click', () => {
         window.clearTimeout(storyCreditsEndingTimeout);
+        if (storyCreditsTrackingFrame !== null) {
+            window.cancelAnimationFrame(storyCreditsTrackingFrame);
+            storyCreditsTrackingFrame = null;
+        }
+        storyCreditsPaused = false;
+        storyCreditsFilmPause.hidden = false;
+        storyCreditsFilmPause.textContent = 'Pausar créditos ⏸';
+        storyCreditsFilmPause.setAttribute('aria-pressed', 'false');
+        storyCreditsFilmRoll.hidden = false;
+        storyCreditsFilmRoll.append(storyCreditsFilmThanks);
+        storyCreditsFilmRoll.style.animationPlayState = '';
+        storyCreditsFilm.classList.remove('is-paused');
         storyCreditsFilm.classList.remove('is-fading');
-        storyCreditsFilmThanksStage.classList.remove('is-active');
+        storyCreditsFilm.classList.remove('is-final-centered');
         storyCreditsFilmRoll.classList.remove('is-rolling');
         void storyCreditsFilm.offsetWidth;
         storyCreditsFilm.showModal();
         document.documentElement.classList.add('story-credits-film-open');
         storyCreditsFilmRoll.classList.add('is-rolling');
+        storyCreditsTrackingFrame = window.requestAnimationFrame(trackStoryCreditsFinalPhrase);
     });
-    storyCreditsFilmRoll.addEventListener('animationend', event => {
-        if (event.animationName !== 'story-credits-film-roll-up' || !storyCreditsFilm.open) return;
-        storyCreditsFilmThanksStage.classList.add('is-active');
-    });
-
-    storyCreditsFilmThanks.addEventListener('animationend', event => {
-        if (event.animationName !== 'story-credits-thanks-rise' || !storyCreditsFilm.open) return;
-        storyCreditsEndingTimeout = window.setTimeout(() => {
-            storyCreditsEndingTimeout = null;
-            if (storyCreditsFilm.open) storyCreditsFilm.classList.add('is-fading');
-        }, 5000);
+    storyCreditsFilmPause.addEventListener('click', () => {
+        storyCreditsPaused = !storyCreditsPaused;
+        storyCreditsFilmRoll.style.animationPlayState = storyCreditsPaused ? 'paused' : 'running';
+        storyCreditsFilm.classList.toggle('is-paused', storyCreditsPaused);
+        storyCreditsFilmPause.textContent = storyCreditsPaused ? 'Reanudar créditos ▶' : 'Pausar créditos ⏸';
+        storyCreditsFilmPause.setAttribute('aria-pressed', String(storyCreditsPaused));
+        if (storyCreditsPaused && storyCreditsTrackingFrame !== null) {
+            window.cancelAnimationFrame(storyCreditsTrackingFrame);
+            storyCreditsTrackingFrame = null;
+        } else if (!storyCreditsPaused && storyCreditsFilmRoll.classList.contains('is-rolling')) {
+            storyCreditsTrackingFrame = window.requestAnimationFrame(trackStoryCreditsFinalPhrase);
+        }
     });
     storyCreditsFilmFade.addEventListener('animationend', event => {
         if (event.animationName !== 'story-credits-film-fade-dark' || !storyCreditsFilm.open) return;
@@ -143,9 +199,19 @@
     storyCreditsFilm.addEventListener('close', () => {
         window.clearTimeout(storyCreditsEndingTimeout);
         storyCreditsEndingTimeout = null;
+        if (storyCreditsTrackingFrame !== null) {
+            window.cancelAnimationFrame(storyCreditsTrackingFrame);
+            storyCreditsTrackingFrame = null;
+        }
+        storyCreditsPaused = false;
+        storyCreditsFilmPause.hidden = false;
+        storyCreditsFilmPause.textContent = 'Pausar créditos ⏸';
+        storyCreditsFilmPause.setAttribute('aria-pressed', 'false');
+        storyCreditsFilmRoll.style.animationPlayState = '';
+        storyCreditsFilm.classList.remove('is-paused');
         document.documentElement.classList.remove('story-credits-film-open');
     });
-    document.getElementById('storyCreditsFilmClose').addEventListener('click', () => {
+    storyCreditsFilmClose.addEventListener('click', () => {
         storyCreditsFilm.close();
     });
     storyCreditsFilm.addEventListener('keydown', event => {
@@ -379,111 +445,281 @@
     yearPhotoMemoryShuffle.addEventListener('click', shuffleYearPhotoMemory);
     shuffleYearPhotoMemory();
 
-    const yearPhotoPuzzleBoard = document.getElementById('yearPhotoPuzzleBoard');
-    const yearPhotoPuzzleMoves = document.getElementById('yearPhotoPuzzleMoves');
-    const yearPhotoPuzzleStatus = document.getElementById('yearPhotoPuzzleStatus');
-    const yearPhotoPuzzleShuffle = document.getElementById('yearPhotoPuzzleShuffle');
-    const yearPhotoPuzzleImage = 'Imagenes3meses/WhatsApp%20Image%202026-11-10%20at%207.30.03%20PM%20(4).jpeg';
-    const solvedYearPhotoPuzzle = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-    let yearPhotoPuzzleState = [...solvedYearPhotoPuzzle];
-    let yearPhotoPuzzleMoveCount = 0;
-    let isYearPhotoPuzzleSolved = false;
+    const yearMoviePosterForm = document.getElementById('yearMoviePosterForm');
+    const yearMoviePosterTitleInput = document.getElementById('yearMoviePosterTitleInput');
+    const yearMoviePosterCastInput = document.getElementById('yearMoviePosterCastInput');
+    const yearMoviePosterScene = document.getElementById('yearMoviePosterScene');
+    const yearMoviePosterMood = document.getElementById('yearMoviePosterMood');
+    const yearMoviePosterSymbol = document.getElementById('yearMoviePosterSymbol');
+    const yearMoviePosterDedicationInput = document.getElementById('yearMoviePosterDedicationInput');
+    const yearMoviePosterFooterInput = document.getElementById('yearMoviePosterFooterInput');
+    const yearMoviePosterDownload = document.getElementById('yearMoviePosterDownload');
+    const yearMoviePoster = document.getElementById('yearMoviePoster');
+    const yearMoviePosterTitle = document.getElementById('yearMoviePosterTitle');
+    const yearMoviePosterCredit = document.getElementById('yearMoviePosterCredit');
+    const yearMoviePosterCaption = document.getElementById('yearMoviePosterCaption');
+    const yearMoviePosterMoodLabel = document.getElementById('yearMoviePosterMoodLabel');
+    const yearMoviePosterEmblem = document.getElementById('yearMoviePosterEmblem');
+    const yearMoviePosterDedication = document.getElementById('yearMoviePosterDedication');
+    const yearMoviePosterFooter = document.getElementById('yearMoviePosterFooter');
+    const yearMoviePosterStatus = document.getElementById('yearMoviePosterStatus');
+    const yearMoviePosterScenes = {
+        forest: {
+            className: 'is-forest',
+            caption: 'Un paseo bajo la nieve, luces en el cielo y mi mano encontrando la tuya.',
+            colors: ['#102b29', '#315c4d', '#122923']
+        },
+        city: {
+            className: 'is-city',
+            caption: 'La ciudad brilla, la música nos encuentra y cualquier calle se vuelve nuestra.',
+            colors: ['#101831', '#38315b', '#1c2136']
+        },
+        cabin: {
+            className: 'is-cabin',
+            caption: 'Una cabaña calentita, risas sin prisa y todo el invierno afuera.',
+            colors: ['#5b372a', '#352d3b', '#202e30']
+        },
+        market: {
+            className: 'is-market',
+            caption: 'Entre puestos iluminados, encontramos nuestro rincón favorito para compartir.',
+            colors: ['#273c34', '#763f48', '#30253a']
+        }
+    };
+    const yearMoviePosterMoods = {
+        romantic: {
+            className: 'mood-romantic',
+            label: 'UNA HISTORIA ROMÁNTICA',
+            accent: '#ffc2d2'
+        },
+        adventure: {
+            className: 'mood-adventure',
+            label: 'AVENTURA NAVIDEÑA',
+            accent: '#ffe28a'
+        },
+        cozy: {
+            className: 'mood-cozy',
+            label: 'UNA HISTORIA ACOGEDORA',
+            accent: '#bce7e5'
+        }
+    };
+    const yearMoviePosterSymbols = {
+        heart: '♥',
+        star: '✦',
+        snowflake: '❄',
+        bell: '🔔'
+    };
 
-    yearPhotoPuzzleBoard.style.setProperty('--year-puzzle-image', `url("${yearPhotoPuzzleImage}")`);
-
-    function getYearPhotoPuzzleNeighbors(position) {
-        const row = Math.floor(position / 3);
-        const column = position % 3;
-        const neighbors = [];
-        if (row > 0) neighbors.push(position - 3);
-        if (row < 2) neighbors.push(position + 3);
-        if (column > 0) neighbors.push(position - 1);
-        if (column < 2) neighbors.push(position + 1);
-        return neighbors;
-    }
-
-    function renderYearPhotoPuzzle() {
-        yearPhotoPuzzleBoard.replaceChildren();
-        const emptyPosition = yearPhotoPuzzleState.indexOf(0);
-
-        yearPhotoPuzzleState.forEach((tileValue, position) => {
-            if (tileValue === 0) {
-                const emptySpace = document.createElement('span');
-                emptySpace.className = 'year-photo-puzzle-empty';
-                emptySpace.dataset.position = String(position);
-                emptySpace.setAttribute('role', 'img');
-                emptySpace.setAttribute('aria-label', 'Espacio vacío');
-                yearPhotoPuzzleBoard.append(emptySpace);
-                return;
-            }
-
-            const tile = document.createElement('button');
-            const imagePosition = tileValue - 1;
-            tile.type = 'button';
-            tile.className = 'year-photo-puzzle-tile';
-            tile.dataset.position = String(position);
-            tile.dataset.value = String(tileValue);
-            tile.style.backgroundPosition = `${(imagePosition % 3) * 50}% ${Math.floor(imagePosition / 3) * 50}%`;
-            tile.setAttribute('aria-label', `Pieza ${tileValue} del rompecabezas; mueve al espacio vacío`);
-            tile.disabled = isYearPhotoPuzzleSolved;
-            tile.addEventListener('click', () => moveYearPhotoPuzzleTile(position));
-            yearPhotoPuzzleBoard.append(tile);
-        });
-
-        yearPhotoPuzzleBoard.setAttribute('aria-label', `Rompecabezas deslizante. Espacio vacío en la posición ${emptyPosition + 1} de 9.`);
-    }
-
-    function moveYearPhotoPuzzleTile(position) {
-        const emptyPosition = yearPhotoPuzzleState.indexOf(0);
-        const rowDistance = Math.abs(Math.floor(position / 3) - Math.floor(emptyPosition / 3));
-        const columnDistance = Math.abs((position % 3) - (emptyPosition % 3));
-        if (isYearPhotoPuzzleSolved || rowDistance + columnDistance !== 1) {
-            if (!isYearPhotoPuzzleSolved) yearPhotoPuzzleStatus.textContent = 'Solo se puede mover una pieza junto al espacio vacío.';
+    yearMoviePosterForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const title = yearMoviePosterTitleInput.value.trim();
+        if (!title) {
+            yearMoviePosterStatus.textContent = 'Escribe un título para nuestra película antes de crear el póster.';
+            yearMoviePosterTitleInput.focus();
+            return;
+        }
+        const cast = yearMoviePosterCastInput.value.trim();
+        if (!cast) {
+            yearMoviePosterStatus.textContent = 'Escribe quiénes protagonizan nuestra película.';
+            yearMoviePosterCastInput.focus();
             return;
         }
 
-        const movedTileValue = yearPhotoPuzzleState[position];
-        [yearPhotoPuzzleState[position], yearPhotoPuzzleState[emptyPosition]] = [yearPhotoPuzzleState[emptyPosition], yearPhotoPuzzleState[position]];
-        yearPhotoPuzzleMoveCount += 1;
-        yearPhotoPuzzleMoves.textContent = `Movimientos: ${yearPhotoPuzzleMoveCount}`;
-        isYearPhotoPuzzleSolved = yearPhotoPuzzleState.every((value, index) => value === solvedYearPhotoPuzzle[index]);
-        yearPhotoPuzzleStatus.textContent = isYearPhotoPuzzleSolved
-            ? `¡Postal reconstruida en ${yearPhotoPuzzleMoveCount} movimientos! Esta foto ya volvió a su lugar. 📸`
-            : '¡Bien! Sigue deslizando las piezas que tocan el espacio vacío.';
-        yearPhotoPuzzleBoard.classList.toggle('is-solved', isYearPhotoPuzzleSolved);
-        renderYearPhotoPuzzle();
-        const focusedTile = yearPhotoPuzzleBoard.querySelector(`[data-value="${movedTileValue}"]`);
-        if (focusedTile) focusedTile.focus();
+        const scene = yearMoviePosterScenes[yearMoviePosterScene.value];
+        const mood = yearMoviePosterMoods[yearMoviePosterMood.value];
+        const emblem = yearMoviePosterSymbols[yearMoviePosterSymbol.value];
+        yearMoviePoster.classList.remove('is-forest', 'is-city', 'is-cabin', 'is-market', 'mood-romantic', 'mood-adventure', 'mood-cozy');
+        yearMoviePoster.classList.add(scene.className, mood.className);
+        yearMoviePosterTitle.textContent = title;
+        yearMoviePosterCredit.textContent = `PROTAGONISTAS: ${cast.toLocaleUpperCase('es')}`;
+        yearMoviePosterCaption.textContent = scene.caption;
+        yearMoviePosterMoodLabel.textContent = mood.label;
+        yearMoviePosterEmblem.textContent = emblem;
+        yearMoviePosterDedication.textContent = yearMoviePosterDedicationInput.value.trim();
+        yearMoviePosterFooter.textContent = yearMoviePosterFooterInput.value.trim().toLocaleUpperCase('es');
+        yearMoviePosterStatus.textContent = `¡Póster creado! «${title}» ya tiene su propio escenario y estilo.`;
+    });
+
+    function wrapMoviePosterText(context, text, maxWidth) {
+        const words = text.trim().split(/\s+/).filter(Boolean);
+        const lines = [];
+        let line = '';
+
+        words.forEach(word => {
+            const candidate = line ? `${line} ${word}` : word;
+            if (line && context.measureText(candidate).width > maxWidth) {
+                lines.push(line);
+                line = word;
+            } else {
+                line = candidate;
+            }
+        });
+        if (line) lines.push(line);
+        return lines;
     }
 
-    function shuffleYearPhotoPuzzle() {
-        yearPhotoPuzzleState = [...solvedYearPhotoPuzzle];
-        let emptyPosition = yearPhotoPuzzleState.indexOf(0);
-        let previousEmptyPosition = -1;
+    function drawMoviePosterText(context, text, x, y, options) {
+        if (!text.trim()) return;
 
-        for (let move = 0; move < 72; move += 1) {
-            const candidates = getYearPhotoPuzzleNeighbors(emptyPosition)
-                .filter(position => position !== previousEmptyPosition);
-            const nextPosition = candidates[Math.floor(Math.random() * candidates.length)];
-            [yearPhotoPuzzleState[emptyPosition], yearPhotoPuzzleState[nextPosition]] = [yearPhotoPuzzleState[nextPosition], yearPhotoPuzzleState[emptyPosition]];
-            previousEmptyPosition = emptyPosition;
-            emptyPosition = nextPosition;
+        let fontSize = options.fontSize;
+        let lines = [];
+        while (fontSize >= options.minimumFontSize) {
+            context.font = `${options.weight} ${fontSize}px ${options.fontFamily}`;
+            lines = wrapMoviePosterText(context, text, options.maxWidth);
+            const widestLine = Math.max(0, ...lines.map(line => context.measureText(line).width));
+            if (lines.length <= options.maxLines && widestLine <= options.maxWidth) break;
+            fontSize -= 2;
         }
 
-        if (yearPhotoPuzzleState.every((value, index) => value === solvedYearPhotoPuzzle[index])) {
-            const nextPosition = getYearPhotoPuzzleNeighbors(emptyPosition)[0];
-            [yearPhotoPuzzleState[emptyPosition], yearPhotoPuzzleState[nextPosition]] = [yearPhotoPuzzleState[nextPosition], yearPhotoPuzzleState[emptyPosition]];
+        context.font = `${options.weight} ${Math.max(fontSize, options.minimumFontSize)}px ${options.fontFamily}`;
+        const needsTruncation = lines.length > options.maxLines
+            || Math.max(0, ...lines.map(line => context.measureText(line).width)) > options.maxWidth;
+        if (lines.length > options.maxLines) lines = lines.slice(0, options.maxLines);
+        const lastLineIndex = lines.length - 1;
+        if (needsTruncation && lastLineIndex >= 0) {
+            while (lines[lastLineIndex] && context.measureText(`${lines[lastLineIndex]}…`).width > options.maxWidth) {
+                lines[lastLineIndex] = lines[lastLineIndex].slice(0, -1);
+            }
+            lines[lastLineIndex] = `${lines[lastLineIndex]}…`;
         }
-        yearPhotoPuzzleMoveCount = 0;
-        isYearPhotoPuzzleSolved = false;
-        yearPhotoPuzzleMoves.textContent = 'Movimientos: 0';
-        yearPhotoPuzzleStatus.textContent = 'Elige una pieza que toque el espacio vacío.';
-        yearPhotoPuzzleBoard.classList.remove('is-solved');
-        renderYearPhotoPuzzle();
+
+        context.fillStyle = options.color;
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        lines.forEach((line, index) => {
+            context.fillText(line, x, y + index * options.lineHeight);
+        });
     }
 
-    yearPhotoPuzzleShuffle.addEventListener('click', shuffleYearPhotoPuzzle);
-    shuffleYearPhotoPuzzle();
+    yearMoviePosterDownload.addEventListener('click', () => {
+        const currentScene = Object.values(yearMoviePosterScenes)
+            .find(scene => yearMoviePoster.classList.contains(scene.className));
+        const currentMood = Object.values(yearMoviePosterMoods)
+            .find(mood => yearMoviePoster.classList.contains(mood.className));
+        if (!currentScene || !currentMood) {
+            yearMoviePosterStatus.textContent = 'Crea el póster primero para poder descargarlo.';
+            return;
+        }
+
+        const posterCanvas = document.createElement('canvas');
+        posterCanvas.width = 900;
+        posterCanvas.height = 1200;
+        const context = posterCanvas.getContext('2d');
+        if (!context || typeof posterCanvas.toBlob !== 'function') {
+            yearMoviePosterStatus.textContent = 'Este navegador no permite preparar la descarga del póster.';
+            return;
+        }
+
+        const background = context.createLinearGradient(0, 0, posterCanvas.width, posterCanvas.height);
+        background.addColorStop(0, currentScene.colors[0]);
+        background.addColorStop(0.54, currentScene.colors[1]);
+        background.addColorStop(1, currentScene.colors[2]);
+        context.fillStyle = background;
+        context.fillRect(0, 0, posterCanvas.width, posterCanvas.height);
+
+        const glow = context.createRadialGradient(450, 790, 24, 450, 790, 540);
+        glow.addColorStop(0, `${currentMood.accent}55`);
+        glow.addColorStop(1, `${currentMood.accent}00`);
+        context.fillStyle = glow;
+        context.fillRect(0, 0, posterCanvas.width, posterCanvas.height);
+
+        context.fillStyle = 'rgba(255, 255, 255, 0.68)';
+        for (let flake = 0; flake < 110; flake += 1) {
+            const x = (flake * 173 + 41) % posterCanvas.width;
+            const y = (flake * 239 + 97) % posterCanvas.height;
+            const radius = flake % 5 === 0 ? 2.4 : 1.3;
+            context.globalAlpha = flake % 3 === 0 ? 0.85 : 0.48;
+            context.beginPath();
+            context.arc(x, y, radius, 0, Math.PI * 2);
+            context.fill();
+        }
+        context.globalAlpha = 1;
+
+        context.strokeStyle = currentMood.accent;
+        context.lineWidth = 3;
+        context.strokeRect(28, 28, 844, 1144);
+        context.strokeStyle = 'rgba(255, 242, 207, 0.45)';
+        context.lineWidth = 1;
+        context.strokeRect(40, 40, 820, 1120);
+
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.fillStyle = 'rgba(255, 242, 207, 0.9)';
+        context.font = '700 22px Arial, sans-serif';
+        context.fillText('UNA HISTORIA PARA RECORDAR', 450, 93);
+        context.fillStyle = currentMood.accent;
+        context.font = '800 24px Arial, sans-serif';
+        context.fillText(yearMoviePosterMoodLabel.textContent, 450, 157);
+        context.shadowColor = `${currentMood.accent}aa`;
+        context.shadowBlur = 28;
+        context.font = '140px Georgia, serif';
+        context.fillText(yearMoviePosterEmblem.textContent, 450, 352);
+        context.shadowBlur = 0;
+        context.fillStyle = 'rgba(255, 242, 207, 0.86)';
+        context.font = '700 20px Arial, sans-serif';
+        context.fillText(yearMoviePosterCredit.textContent, 450, 492, 760);
+
+        drawMoviePosterText(context, yearMoviePosterTitle.textContent, 450, 604, {
+            maxWidth: 760,
+            fontSize: 66,
+            minimumFontSize: 46,
+            lineHeight: 76,
+            maxLines: 2,
+            weight: 600,
+            fontFamily: 'Georgia, serif',
+            color: '#fff4d8'
+        });
+        drawMoviePosterText(context, yearMoviePosterCaption.textContent, 450, 795, {
+            maxWidth: 700,
+            fontSize: 30,
+            minimumFontSize: 25,
+            lineHeight: 43,
+            maxLines: 3,
+            weight: 400,
+            fontFamily: 'Arial, sans-serif',
+            color: 'rgba(255, 248, 231, 0.92)'
+        });
+        drawMoviePosterText(context, yearMoviePosterDedication.textContent, 450, 1000, {
+            maxWidth: 700,
+            fontSize: 38,
+            minimumFontSize: 30,
+            lineHeight: 48,
+            maxLines: 2,
+            weight: 600,
+            fontFamily: 'Georgia, serif',
+            color: currentMood.accent
+        });
+        context.fillStyle = 'rgba(255, 242, 207, 0.86)';
+        context.font = '700 18px Arial, sans-serif';
+        if (yearMoviePosterFooter.textContent) {
+            context.fillText(yearMoviePosterFooter.textContent, 450, 1125, 760);
+        }
+
+        const filename = `${yearMoviePosterTitle.textContent
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '') || 'nuestra-pelicula'}-poster-navideno.png`;
+
+        yearMoviePosterStatus.textContent = 'Preparando el póster para descargar…';
+        posterCanvas.toBlob(blob => {
+            if (!blob) {
+                yearMoviePosterStatus.textContent = 'No se pudo crear el archivo PNG. Inténtalo de nuevo.';
+                console.error('No se pudo convertir el póster a PNG.');
+                return;
+            }
+
+            const downloadUrl = URL.createObjectURL(blob);
+            const downloadLink = document.createElement('a');
+            downloadLink.href = downloadUrl;
+            downloadLink.download = filename;
+            document.body.append(downloadLink);
+            downloadLink.click();
+            downloadLink.remove();
+            window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 60000);
+            yearMoviePosterStatus.textContent = `Descarga iniciada: ${filename}`;
+        }, 'image/png');
+    });
 
     const tree = document.getElementById('christmasTree');
     const progress = document.getElementById('treeProgress');

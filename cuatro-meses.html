@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@600&family=Caveat:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261129-chapter3-film-credits-v8">
+    <link rel="stylesheet" href="styles.css?v=20261129-chapter3-film-credits-v8-mobile-20261130-v12">
 </head>
 <body class="four-month-page">
     <div class="four-month-snowfall" aria-hidden="true">
@@ -163,17 +163,26 @@
             </div>
             <p class="chapter-four-cinematic-status" id="chapterFourCinematicStatus" role="status" aria-live="polite" hidden></p>
             <button class="chapter-four-cinematic-audio-button" id="chapterFourCinematicAudioButton" type="button" hidden>Activar música navideña ♫</button>
-            <a class="chapter-four-cinematic-back-link" href="index.html?capitulos=1">Volver a capítulos</a>
         </section>
     </main>
-    <audio id="chapterFourCinematicAudio" preload="auto" aria-label="Alegremos Corazones, primera canción de la animación" hidden>
+    <audio id="chapterFourCinematicAudio" preload="auto" aria-label="Alegremos Corazones, una de las canciones de la animación" hidden>
         <source src="audios/Alegremos%20Corazones%20-%20Instrumental.mp3" type="audio/mpeg">
     </audio>
-    <audio id="chapterFourChristmasAudio" preload="auto" loop aria-label="Salvemos hoy la Navidad, en bucle durante la animación" hidden>
+    <audio id="chapterFourChristmasAudio" preload="auto" aria-label="Salvemos hoy la Navidad, una de las canciones de la animación" hidden>
         <source src="audios/%F0%9F%8E%A4%20%C2%A1SALVEMOS%20HOY%20LA%20NAVIDAD!%20%F0%9F%8E%84%F0%9F%8E%B6%20VERSI%C3%93N%20INSTRUMENTAL%F0%9F%92%8E%20CANCI%C3%93N%20de%20MIKECRACK%20%E2%AD%90%20ESPECIAL%20de%20NAVIDAD%202021.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="chapterFourWishAudio" preload="auto" aria-label="Mi deseo eres tú, empieza en el segundo 49 de la canción" hidden>
+        <source src="audios/MI%20DESEO%20ERES%20TU%20ESPECIAL%20DE%20NAVIDAD%202019%20%EF%B8%8F%20Instrumental.mp3" type="audio/mpeg">
     </audio>
     <main class="four-month-page-shell" id="treePreview" hidden>
         <div class="christmas-garland" aria-hidden="true"><span></span></div>
+        <nav class="chapter-nav four-month-chapter-nav" aria-label="Cambiar capítulo">
+            <span class="nav-caption">Nuestra historia</span>
+            <a class="chapter-nav-link" href="dos-meses.html">2 meses</a>
+            <a class="chapter-nav-link" href="tres-meses.html">3 meses</a>
+            <span class="chapter-nav-current" aria-current="page">4 meses</span>
+            <a class="chapter-nav-link" href="index.html?capitulos=1">Capítulos</a>
+        </nav>
         <header class="christmas-experience-hero">
             <p class="four-month-kicker">✦ ÚLTIMO CAPÍTULO DEL AÑO · NUESTRA NAVIDAD ✦</p>
             <h1>Cuatro meses<br><span>con mi Aleja favorita</span></h1>
@@ -268,9 +277,9 @@
 
         <section class="christmas-activity-panel year-remix-games-panel" aria-labelledby="yearRemixGamesTitle">
             <header class="christmas-section-heading year-remix-games-heading">
-                <p class="four-month-kicker">00.1 · JUEGOS NUEVOS DEL ÁLBUM</p>
-                <h2 id="yearRemixGamesTitle">Dos desafíos que nunca habíamos jugado</h2>
-                <p>Encuentra parejas entre nuestras fotos y reconstruye una postal desordenada: dos juegos nuevos para este último capítulo.</p>
+                <p class="four-month-kicker">00.1 · RECUERDOS PARA JUGAR Y CREAR</p>
+                <h2 id="yearRemixGamesTitle">Un álbum para jugar y una película para crear</h2>
+                <p>Encuentra parejas entre nuestras fotos y diseña el póster de una historia navideña solo nuestra.</p>
             </header>
             <div class="year-remix-games-grid">
                 <article class="year-remix-game-card">
@@ -284,15 +293,54 @@
                     </div>
                 </article>
                 <article class="year-remix-game-card">
-                    <p class="year-rewind-era">ROMPECABEZAS · FOTO 3 × 3</p>
-                    <h3>Arma nuestra postal antes de que caiga la nieve</h3>
-                    <p>Mueve las piezas junto al espacio vacío hasta ordenar la foto. Si quieres otro reto, vuelve a mezclarla.</p>
-                    <div class="year-photo-puzzle-board" id="yearPhotoPuzzleBoard" role="group" aria-label="Rompecabezas deslizante de una foto"></div>
-                    <div class="year-photo-puzzle-controls">
-                        <span id="yearPhotoPuzzleMoves">Movimientos: 0</span>
-                        <button class="christmas-action-button" id="yearPhotoPuzzleShuffle" type="button">Mezclar piezas ↻</button>
-                    </div>
-                    <p class="year-remix-game-status" id="yearPhotoPuzzleStatus" role="status" aria-live="polite">Elige una pieza que toque el espacio vacío.</p>
+                    <p class="year-rewind-era">TALLER DE CINE · EDICIÓN NAVIDEÑA</p>
+                    <h3>Diseña el póster de nuestra película</h3>
+                    <p>Elige protagonistas, escenario, estilo y emblema; añade una dedicatoria y un sello de estreno únicos.</p>
+                    <form class="year-movie-poster-form" id="yearMoviePosterForm">
+                        <label for="yearMoviePosterTitleInput">Título de nuestra película</label>
+                        <input id="yearMoviePosterTitleInput" name="title" type="text" maxlength="42" value="Una Navidad contigo" required>
+                        <label for="yearMoviePosterCastInput">Protagonistas</label>
+                        <input id="yearMoviePosterCastInput" name="cast" type="text" maxlength="32" value="Aleja y yo" required>
+                        <label for="yearMoviePosterScene">Escenario de la historia</label>
+                        <select id="yearMoviePosterScene" name="scene">
+                            <option value="forest">Un bosque cubierto de nieve</option>
+                            <option value="city">Una ciudad llena de luces</option>
+                            <option value="cabin">Una cabaña acogedora</option>
+                            <option value="market">Un mercado navideño</option>
+                        </select>
+                        <label for="yearMoviePosterMood">Estilo de la película</label>
+                        <select id="yearMoviePosterMood" name="mood">
+                            <option value="romantic">Romántica 💗</option>
+                            <option value="adventure">Aventura ✨</option>
+                            <option value="cozy">Acogedora ❄️</option>
+                        </select>
+                        <label for="yearMoviePosterSymbol">Emblema de portada</label>
+                        <select id="yearMoviePosterSymbol" name="symbol">
+                            <option value="heart">Corazón ♥</option>
+                            <option value="star">Estrella ✦</option>
+                            <option value="snowflake">Copo de nieve ❄</option>
+                            <option value="bell">Campana 🔔</option>
+                        </select>
+                        <label for="yearMoviePosterDedicationInput">Dedicatoria para el póster</label>
+                        <input id="yearMoviePosterDedicationInput" name="dedication" type="text" maxlength="56" value="Mi lugar favorito siempre será a tu lado.">
+                        <label for="yearMoviePosterFooterInput">Sello final (opcional)</label>
+                        <input id="yearMoviePosterFooterInput" name="footer" type="text" maxlength="42" value="ESTRENO EXCLUSIVO · NAVIDAD 2026">
+                        <button class="christmas-action-button" type="submit">Crear nuestro póster 🎬</button>
+                    </form>
+                    <figure class="year-movie-poster is-forest mood-romantic" id="yearMoviePoster" aria-labelledby="yearMoviePosterTitle yearMoviePosterCredit yearMoviePosterMoodLabel yearMoviePosterCaption yearMoviePosterDedication yearMoviePosterFooter">
+                        <span class="year-movie-poster-topline">UNA HISTORIA PARA RECORDAR</span>
+                        <span class="year-movie-poster-mood" id="yearMoviePosterMoodLabel">UNA HISTORIA ROMÁNTICA</span>
+                        <span class="year-movie-poster-emblem" id="yearMoviePosterEmblem" aria-hidden="true">♥</span>
+                        <figcaption>
+                            <span class="year-movie-poster-credit" id="yearMoviePosterCredit">PROTAGONISTAS: ALEJA Y YO</span>
+                            <h4 id="yearMoviePosterTitle">Una Navidad contigo</h4>
+                            <p id="yearMoviePosterCaption">Un paseo bajo la nieve, luces en el cielo y mi mano encontrando la tuya.</p>
+                            <p class="year-movie-poster-dedication" id="yearMoviePosterDedication">Mi lugar favorito siempre será a tu lado.</p>
+                        </figcaption>
+                        <span class="year-movie-poster-footer" id="yearMoviePosterFooter">ESTRENO EXCLUSIVO · NAVIDAD 2026</span>
+                    </figure>
+                    <button class="christmas-action-button year-movie-poster-download" id="yearMoviePosterDownload" type="button">Descargar póster en PNG ⬇</button>
+                    <p class="year-remix-game-status" id="yearMoviePosterStatus" role="status" aria-live="polite">Personaliza el escenario, el estilo y la dedicatoria de nuestro póster.</p>
                 </article>
             </div>
         </section>
@@ -495,6 +543,7 @@
 
     <dialog class="story-credits-film" id="storyCreditsFilm" aria-labelledby="storyCreditsFilmTitle">
         <button class="story-credits-film-close" id="storyCreditsFilmClose" type="button" aria-label="Cerrar créditos">×</button>
+        <button class="story-credits-film-pause" id="storyCreditsFilmPause" type="button" aria-pressed="false">Pausar créditos ⏸</button>
         <div class="story-credits-film-viewport">
             <div class="story-credits-film-roll" id="storyCreditsFilmRoll">
                 <p class="story-credits-film-kicker">UNA HISTORIA EN TRES CAPÍTULOS</p>
@@ -593,12 +642,10 @@
 
                 <span class="story-credits-film-divider" aria-hidden="true">✦　♥　✦</span>
                 <p class="story-credits-film-ending">FIN<br><span>DE ESTE CAPÍTULO, NO DE NUESTRA HISTORIA</span></p>
-            </div>
-            <div class="story-credits-film-thanks-stage" id="storyCreditsFilmThanksStage">
-                <p class="story-credits-film-thanks">Gracias por cada recuerdo, cada risa y cada instante que hemos compartido. Gracias por todo, Aleja; contigo, cada capítulo de mi vida es más bonito. <span aria-hidden="true">♥</span></p>
+                <p class="story-credits-film-thanks" id="storyCreditsFilmThanks">Gracias por cada recuerdo, cada risa y cada instante que hemos compartido. Gracias por todo, Aleja; contigo, cada capítulo de mi vida es más bonito. <span aria-hidden="true">♥</span></p>
             </div>
         </div>
-        <p class="story-credits-film-hint">Los créditos avanzan lentamente · Pulsa Esc para cerrar</p>
+        <p class="story-credits-film-hint">Pausa los créditos si necesitas más tiempo · Pulsa Esc para cerrar</p>
         <div class="story-credits-film-fade" aria-hidden="true"></div>
     </dialog>
 
@@ -631,6 +678,6 @@
             <button class="four-month-back christmas-letter-close" type="button" data-close-letter>Guardar en mi corazón</button>
         </article>
     </div>
-    <script src="cuatro-meses.js?v=20261129-credits-finale-v3" defer></script>
+    <script src="cuatro-meses.js?v=20261129-credits-finale-v14" defer></script>
 </body>
 </html>

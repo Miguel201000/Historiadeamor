@@ -2591,60 +2591,150 @@
             font-size: 0.82rem;
             line-height: 1.5;
         }
-        .year-photo-puzzle-board {
+        .year-movie-poster-form {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 4px;
-            width: min(100%, 360px);
-            aspect-ratio: 1 / 1;
-            margin: 0 auto;
-            padding: 6px;
-            border: 1px solid rgba(131, 105, 66, 0.34);
-            border-radius: 17px;
-            background: #d7c8a9;
-            box-shadow: inset 0 2px 8px rgba(60, 49, 32, 0.18), 0 10px 24px rgba(55, 55, 40, 0.12);
+            gap: 0.55rem;
         }
-        .year-photo-puzzle-tile {
-            min-width: 0;
-            padding: 0;
-            border: 1px solid rgba(255, 250, 229, 0.82);
-            border-radius: 7px;
-            background-color: #4a7257;
-            background-image: var(--year-puzzle-image);
-            background-repeat: no-repeat;
-            background-size: 300% 300%;
-            box-shadow: 0 2px 5px rgba(43, 48, 34, 0.2);
-            cursor: pointer;
-            transition: filter 0.18s ease, transform 0.18s ease;
-        }
-        .year-photo-puzzle-tile:hover,
-        .year-photo-puzzle-tile:focus-visible {
-            z-index: 1;
-            filter: brightness(1.12);
-            transform: scale(0.96);
-            outline: 3px solid #f0c967;
-            outline-offset: 1px;
-        }
-        .year-photo-puzzle-empty {
-            border: 1px dashed rgba(102, 91, 67, 0.38);
-            border-radius: 7px;
-            background: rgba(255, 249, 230, 0.72);
-        }
-        .year-photo-puzzle-controls {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.6rem;
-        }
-        .year-photo-puzzle-controls > span {
-            color: #53614c;
-            font-size: 0.82rem;
+        .year-movie-poster-form label {
+            color: #455541;
+            font-size: 0.8rem;
             font-weight: 700;
-            font-variant-numeric: tabular-nums;
+        }
+        .year-movie-poster-form input,
+        .year-movie-poster-form select {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 46px;
+            padding: 0.65rem 0.8rem;
+            border: 1px solid rgba(87, 101, 75, 0.34);
+            border-radius: 11px;
+            background: #fffdf6;
+            color: #354438;
+            font: inherit;
+        }
+        .year-movie-poster-form input:focus-visible,
+        .year-movie-poster-form select:focus-visible {
+            outline: 2px solid #a45e40;
+            outline-offset: 2px;
+        }
+        .year-movie-poster {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            align-content: space-between;
+            gap: 1.1rem;
+            width: min(100%, 360px);
+            min-height: 320px;
+            margin: 0.25rem auto 0;
+            padding: 1.25rem 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 242, 207, 0.72);
+            border-radius: 18px;
+            box-shadow: 0 12px 26px rgba(33, 41, 32, 0.22), inset 0 0 0 5px rgba(255, 255, 255, 0.1);
+            color: #fff7e2;
+            text-align: center;
+            --year-movie-poster-accent: #f6d884;
+        }
+        .year-movie-poster::before,
+        .year-movie-poster::after {
+            position: absolute;
+            inset: 0;
+            content: "";
+            pointer-events: none;
+        }
+        .year-movie-poster::before {
+            z-index: 0;
+            background: radial-gradient(ellipse at 50% 76%, rgba(255, 220, 147, 0.28), transparent 36%);
+        }
+        .year-movie-poster::after {
+            z-index: 1;
+            background-image:
+                radial-gradient(circle, rgba(255, 255, 255, 0.86) 1px, transparent 1.8px),
+                radial-gradient(circle, rgba(255, 241, 199, 0.76) 1px, transparent 1.8px);
+            background-position: 3px 7px, 19px 25px;
+            background-size: 37px 37px, 61px 61px;
+            opacity: 0.58;
+        }
+        .year-movie-poster.is-forest {
+            background: linear-gradient(160deg, #102b29, #315c4d 54%, #122923);
+        }
+        .year-movie-poster.is-city {
+            background:
+                radial-gradient(circle at 22% 30%, rgba(255, 207, 111, 0.46), transparent 18%),
+                radial-gradient(circle at 78% 39%, rgba(244, 139, 154, 0.34), transparent 21%),
+                linear-gradient(160deg, #101831, #38315b 58%, #1c2136);
+        }
+        .year-movie-poster.is-cabin {
+            background:
+                radial-gradient(ellipse at 50% 78%, rgba(248, 183, 103, 0.45), transparent 34%),
+                linear-gradient(160deg, #5b372a, #352d3b 55%, #202e30);
+        }
+        .year-movie-poster.is-market {
+            background:
+                radial-gradient(circle at 50% 32%, rgba(246, 188, 106, 0.36), transparent 29%),
+                linear-gradient(160deg, #273c34, #763f48 58%, #30253a);
+        }
+        .year-movie-poster.mood-romantic { --year-movie-poster-accent: #ffc2d2; }
+        .year-movie-poster.mood-adventure { --year-movie-poster-accent: #ffe28a; }
+        .year-movie-poster.mood-cozy { --year-movie-poster-accent: #bce7e5; }
+        .year-movie-poster > * {
+            position: relative;
+            z-index: 2;
+        }
+        .year-movie-poster-topline,
+        .year-movie-poster-credit,
+        .year-movie-poster-footer {
+            color: rgba(255, 242, 207, 0.86);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+        }
+        .year-movie-poster-credit {
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            text-transform: uppercase;
+        }
+        .year-movie-poster-emblem {
+            color: var(--year-movie-poster-accent);
+            font-size: 3.2rem;
+            line-height: 1;
+            text-shadow: 0 0 22px rgba(255, 221, 130, 0.75);
+        }
+        .year-movie-poster-mood {
+            color: var(--year-movie-poster-accent);
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+        }
+        .year-movie-poster figcaption {
+            display: grid;
+            justify-items: center;
+            gap: 0.5rem;
+        }
+        .year-movie-poster h4 {
+            max-width: 100%;
+            margin: 0;
+            color: #fff4d8;
+            font: 600 clamp(1.45rem, 5vw, 2rem)/1.1 'Playfair Display', serif;
+            overflow-wrap: anywhere;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+        }
+        .year-movie-poster figcaption p {
+            max-width: 29ch;
+            margin: 0;
+            color: rgba(255, 248, 231, 0.88);
+            font-size: 0.76rem;
+            line-height: 1.55;
+        }
+        .year-movie-poster figcaption .year-movie-poster-dedication {
+            color: var(--year-movie-poster-accent);
+            font: 600 1.15rem/1.2 'Caveat', cursive;
         }
         .year-remix-game-card .christmas-action-button {
             max-width: 100%;
+        }
+        .year-movie-poster-download {
+            justify-self: center;
         }
         @media (max-width: 760px) {
             .year-rewind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3687,7 +3777,7 @@
             transform-origin: 50% 100%;
         }
         .story-credits-film-roll.is-rolling {
-            animation: story-credits-film-roll-up 90s linear both;
+            animation: story-credits-film-roll-up 75s linear both;
         }
         .story-credits-film-close {
             position: absolute;
@@ -3710,6 +3800,38 @@
         .story-credits-film-close:focus-visible {
             outline: 2px solid #a9e7ee;
             outline-offset: 3px;
+        }
+        .story-credits-film-pause {
+            position: absolute;
+            z-index: 4;
+            top: calc(env(safe-area-inset-top) + 0.8rem);
+            left: calc(env(safe-area-inset-left) + 0.8rem);
+            min-height: 46px;
+            padding: 0.65rem 1rem;
+            border: 1px solid rgba(169, 231, 238, 0.42);
+            border-radius: 999px;
+            background: rgba(7, 13, 26, 0.82);
+            color: #d7f4f3;
+            font: 700 0.82rem 'Montserrat', sans-serif;
+            cursor: pointer;
+        }
+        .story-credits-film-pause:hover { background: rgba(48, 91, 105, 0.9); }
+        .story-credits-film-pause:focus-visible {
+            outline: 2px solid #a9e7ee;
+            outline-offset: 3px;
+        }
+        .story-credits-film.is-paused::before,
+        .story-credits-film.is-paused::after,
+        .story-credits-film.is-paused .story-credits-film-divider,
+        .story-credits-film.is-paused .story-credits-film-label,
+        .story-credits-film.is-paused .story-credits-film-block h3,
+        .story-credits-film.is-paused .story-credits-film-block li,
+        .story-credits-film.is-paused .story-credits-film-block li span,
+        .story-credits-film.is-paused .story-credits-film-gallery img,
+        .story-credits-film.is-paused .story-credits-film-ending,
+        .story-credits-film.is-paused .story-credits-film-thanks,
+        .story-credits-film.is-paused .story-credits-film-thanks span {
+            animation-play-state: paused;
         }
         .story-credits-film-kicker {
             margin: 0 0 1rem;
@@ -3749,6 +3871,7 @@
             font-size: clamp(0.85rem, 1.2vw, 1rem);
             font-weight: 700;
             letter-spacing: 0.15em;
+            animation: story-credits-label-glow 4.8s ease-in-out infinite alternate;
         }
         .story-credits-film-block h3 {
             margin: 0.6rem 0 0.8rem;
@@ -3786,7 +3909,13 @@
             color: #a9dfe9;
             font-size: clamp(1rem, 1.4vw, 1.15rem);
             line-height: 1.5;
+            animation: story-credits-credit-glow 4.2s ease-in-out infinite alternate;
         }
+        .story-credits-film-block li {
+            animation: story-credits-credit-float 5.8s ease-in-out infinite alternate;
+        }
+        .story-credits-film-block li:nth-child(2) { animation-delay: -1.9s; }
+        .story-credits-film-block li:nth-child(3) { animation-delay: -3.8s; }
         .story-credits-film-block a {
             color: #a9e7ee;
             text-underline-offset: 3px;
@@ -3838,6 +3967,7 @@
             font: 600 clamp(2.2rem, 4.5vw, 3.2rem)/1.3 'Playfair Display', serif;
             letter-spacing: 0.18em;
             text-shadow: 0 0 26px rgba(255, 220, 152, 0.34);
+            animation: story-credits-ending-glow 4s ease-in-out infinite alternate;
         }
         .story-credits-film-ending span {
             display: block;
@@ -3846,37 +3976,30 @@
             font: 700 clamp(0.85rem, 1.2vw, 1rem)/1.7 'Montserrat', sans-serif;
             letter-spacing: 0.16em;
         }
-        .story-credits-film-thanks-stage {
-            position: absolute;
-            z-index: 2;
-            inset: 0;
-            display: grid;
-            place-items: center;
-            padding: 2rem max(6vw, 1.25rem);
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .story-credits-film-thanks-stage.is-active { visibility: visible; }
         .story-credits-film-thanks {
-            width: min(100%, 760px);
-            margin: 0;
+            width: min(90%, 760px);
+            margin: 5rem auto 0;
             max-width: 760px;
             color: #ffd5e4;
             font: 600 clamp(1.65rem, 3.2vw, 2.3rem)/1.45 'Caveat', cursive;
-            opacity: 0;
+            opacity: 1;
             text-align: center;
             text-shadow: 0 0 22px rgba(255, 157, 198, 0.34);
-            transform: translateY(45vh) scale(0.94);
         }
         .story-credits-film-thanks span {
             display: inline-block;
             color: #ff9fc6;
-            animation: story-credits-heartbeat 1.8s ease-in-out 5s infinite;
+            animation: story-credits-heartbeat 1.8s ease-in-out infinite;
         }
-        .story-credits-film-thanks-stage.is-active .story-credits-film-thanks {
-            animation:
-                story-credits-thanks-rise 5s cubic-bezier(0.2, 0.72, 0.24, 1) both,
-                story-credits-thanks-glow 3.4s ease-in-out 5s infinite alternate;
+        .story-credits-film.is-final-centered .story-credits-film-thanks {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            left: 50%;
+            width: min(calc(100% - 3rem), 760px);
+            margin: 0;
+            transform: translate(-50%, -50%);
+            animation: story-credits-thanks-glow 3.4s ease-in-out infinite alternate;
         }
         .story-credits-film-fade {
             position: absolute;
@@ -3887,7 +4010,7 @@
             pointer-events: none;
         }
         .story-credits-film.is-fading .story-credits-film-fade {
-            animation: story-credits-film-fade-dark 3.5s linear forwards;
+            animation: story-credits-film-fade-dark 2.5s linear forwards;
         }
         .story-credits-film-hint {
             position: absolute;
@@ -3922,6 +4045,22 @@
             from { text-shadow: 0 0 8px rgba(184, 233, 241, 0.12); }
             to { text-shadow: 0 0 24px rgba(184, 233, 241, 0.46); }
         }
+        @keyframes story-credits-label-glow {
+            from { text-shadow: 0 0 3px rgba(240, 199, 126, 0.08); }
+            to { text-shadow: 0 0 15px rgba(240, 199, 126, 0.5); }
+        }
+        @keyframes story-credits-credit-float {
+            from { transform: translateY(2px); }
+            to { transform: translateY(-2px); }
+        }
+        @keyframes story-credits-credit-glow {
+            from { color: #a9dfe9; text-shadow: 0 0 0 rgba(169, 223, 233, 0); }
+            to { color: #d6f5f4; text-shadow: 0 0 12px rgba(169, 223, 233, 0.36); }
+        }
+        @keyframes story-credits-ending-glow {
+            from { text-shadow: 0 0 12px rgba(255, 220, 152, 0.2); }
+            to { text-shadow: 0 0 30px rgba(255, 220, 152, 0.68); }
+        }
         @keyframes story-credits-photo-drift {
             from { filter: saturate(0.94) brightness(0.95); transform: translateY(3px) scale(0.99); }
             to { filter: saturate(1.12) brightness(1.06); transform: translateY(-5px) scale(1.015); }
@@ -3929,10 +4068,6 @@
         @keyframes story-credits-thanks-glow {
             from { text-shadow: 0 0 12px rgba(255, 157, 198, 0.18); }
             to { text-shadow: 0 0 28px rgba(255, 157, 198, 0.58); }
-        }
-        @keyframes story-credits-thanks-rise {
-            from { opacity: 0; transform: translateY(45vh) scale(0.94); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
         }
         @keyframes story-credits-film-fade-dark {
             from { opacity: 0; }
@@ -3997,16 +4132,16 @@
             .story-credits-film::after,
             .story-credits-film-divider,
             .story-credits-film-block h3,
+            .story-credits-film-block li,
+            .story-credits-film-block li span,
+            .story-credits-film-label,
+            .story-credits-film-ending,
             .story-credits-film-gallery img,
             .story-credits-film-thanks,
             .story-credits-film-thanks span { animation: none; }
-            .story-credits-film-thanks-stage {
-                position: relative;
-                inset: auto;
-                min-height: 70vh;
-                visibility: visible;
-            }
+            .story-credits-film-pause { display: none; }
             .story-credits-film-thanks { opacity: 1; transform: none; }
+            .story-credits-film.is-final-centered .story-credits-film-thanks { animation: none; }
             .story-credits-film-roll,
             .story-credits-film-roll.is-rolling {
                 position: relative;
@@ -5324,25 +5459,6 @@
         .chapter-four-cinematic-audio-button:focus-visible {
             outline: 2px solid #fff1bd;
             outline-offset: 3px;
-        }
-        .chapter-four-cinematic-back-link {
-            position: relative;
-            z-index: 2;
-            display: inline-flex;
-            min-height: 36px;
-            align-items: center;
-            margin: 0.55rem auto 0;
-            padding: 0.35rem 0.75rem;
-            border-radius: 999px;
-            color: rgba(255, 246, 220, 0.82);
-            font-size: 0.72rem;
-            text-decoration: underline;
-            text-decoration-color: rgba(240, 213, 139, 0.55);
-            text-underline-offset: 3px;
-        }
-        .chapter-four-cinematic-back-link:focus-visible {
-            outline: 2px solid #fff1bd;
-            outline-offset: 2px;
         }
         @keyframes chapter-four-pine-glow {
             0%, 100% { filter: drop-shadow(0 0 12px rgba(27, 85, 57, 0.34)); }
@@ -6762,4 +6878,578 @@
 
         @media (prefers-reduced-motion: reduce) {
             .christmas-selection-snowflake { animation: none; }
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        img, video, canvas {
+            max-width: 100%;
+        }
+
+        @media (max-width: 760px) {
+            .container {
+                width: 100%;
+                padding: 5rem 1rem 2rem;
+            }
+
+            .chapter-three .container {
+                padding: 5rem 1rem 1.5rem;
+            }
+
+            .chapter-nav {
+                top: max(0.5rem, env(safe-area-inset-top));
+                right: max(0.5rem, env(safe-area-inset-right));
+                left: max(0.5rem, env(safe-area-inset-left));
+                justify-content: center;
+                gap: 0.15rem;
+                width: auto;
+                max-width: calc(100% - 1rem);
+                margin: 0 auto;
+                padding: 0.3rem;
+                border-radius: 18px;
+            }
+
+            .chapter-nav-link, .chapter-nav-current, .chapter-nav button {
+                min-height: 44px;
+                padding: 0.55rem 0.7rem;
+                font-size: 0.74rem;
+                white-space: nowrap;
+            }
+
+            .nav-caption {
+                display: none;
+            }
+
+            .hero {
+                margin-bottom: 1.5rem;
+                padding: 2rem 1.1rem;
+                border-radius: 22px;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.9rem, 7.5vw, 2.6rem);
+                line-height: 1.15;
+                overflow-wrap: anywhere;
+            }
+
+            .hero p {
+                font-size: 0.98rem;
+                line-height: 1.6;
+                letter-spacing: 0.02em;
+            }
+
+            .timer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.65rem;
+                margin-top: 1.4rem;
+            }
+
+            .timer-box {
+                min-width: 0;
+                padding: 0.8rem 0.4rem;
+            }
+
+            .timer-number {
+                font-size: clamp(1.25rem, 6vw, 1.65rem);
+                font-variant-numeric: tabular-nums;
+            }
+
+            .music-player {
+                display: grid;
+                grid-template-columns: 48px minmax(0, 1fr) 44px;
+                gap: 0.7rem;
+                align-items: center;
+                padding: 0.85rem;
+                margin-bottom: 1.75rem;
+            }
+
+            .vinyl-art {
+                width: 48px;
+                height: 48px;
+            }
+
+            .vinyl-art::after {
+                width: 16px;
+                height: 16px;
+            }
+
+            .music-info, .voice-player-content, .playlist-player-content {
+                min-width: 0;
+            }
+
+            .music-title, .music-artist {
+                overflow-wrap: anywhere;
+            }
+
+            .play-btn {
+                width: 44px;
+                height: 44px;
+                min-height: 44px;
+                flex-basis: 44px;
+            }
+
+            .voice-message, .chapter-section, .interactive-card, .star-map,
+            .snoopy-date, .home-trivia {
+                border-radius: 20px;
+            }
+
+            .voice-audio-player {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .voice-message audio, .playlist-player audio {
+                max-width: 100%;
+            }
+
+            .section-title {
+                margin-bottom: 1.2rem;
+                font-size: clamp(1.5rem, 6vw, 1.9rem);
+                line-height: 1.2;
+                text-wrap: balance;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+                gap: 1rem;
+            }
+
+            .reasons-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.7rem;
+            }
+
+            .reason-card {
+                min-width: 0;
+                min-height: 108px;
+                padding: 0.9rem;
+                border-radius: 16px;
+                font-size: 0.88rem;
+                line-height: 1.5;
+                overflow-wrap: anywhere;
+            }
+
+            .envelope-wrapper {
+                margin: 2rem 0;
+            }
+
+            .emergency-love-trigger {
+                right: max(0.65rem, env(safe-area-inset-right));
+                bottom: max(0.65rem, env(safe-area-inset-bottom));
+                min-height: 48px;
+                max-width: calc(100vw - 1.3rem);
+                padding: 0.65rem 0.9rem;
+                font-size: 0.75rem;
+            }
+
+            .letter-modal, .ring-modal, .emergency-love-modal {
+                padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+            }
+
+            .letter-modal-card, .ring-modal-card, .emergency-love-card,
+            .christmas-memory-modal-card, .developer-access-panel {
+                max-height: calc(100dvh - 1.5rem);
+                overflow-y: auto;
+                overscroll-behavior: contain;
+            }
+
+            .trivia-view {
+                min-height: 100vh;
+                min-height: 100dvh;
+                padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+            }
+
+            .trivia-card {
+                width: 100%;
+                padding: 1.35rem 1rem;
+            }
+
+            .answer-list, .coupon-list {
+                gap: 0.65rem;
+            }
+
+            .answer-option, .coupon-button, .restart-button, .surprise-link {
+                min-height: 48px;
+                line-height: 1.4;
+                overflow-wrap: anywhere;
+            }
+
+            input, select, textarea {
+                font-size: 16px;
+            }
+
+            .four-month-page-shell.four-month-experience {
+                padding: max(4rem, calc(env(safe-area-inset-top) + 3.25rem)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+            }
+
+            .christmas-experience-hero {
+                padding: 2.1rem 0.25rem 1.25rem;
+            }
+
+            .christmas-experience-hero h1 {
+                font-size: clamp(2.15rem, 9vw, 3.5rem);
+                overflow-wrap: anywhere;
+            }
+
+            .christmas-activity-panel, .year-rewind-panel, .year-remix-games-panel {
+                min-width: 0;
+                padding: 1.2rem;
+                border-radius: 20px;
+            }
+
+            .christmas-activity-panel h2, .christmas-section-heading h2 {
+                font-size: clamp(1.45rem, 6vw, 1.9rem);
+                overflow-wrap: anywhere;
+            }
+
+            .christmas-anniversary-counter {
+                gap: 0.5rem;
+            }
+
+            .christmas-counter-box {
+                min-width: 0;
+                padding: 0.6rem 0.25rem;
+            }
+
+            .christmas-counter-label {
+                font-size: 0.58rem;
+                letter-spacing: 0.06em;
+            }
+
+            .christmas-tree {
+                width: min(100%, 300px);
+                height: auto;
+                aspect-ratio: 1;
+            }
+
+            .christmas-game-lights {
+                gap: 0.55rem;
+            }
+
+            .christmas-extra-activities-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .photo-story-gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-rows: none;
+                grid-auto-rows: minmax(140px, 42vw);
+            }
+
+            .chapter-four-cinematic {
+                place-items: center;
+                overflow: hidden;
+                padding: max(1.5rem, env(safe-area-inset-top)) max(0.85rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(0.85rem, env(safe-area-inset-left));
+                touch-action: none;
+                overscroll-behavior: none;
+            }
+
+            .chapter-four-cinematic-card {
+                width: 100%;
+                margin: auto;
+                padding: 1rem 0 0.75rem;
+            }
+
+            .chapter-four-cinematic-kicker {
+                max-width: 100%;
+                margin-right: auto;
+                margin-left: auto;
+                font-size: clamp(0.62rem, 2.4vw, 0.82rem);
+                letter-spacing: 0.1em;
+                text-indent: 0.1em;
+                line-height: 1.5;
+                overflow-wrap: anywhere;
+            }
+
+            .chapter-four-cinematic-card h1 {
+                font-size: clamp(6.5rem, 28vw, 10rem);
+            }
+
+            .chapter-four-cinematic-caption {
+                margin-top: 0.4rem;
+                font-size: clamp(0.68rem, 3vw, 1rem);
+                letter-spacing: 0.24em;
+                text-indent: 0.24em;
+            }
+
+            .chapter-four-cinematic-note {
+                max-width: 30rem;
+                margin: 0.7rem auto 0;
+                font-size: 0.82rem;
+                line-height: 1.5;
+            }
+
+            .chapter-four-cinematic-countdown-panel {
+                width: min(100%, 24rem);
+                max-width: 100%;
+                margin-top: 0.8rem;
+            }
+
+            .chapter-four-cinematic-countdown-panel > span {
+                font-size: 0.55rem;
+                line-height: 1.45;
+            }
+
+            .chapter-four-cinematic-moments {
+                height: 150px;
+                margin-top: 0.25rem;
+            }
+
+            .chapter-four-cinematic-audio-button {
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container, .chapter-three .container {
+                padding-right: 0.8rem;
+                padding-left: 0.8rem;
+            }
+
+            .chapter-nav-link, .chapter-nav-current, .chapter-nav button {
+                padding-right: 0.55rem;
+                padding-left: 0.55rem;
+                font-size: 0.68rem;
+            }
+
+            .chapter-two .hero, .chapter-three .hero {
+                padding: 1.7rem 0.9rem;
+            }
+
+            .milestone-notice {
+                max-width: 100%;
+                padding: 0.45rem 0.7rem;
+                font-size: 0.75rem;
+                line-height: 1.4;
+            }
+
+            .reason-card {
+                min-height: 104px;
+                padding: 0.75rem;
+                font-size: 0.82rem;
+            }
+
+            .star-map {
+                padding: 1.1rem 0.8rem;
+            }
+
+            .star-map-stage {
+                min-height: 250px;
+            }
+
+            .star-map-hint {
+                font-size: 0.75rem;
+                line-height: 1.5;
+            }
+
+            .chapter-four-cinematic {
+                padding-right: max(0.7rem, env(safe-area-inset-right));
+                padding-left: max(0.7rem, env(safe-area-inset-left));
+            }
+
+            .chapter-four-cinematic-kicker {
+                font-size: 0.6rem;
+                letter-spacing: 0.07em;
+                text-indent: 0.07em;
+            }
+
+            .chapter-four-cinematic-countdown {
+                gap: 0.25rem;
+            }
+
+            .chapter-four-cinematic-countdown-unit {
+                padding-right: 0.15rem;
+                padding-left: 0.15rem;
+            }
+
+            .chapter-four-cinematic-countdown-unit strong {
+                font-size: clamp(1.05rem, 6vw, 1.4rem);
+            }
+
+            .chapter-four-cinematic-countdown-unit span {
+                font-size: 0.48rem;
+                letter-spacing: 0.06em;
+            }
+
+            .christmas-selection-footer {
+                gap: 0.4rem;
+                font-size: 0.82rem;
+                line-height: 1.35;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .chapter-nav {
+                gap: 0;
+                padding: 0.25rem;
+            }
+
+            .chapter-nav-link, .chapter-nav-current, .chapter-nav button {
+                padding-right: 0.4rem;
+                padding-left: 0.4rem;
+                font-size: 0.64rem;
+            }
+
+            .music-player {
+                grid-template-columns: 42px minmax(0, 1fr) 40px;
+                gap: 0.55rem;
+                padding: 0.7rem;
+            }
+
+            .vinyl-art {
+                width: 42px;
+                height: 42px;
+            }
+
+            .play-btn {
+                width: 40px;
+                height: 40px;
+                min-height: 40px;
+                flex-basis: 40px;
+            }
+
+            .reasons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reason-card {
+                min-height: 76px;
+            }
+        }
+
+        .four-month-chapter-nav {
+            z-index: 10001;
+            border-color: rgba(255, 232, 170, 0.38);
+            background: rgba(7, 31, 25, 0.88);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+        }
+
+        .four-month-chapter-nav .chapter-nav-link,
+        .four-month-chapter-nav .chapter-nav-current {
+            color: rgba(255, 246, 224, 0.84);
+        }
+
+        .four-month-chapter-nav .chapter-nav-current {
+            background: rgba(255, 232, 170, 0.16);
+            color: #ffe4a0;
+        }
+
+        .four-month-chapter-nav .chapter-nav-link:hover,
+        .four-month-chapter-nav .chapter-nav-link:focus-visible {
+            color: #fff;
+            outline-color: rgba(255, 232, 170, 0.8);
+        }
+
+        @media (max-width: 760px) and (max-height: 600px) {
+            .chapter-four-cinematic {
+                padding: 0.5rem max(0.7rem, env(safe-area-inset-right)) 0.5rem max(0.7rem, env(safe-area-inset-left));
+            }
+
+            .chapter-four-cinematic-card {
+                margin: auto;
+                padding: 0.25rem 0;
+            }
+
+            .chapter-four-cinematic-kicker {
+                font-size: clamp(0.52rem, 1.9vw, 0.68rem);
+                letter-spacing: 0.06em;
+                text-indent: 0.06em;
+                line-height: 1.2;
+            }
+
+            .chapter-four-cinematic-card h1 {
+                margin: 0;
+                font-size: clamp(3.25rem, 16vh, 4.5rem);
+            }
+
+            .chapter-four-cinematic-caption {
+                margin-top: 0.12rem;
+                font-size: 0.6rem;
+                letter-spacing: 0.12em;
+                text-indent: 0.12em;
+                line-height: 1.15;
+            }
+
+            .chapter-four-cinematic-note {
+                margin-top: 0.25rem;
+                font-size: 0.62rem;
+                line-height: 1.25;
+            }
+
+            .chapter-four-cinematic-countdown-panel {
+                gap: 0.25rem;
+                margin-top: 0.35rem;
+                padding: 0.4rem 0.5rem;
+            }
+
+            .chapter-four-cinematic-countdown-panel > span {
+                font-size: 0.45rem;
+                line-height: 1.3;
+            }
+
+            .chapter-four-cinematic-countdown {
+                gap: 0.25rem;
+            }
+
+            .chapter-four-cinematic-countdown-unit {
+                padding: 0.25rem 0.15rem;
+            }
+
+            .chapter-four-cinematic-countdown-unit strong {
+                font-size: 1rem;
+            }
+
+            .chapter-four-cinematic-countdown-unit span {
+                font-size: 0.4rem;
+                letter-spacing: 0.04em;
+            }
+
+            .chapter-four-cinematic-moments {
+                height: clamp(3.5rem, 16vh, 4.5rem);
+                margin-top: 0.1rem;
+            }
+
+            .chapter-four-cinematic-moment {
+                gap: 0.4rem;
+            }
+
+            .chapter-four-cinematic-drawing {
+                width: 40px;
+                height: 40px;
+            }
+
+            .chapter-four-cinematic-moment-photo {
+                gap: 0.55rem;
+            }
+
+            .chapter-four-cinematic-photo {
+                width: 4rem;
+                height: 2.9rem;
+                padding: 3px 3px 8px;
+            }
+
+            .chapter-four-cinematic-copy {
+                gap: 0.12rem;
+                padding: 0.2rem 0.3rem;
+            }
+
+            .chapter-four-cinematic-copy > span {
+                font-size: 0.4rem;
+                letter-spacing: 0.07em;
+            }
+
+            .chapter-four-cinematic-copy p {
+                font-size: 0.85rem;
+                line-height: 1.05;
+            }
+
+            .chapter-four-cinematic-audio-button {
+                min-height: 34px;
+                margin: 0.2rem auto 0;
+                padding: 0.35rem 0.65rem;
+                font-size: 0.65rem;
+            }
         }
