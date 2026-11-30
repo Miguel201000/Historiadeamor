@@ -12,10 +12,6 @@
         }
 
         const splashScreen = document.getElementById('splashScreen');
-        const chapterFourCinematic = document.getElementById('chapterFourCinematic');
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const chapterFourCinematicDuration = prefersReducedMotion ? 1 : 5000;
-        const chapterFourFadeDuration = prefersReducedMotion ? 1 : 650;
         const chapterSelectionAudio = document.getElementById('chapterSelectionAudio');
         const chapterSelectionAudioButton = document.getElementById('chapterSelectionAudioButton');
         const chapterSelectionAudioStatus = document.getElementById('chapterSelectionAudioStatus');
@@ -43,8 +39,8 @@
         function isChapterSelectionAudioActive() {
             return hasEnteredChapterSelection
                 && !isTriviaView
-                && !splashScreen.classList.contains('is-leaving')
-                && (!chapterFourCinematic || !chapterFourCinematic.hidden || !splashScreen.hidden);
+                && !splashScreen.hidden
+                && !splashScreen.classList.contains('is-leaving');
         }
 
         function handleChapterSelectionAudioError(error) {
@@ -57,7 +53,7 @@
                 return;
             }
 
-            chapterSelectionAudioStatus.textContent = 'No se pudo reproducir la música. Revisa que el archivo esté en la carpeta musica3meses.';
+            chapterSelectionAudioStatus.textContent = 'No se pudo reproducir «Hoy Es Navidad Instrumental». Revisa que el archivo esté en la carpeta audios.';
             console.error('No se pudo reproducir la música de la selección de capítulos.', error);
         }
 
@@ -91,7 +87,7 @@
         });
         chapterSelectionAudio.addEventListener('error', () => {
             if (!isChapterSelectionAudioActive()) return;
-            chapterSelectionAudioStatus.textContent = 'No se pudo cargar la música. Revisa que el archivo esté en la carpeta musica3meses.';
+            chapterSelectionAudioStatus.textContent = 'No se pudo cargar «Hoy Es Navidad Instrumental». Revisa que el archivo esté en la carpeta audios.';
             console.error('No se pudo cargar la música de la selección de capítulos.', chapterSelectionAudio.error);
         });
         const chapterPlaylistTracks = [
@@ -265,10 +261,6 @@
             storyWelcomeScreen.hidden = true;
             splashScreen.hidden = true;
             chapterNav.hidden = true;
-            if (chapterFourCinematic) {
-                chapterFourCinematic.hidden = true;
-                chapterFourCinematic.setAttribute('aria-hidden', 'true');
-            }
         } else if (isThreeMonthPage) {
             splashScreen.hidden = true;
             window.setTimeout(() => selectChapter('three', false, false), 0);
@@ -278,8 +270,6 @@
             window.history.replaceState(null, '', `${returnUrl.pathname}${returnUrl.search}${returnUrl.hash}`);
             chapterNav.hidden = true;
             storyWelcomeScreen.hidden = true;
-            chapterFourCinematic.hidden = true;
-            chapterFourCinematic.setAttribute('aria-hidden', 'true');
             splashScreen.classList.remove('is-leaving');
             splashScreen.hidden = false;
             hasEnteredChapterSelection = true;
@@ -293,35 +283,15 @@
 
             stopChapterSelectionAudio();
             storyWelcomeScreen.hidden = false;
-            document.body.classList.add('chapter-four-cinematic-open');
             storyWelcomeEnterButton.focus();
             storyWelcomeEnterButton.addEventListener('click', () => {
                 if (hasEnteredChapterSelection) return;
                 hasEnteredChapterSelection = true;
                 storyWelcomeScreen.hidden = true;
-                chapterFourCinematic.hidden = false;
-                chapterFourCinematic.setAttribute('aria-hidden', 'false');
-                chapterFourCinematic.querySelector('[role="dialog"]').focus();
+                splashScreen.classList.remove('is-leaving');
+                splashScreen.hidden = false;
+                splashScreen.querySelector('.chapter-choice').focus();
                 startChapterSelectionAudio();
-
-                window.setTimeout(() => {
-                    splashScreen.hidden = false;
-                    splashScreen.classList.add('is-entering');
-                    chapterFourCinematic.setAttribute('aria-hidden', 'true');
-                    requestAnimationFrame(() => {
-                        requestAnimationFrame(() => {
-                            chapterFourCinematic.classList.add('is-leaving');
-                            splashScreen.classList.remove('is-entering');
-                            window.setTimeout(() => {
-                                chapterFourCinematic.hidden = true;
-                                chapterFourCinematic.classList.remove('is-leaving');
-                                document.body.classList.remove('chapter-four-cinematic-open');
-                                splashScreen.querySelector('.chapter-choice').focus();
-                                startChapterSelectionAudio();
-                            }, chapterFourFadeDuration);
-                        });
-                    });
-                }, chapterFourCinematicDuration);
             }, { once: true });
         }
 

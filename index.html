@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
-    <link rel="stylesheet" href="styles.css?v=20261127-story-welcome-chapter3-preview">
+    <link rel="stylesheet" href="styles.css?v=20261129-chapter3-cinematic-loop-v2">
 </head>
 <body>
 
@@ -20,47 +20,46 @@
             <p class="story-welcome-kicker">UNA HISTORIA HECHA CON AMOR ✨</p>
             <h1 id="storyWelcomeTitle">¡Bienvenida, Aleja! 💖</h1>
             <p class="story-welcome-message">Qué alegría tenerte aquí. Preparé unos detallitos nuevos para que recorras nuestra historia con una sonrisa; cada capítulo guarda un pedacito de todo lo que te amo.</p>
-            <div class="story-welcome-updates">
-                <h2>Novedades para ti</h2>
-                <ul>
-                    <li><span aria-hidden="true">🎶</span><span>La música puede acompañarte desde que entres al modo historia.</span></li>
-                    <li><span aria-hidden="true">💌</span><span>Recuerdos y mensajitos para volver a sonreír.</span></li>
-                    <li><span aria-hidden="true">✨</span><span>Pequeñas sorpresas y detalles renovados para descubrir en cada capítulo.</span></li>
-                </ul>
+            <div class="story-welcome-illustration" aria-hidden="true">
+                <span class="story-welcome-sparkle story-welcome-sparkle-one">✦</span>
+                <span class="story-welcome-sparkle story-welcome-sparkle-two">✧</span>
+                <div class="story-welcome-tree">
+                    <span class="story-welcome-tree-star">★</span>
+                    <span class="story-welcome-tree-tier story-welcome-tree-tier-one"></span>
+                    <span class="story-welcome-tree-tier story-welcome-tree-tier-two"></span>
+                    <span class="story-welcome-tree-tier story-welcome-tree-tier-three"></span>
+                    <span class="story-welcome-tree-trunk"></span>
+                </div>
+                <div class="story-welcome-present story-welcome-present-one">
+                    <span class="story-welcome-present-lid"></span>
+                    <span class="story-welcome-present-bow"></span>
+                </div>
+                <div class="story-welcome-present story-welcome-present-two">
+                    <span class="story-welcome-present-lid"></span>
+                    <span class="story-welcome-present-bow"></span>
+                </div>
+                <span class="story-welcome-sparkle story-welcome-sparkle-three">✦</span>
             </div>
             <p class="story-welcome-signoff">Gracias por ser la parte más bonita de esta historia. Te amo muchísimo. ❤️</p>
             <button class="story-welcome-enter-button" id="storyWelcomeEnterButton" type="button">Entrar al modo historia ♫</button>
         </section>
     </div>
 
-    <div class="chapter-four-cinematic" id="chapterFourCinematic" aria-hidden="true" hidden>
-        <span class="chapter-four-cinematic-stars" aria-hidden="true"></span>
-        <section class="chapter-four-cinematic-card" role="dialog" aria-modal="true" aria-labelledby="chapterFourCinematicTitle chapterFourCinematicCaption" tabindex="-1">
-            <span class="chapter-four-cinematic-flare" aria-hidden="true"></span>
-            <span class="chapter-four-cinematic-sparkle chapter-four-cinematic-sparkle-one" aria-hidden="true">❄</span>
-            <span class="chapter-four-cinematic-sparkle chapter-four-cinematic-sparkle-two" aria-hidden="true">✦</span>
-            <span class="chapter-four-cinematic-sparkle chapter-four-cinematic-sparkle-three" aria-hidden="true">❄</span>
-            <p class="chapter-four-cinematic-kicker">CAPÍTULO 3 · NAVIDAD</p>
-            <h2 id="chapterFourCinematicTitle">4</h2>
-            <p class="chapter-four-cinematic-caption" id="chapterFourCinematicCaption">MESES DE MAGIA</p>
-        </section>
-    </div>
-
-    <div class="splash-screen" id="splashScreen" role="dialog" aria-modal="true" aria-labelledby="splash-title" hidden>
-        <div class="splash-ocean" aria-hidden="true">
-            <span class="splash-sun"></span>
-            <span class="splash-wave splash-wave-back"></span>
-            <span class="splash-wave splash-wave-middle"></span>
-            <span class="splash-wave splash-wave-front"></span>
-            <span class="splash-bubble splash-bubble-one"></span>
-            <span class="splash-bubble splash-bubble-two"></span>
-            <span class="splash-bubble splash-bubble-three"></span>
-            <span class="splash-bubble splash-bubble-four"></span>
+    <div class="splash-screen christmas-selection-screen" id="splashScreen" role="dialog" aria-modal="true" aria-labelledby="splash-title" hidden>
+        <div class="christmas-selection-scene" aria-hidden="true">
+            <span class="christmas-selection-moon"></span>
+            <span class="christmas-selection-pine christmas-selection-pine-left"></span>
+            <span class="christmas-selection-pine christmas-selection-pine-right"></span>
+            <span class="christmas-selection-garland"></span>
+            <span class="christmas-selection-snowflake christmas-selection-snowflake-one">❄</span>
+            <span class="christmas-selection-snowflake christmas-selection-snowflake-two">❄</span>
+            <span class="christmas-selection-snowflake christmas-selection-snowflake-three">❄</span>
+            <span class="christmas-selection-snowflake christmas-selection-snowflake-four">❄</span>
         </div>
         <section class="splash-card glass">
-            <p class="eyebrow">¡Bienvenida, mi bb hermoso! 💖</p>
-            <h1 id="splash-title">Nuestra Historia de Amor ❤️</h1>
-            <p class="splash-subtitle">Elige un capítulo y volvamos a vivir nuestros momentos favoritos ✨</p>
+            <p class="eyebrow">Correo del Polo Norte · Diciembre</p>
+            <h1 id="splash-title">Nuestra Navidad de recuerdos 🎄</h1>
+            <p class="splash-subtitle">Luces, nieve y recuerdos hechos para nosotros. ¿Cuál abrimos primero?</p>
             <div class="chapter-choices">
                 <a class="chapter-choice chapter-choice-two-months" href="dos-meses.html">
                     <span>Capítulo 1</span>
@@ -74,21 +73,26 @@
                     <span class="chapter-choice-decoration" aria-hidden="true">🌊</span>
                     <span class="choice-arrow" aria-hidden="true">↗</span>
                 </a>
-                <a class="chapter-choice chapter-choice-coming-soon" href="cuatro-meses.html" aria-label="Capítulo 3: una sorpresa navideña con árbol de recuerdos, retos y una carta especial">
+                <a class="chapter-choice chapter-choice-coming-soon" href="cuatro-meses.html?v=20261129-year-remix-v9" aria-label="Capítulo 3, último capítulo del año: un recorrido por los momentos, actividades y regalos de las páginas anteriores">
                     <span>Capítulo 3</span>
-                    <strong>Una sorpresa navideña 🎄</strong>
+                    <strong>El último capítulo del año</strong>
                     <span class="chapter-choice-decoration" aria-hidden="true">🎄</span>
-                    <span class="chapter-choice-note">Árbol de recuerdos · retos navideños</span>
-                    <span class="chapter-choice-spoilers">Una carta especial y una sorpresa final 🎁</span>
+                    <span class="chapter-choice-note">Momentos · actividades · regalos</span>
+                    <span class="chapter-choice-spoilers">Volvamos a todo lo vivido en las páginas anteriores ✨</span>
                     <span class="choice-arrow" aria-hidden="true">↗</span>
                 </a>
+            </div>
+            <div class="christmas-selection-footer" aria-hidden="true">
+                <span>🎁</span>
+                <span>Cada recuerdo, una lucecita más en nuestra historia</span>
+                <span>🎁</span>
             </div>
             <button class="audio-enable-button" id="chapterSelectionAudioButton" type="button" hidden>
                 🔊 Activar música
             </button>
             <p class="audio-status" id="chapterSelectionAudioStatus" role="status" aria-live="polite"></p>
-            <audio id="chapterSelectionAudio" loop preload="auto" aria-label="Kids durante la selección de capítulos" hidden>
-                <source src="musica3meses/kids%20(online-audio-converter.com).mp3" type="audio/mpeg">
+            <audio id="chapterSelectionAudio" loop preload="auto" aria-label="Hoy Es Navidad Instrumental durante la selección de capítulos" hidden>
+                <source src="audios/Hoy%20Es%20Navidad%20Instrumental.mp3" type="audio/mpeg">
                 Tu navegador no puede reproducir este audio.
             </audio>
         </section>
@@ -379,6 +383,6 @@
         </section>
     </main>
 
-    <script src="script.js?v=20261127-chapter-selection-return" defer></script>
+    <script src="script.js?v=20261129-chapter3-launch-v1" defer></script>
 </body>
 </html>
