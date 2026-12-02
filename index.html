@@ -9,10 +9,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
-    <link rel="stylesheet" href="styles.css?v=20261129-chapter3-cinematic-loop-v2-mobile-20261130-v4">
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261202-wrapped-v23">
 </head>
 <body>
 
+    <a class="site-brand" href="index.html?capitulos=1" aria-label="Miguel y Aleja: volver a nuestros capítulos">
+        <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+            <circle cx="40" cy="40" r="36" fill="#101b18" stroke="#d6b66f" stroke-width="1.5"/>
+            <circle cx="40" cy="40" r="31" fill="none" stroke="#1db954" stroke-opacity=".72"/>
+            <path d="M17 25h5l3-5 4 10 4-7h4" fill="none" stroke="#d6b66f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+            <text x="40" y="46" fill="#fff8e9" font-family="Montserrat, sans-serif" font-size="17" font-weight="700" letter-spacing="-1" text-anchor="middle">M · A</text>
+            <text x="40" y="59" fill="#b9ffd0" font-family="Montserrat, sans-serif" font-size="7" font-weight="600" letter-spacing="2" text-anchor="middle">21.08</text>
+            <path d="m60 17 1.4 3.6L65 22l-3.6 1.4L60 27l-1.4-3.6L55 22l3.6-1.4L60 17Z" fill="#f3ce76"/>
+        </svg>
+    </a>
     <div id="canvas-bg" aria-hidden="true"></div>
 
     <div class="story-welcome-screen" id="storyWelcomeScreen" role="dialog" aria-modal="true" aria-labelledby="storyWelcomeTitle" hidden>
@@ -82,6 +93,18 @@
                     <span class="choice-arrow" aria-hidden="true">↗</span>
                 </a>
             </div>
+            <div class="wrapped-launch-row">
+                <button class="wrapped-launch" id="wrappedLaunch" type="button" aria-haspopup="dialog" aria-controls="wrappedExperience">
+                    <span class="wrapped-launch-icon" aria-hidden="true">♫</span>
+                    <span class="wrapped-launch-copy">
+                        <span class="wrapped-launch-kicker">UNA EXPERIENCIA PARA NOSOTROS</span>
+                        <strong>Wrapped <span>2026</span></strong>
+                        <span class="wrapped-launch-caption" id="wrappedLaunchCaption">Adelanto disponible · estreno 31 dic</span>
+                    </span>
+                    <span class="wrapped-launch-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="wrapped-launch-arrow" aria-hidden="true">↗</span>
+                </button>
+            </div>
             <div class="christmas-selection-footer" aria-hidden="true">
                 <span>🎁</span>
                 <span>Cada recuerdo, una lucecita más en nuestra historia</span>
@@ -96,6 +119,530 @@
                 Tu navegador no puede reproducir este audio.
             </audio>
         </section>
+    </div>
+
+    <div class="wrapped-preview" id="wrappedPreview" role="dialog" aria-modal="true" aria-labelledby="wrappedPreviewTitle" aria-hidden="true" hidden>
+        <div class="wrapped-preview-backdrop" aria-hidden="true"><span></span><span></span><span></span><i>✦</i><i>♫</i><i>♡</i></div>
+        <header class="wrapped-preview-header">
+            <div class="wrapped-preview-brand" aria-label="Miguel y Aleja, desde el 21 de agosto"><span>M · A</span><small>21.08</small></div>
+            <p>ADELANTO EXCLUSIVO · ESTRENO 31.12.2026</p>
+            <button class="wrapped-preview-close" id="wrappedPreviewClose" type="button" aria-label="Cerrar adelanto">×</button>
+        </header>
+        <main class="wrapped-preview-main">
+            <p class="wrapped-preview-kicker">ANTES DEL GRAN RESUMEN…</p>
+            <h1 id="wrappedPreviewTitle">Unas pistas de <span>lo nuestro</span></h1>
+            <p class="wrapped-preview-lead">Cuatro señales pequeñas. Ninguna cuenta la historia completa. ¿Te atreves a juntar las piezas?</p>
+            <div class="wrapped-preview-cards">
+                <article class="wrapped-preview-card wrapped-preview-mood">
+                    <span class="wrapped-preview-index">PISTA 01 · ELIGE TU VIBRA</span>
+                    <div class="wrapped-preview-card-icon" aria-hidden="true">✦</div>
+                    <h2>¿Qué energía le ponemos a nuestro próximo capítulo?</h2>
+                    <p>Elige una y te contamos qué tipo de aventura nos queda perfecta.</p>
+                    <div class="wrapped-preview-moods" role="group" aria-label="Elige la vibra de nuestra aventura">
+                        <button type="button" data-preview-mood="laugh" aria-pressed="false">😂 <span>Risas</span></button>
+                        <button type="button" data-preview-mood="calm" aria-pressed="false">☁️ <span>Calma</span></button>
+                        <button type="button" data-preview-mood="adventure" aria-pressed="false">🧭 <span>Aventura</span></button>
+                    </div>
+                    <p class="wrapped-preview-answer" id="wrappedPreviewMoodAnswer" role="status" aria-live="polite">Toca una vibra para revelar una pista.</p>
+                </article>
+                <article class="wrapped-preview-card wrapped-preview-capsule">
+                    <span class="wrapped-preview-index">PISTA 02 · CÁPSULA DEL «ALGÚN DÍA»</span>
+                    <div class="wrapped-preview-cassette" aria-hidden="true"><span>♡</span><i></i><i></i></div>
+                    <h2>Un plan sin mapa</h2>
+                    <p>Hay una misión escondida en el Wrapped completo. No necesita preparación, solo ganas de hacer algo juntos.</p>
+                    <button class="wrapped-preview-reveal" id="wrappedPreviewReveal" type="button" data-default-label="Revelar una pista" aria-expanded="false" aria-controls="wrappedPreviewSpoiler"><span data-preview-reveal-label>Revelar una pista</span><span aria-hidden="true">↗</span></button>
+                    <p class="wrapped-preview-spoiler" id="wrappedPreviewSpoiler" hidden>Cuando llegue el momento, inventaremos un plan sobre la marcha y lo convertiremos en un recuerdo solo nuestro. 🌙</p>
+                </article>
+                <article class="wrapped-preview-card wrapped-preview-mystery">
+                    <span class="wrapped-preview-index">PISTA 03 · ARCHIVO SIN TÍTULO</span>
+                    <div class="wrapped-preview-mystery-icon" aria-hidden="true">∿</div>
+                    <h2>Una frecuencia fantasma</h2>
+                    <p>Hay algo que vuelve a sonar incluso cuando todo está en silencio.</p>
+                    <button class="wrapped-preview-reveal" type="button" data-preview-reveal data-default-label="Descifrar fragmento" aria-expanded="false" aria-controls="wrappedPreviewClueThree"><span data-preview-reveal-label>Descifrar fragmento</span><span aria-hidden="true">↗</span></button>
+                    <p class="wrapped-preview-spoiler" id="wrappedPreviewClueThree" hidden>La señal no viene de una canción. Aparece cuando una mirada dice «te entiendo» sin decir nada.</p>
+                </article>
+                <article class="wrapped-preview-card wrapped-preview-mystery">
+                    <span class="wrapped-preview-index">PISTA 04 · COORDENADA PERDIDA</span>
+                    <div class="wrapped-preview-mystery-icon" aria-hidden="true">⌖</div>
+                    <h2>La llave que no abre una puerta</h2>
+                    <p>Dos piezas parecen no tener relación… hasta que se encuentran.</p>
+                    <button class="wrapped-preview-reveal" type="button" data-preview-reveal data-default-label="Buscar otra señal" aria-expanded="false" aria-controls="wrappedPreviewClueFour"><span data-preview-reveal-label>Buscar otra señal</span><span aria-hidden="true">↗</span></button>
+                    <p class="wrapped-preview-spoiler" id="wrappedPreviewClueFour" hidden>La pista estaba a plena vista: el comienzo de una frase y el final de una risa guardan la misma clave.</p>
+                </article>
+            </div>
+            <p class="wrapped-preview-note"><span aria-hidden="true">🔒</span> Las cuatro pistas no revelan las historias reales. El Wrapped completo se desbloquea el 31 de diciembre.</p>
+        </main>
+        <footer class="wrapped-preview-footer"><span>HECHO CON AMOR · MIGUEL + ALEJA</span><span aria-hidden="true">✦　♡　♫</span></footer>
+    </div>
+
+    <div class="wrapped-experience" id="wrappedExperience" role="dialog" aria-modal="true" aria-label="Nuestro Wrapped 2026: 4 meses juntos" aria-hidden="true" hidden>
+        <div class="wrapped-year-intro" id="wrappedYearIntro" role="status" aria-label="Presentación de Wrapped 2026" aria-hidden="true" hidden>
+            <div class="wrapped-year-orbit wrapped-year-orbit-one" aria-hidden="true"></div>
+            <div class="wrapped-year-orbit wrapped-year-orbit-two" aria-hidden="true"></div>
+            <div class="wrapped-year-sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+            <div class="wrapped-year-stage wrapped-intro-stage" data-intro-stage="year">
+                <div class="wrapped-year-content">
+                    <p class="wrapped-year-kicker">MIGUEL + ALEJA</p>
+                    <h2 class="wrapped-year-digits" aria-label="2026">
+                        <span aria-hidden="true">2</span><span aria-hidden="true">0</span><span aria-hidden="true">2</span><span aria-hidden="true">6</span>
+                    </h2>
+                    <p class="wrapped-year-caption">NUESTRA HISTORIA, EN REPRODUCCIÓN</p>
+                    <div class="wrapped-year-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+            </div>
+            <div class="wrapped-message-stage wrapped-intro-stage" data-intro-stage="message" aria-hidden="true">
+                <p class="wrapped-message-kicker">CUATRO MESES · MIL RECUERDOS</p>
+                <div class="wrapped-message-ornament" aria-hidden="true">♡　♫　✦</div>
+                <p class="wrapped-message-copy">
+                    <span>He llevado la cuenta de todo nuestro recorrido:</span>
+                    <strong>cada risa, cada abrazo y cada instante que hizo de estos cuatro meses un lugar al que siempre quiero volver.</strong>
+                </p>
+                <p class="wrapped-message-signoff">Esta historia es nuestra. <span aria-hidden="true">💚</span></p>
+            </div>
+            <div class="wrapped-word-stage wrapped-intro-stage" data-intro-stage="wrapped" aria-hidden="true">
+                <p class="wrapped-word-kicker">NUESTROS MOMENTOS, EN UN SOLO LUGAR</p>
+                <div class="wrapped-word-frame">
+                    <span class="wrapped-word-disc" aria-hidden="true">♫</span>
+                    <h2 class="wrapped-word-title" aria-label="Wrapped">
+                        <span aria-hidden="true">W</span><span aria-hidden="true">R</span><span aria-hidden="true">A</span><span aria-hidden="true">P</span><span aria-hidden="true">P</span><span aria-hidden="true">E</span><span aria-hidden="true">D</span>
+                    </h2>
+                    <span class="wrapped-word-sparkle wrapped-word-sparkle-one" aria-hidden="true">✦</span>
+                    <span class="wrapped-word-sparkle wrapped-word-sparkle-two" aria-hidden="true">✧</span>
+                </div>
+                <div class="wrapped-word-badges"><span>4 MESES JUNTOS</span><span>17 HISTORIAS</span><span>2026</span></div>
+                <p class="wrapped-word-signoff">ESTO ES NUESTRO WRAPPED</p>
+            </div>
+        </div>
+        <div class="wrapped-final-reveal" id="wrappedFinalReveal" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true" hidden>
+            <button class="wrapped-final-close" id="wrappedFinalClose" type="button" aria-label="Cerrar Wrapped">×</button>
+            <div class="wrapped-final-sparkles" aria-hidden="true">✦　♡　♫　✧　✦</div>
+            <section class="wrapped-final-stage wrapped-final-year-stage" data-final-phase="year" aria-hidden="true" hidden>
+                <p class="wrapped-final-kicker">MIGUEL + ALEJA · 4 MESES JUNTOS</p>
+                <div class="wrapped-final-year-orbit" aria-hidden="true"><span>♫</span><i></i><i></i></div>
+                <h2><span>Wrapped</span><strong>2026</strong></h2>
+                <p>Nuestra historia, nuestros momentos y todo lo bonito que todavía nos espera.</p>
+                <div class="wrapped-final-year-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </section>
+            <section class="wrapped-final-stage" data-final-phase="farewell" aria-hidden="true" hidden>
+                <p class="wrapped-final-kicker">MIGUEL + ALEJA · 2026</p>
+                <div class="wrapped-final-ornament" aria-hidden="true">♡　♫　✦</div>
+                <h2>¡Uffff… qué año tan bonito!</h2>
+                <p>Y pensar que todavía nos queda tantísimo por vivir. ¿Nos vamos a casa, cierto? Allí nos esperan más risas, abrazos de esos que curan todo, nuestras canciones y planes que aún no sabemos que serán recuerdos.</p>
+                <p>Gracias por hacer que cada día tenga algo especial. Lo más bonito de nuestra historia todavía está por sonar. <span aria-hidden="true">💚</span></p>
+                <div class="wrapped-final-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </section>
+            <section class="wrapped-final-stage" data-final-phase="save" aria-hidden="true" hidden>
+                <p class="wrapped-final-kicker">UN RECUERDO PARA VOLVER A MIRAR</p>
+                <div class="wrapped-final-ornament" aria-hidden="true">✧　📸　✧</div>
+                <h2>¿Quieres guardar algo de este resumen?</h2>
+                <p>Preparamos un pedacito de estos cuatro meses para que te lo lleves contigo. Guárdalo y vuelve a sonreír cada vez que quieras recordar todo lo bonito que ya vivimos.</p>
+                <div class="wrapped-final-memory-seal" aria-hidden="true">NUESTRO<br>PEQUEÑO<br>UNIVERSO <span>♡</span></div>
+            </section>
+        </div>
+        <div class="wrapped-topbar">
+            <a class="wrapped-brand" href="index.html?capitulos=1" aria-label="Miguel y Aleja, 21 de agosto">
+                <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+                    <circle cx="40" cy="40" r="36" fill="#101b18" stroke="#d6b66f" stroke-width="1.5"/>
+                    <circle cx="40" cy="40" r="31" fill="none" stroke="#1db954" stroke-opacity=".72"/>
+                    <path d="M17 25h5l3-5 4 10 4-7h4" fill="none" stroke="#d6b66f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+                    <text x="40" y="46" fill="#fff8e9" font-family="Montserrat, sans-serif" font-size="17" font-weight="700" letter-spacing="-1" text-anchor="middle">M · A</text>
+                    <text x="40" y="59" fill="#b9ffd0" font-family="Montserrat, sans-serif" font-size="7" font-weight="600" letter-spacing="2" text-anchor="middle">21.08</text>
+                    <path d="m60 17 1.4 3.6L65 22l-3.6 1.4L60 27l-1.4-3.6L55 22l3.6-1.4L60 17Z" fill="#f3ce76"/>
+                </svg>
+            </a>
+            <div class="wrapped-progress" id="wrappedProgress" role="group" aria-label="Progreso de 17 historias">
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+                <span class="wrapped-progress-segment"><span></span></span>
+            </div>
+            <div class="wrapped-controls">
+                <button class="wrapped-music-button" id="wrappedMusicToggle" type="button" aria-pressed="false" aria-label="Reproducir nuestra canción">♫ <span>Música</span></button>
+                <button class="wrapped-close" id="wrappedClose" type="button" aria-label="Cerrar Wrapped">×</button>
+            </div>
+            <audio id="wrappedAudio" loop preload="none" aria-label="Nuestra canción">
+                <source src="audios/Cancion.mp3" type="audio/mpeg">
+                Tu navegador no puede reproducir este audio.
+            </audio>
+            <p class="wrapped-audio-status sr-only" id="wrappedAudioStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <main class="wrapped-story-stage" id="wrappedStoryStage" aria-live="polite">
+            <div class="wrapped-shapes" aria-hidden="true">
+                <span class="wrapped-shape wrapped-shape-orbit"></span>
+                <span class="wrapped-shape wrapped-shape-disc"></span>
+                <span class="wrapped-shape wrapped-shape-ribbon"></span>
+                <span class="wrapped-shape wrapped-shape-glow"></span>
+                <span class="wrapped-particle"></span><span class="wrapped-particle"></span>
+                <span class="wrapped-particle"></span><span class="wrapped-particle"></span>
+                <span class="wrapped-particle"></span><span class="wrapped-particle"></span>
+                <span class="wrapped-particle"></span><span class="wrapped-particle"></span>
+                <span class="wrapped-particle"></span><span class="wrapped-particle"></span>
+                <span class="wrapped-particle"></span><span class="wrapped-particle"></span>
+            </div>
+
+            <section class="wrapped-slide wrapped-cover is-active" data-slide="0" aria-hidden="false" aria-labelledby="wrappedTitle">
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">MIGUEL + ALEJA · EDICIÓN NAVIDEÑA</p>
+                <div class="wrapped-cover-art wrapped-enter wrapped-enter-two">
+                    <img src="Imagenes/Imagen1.jpeg" alt="Foto de portada de nuestro Wrapped" decoding="async">
+                    <span aria-hidden="true">2026</span>
+                </div>
+                <div class="wrapped-cover-snapshots wrapped-enter wrapped-enter-three" aria-label="Tres fotos de nuestros recuerdos">
+                    <figure><img src="Imagenes/Imagen2.jpeg" alt="Miguel y Aleja compartiendo un beso al aire libre" loading="eager" decoding="async"><figcaption>Un beso</figcaption></figure>
+                    <figure><img src="Imagenes/Imagen3.jpeg" alt="Un momento juntos con nuestro peluche favorito" loading="eager" decoding="async"><figcaption>Un abrazo</figcaption></figure>
+                </div>
+                <h1 class="wrapped-title wrapped-enter wrapped-enter-four" id="wrappedTitle">Nuestro Wrapped <span>2026</span> 🎄✨</h1>
+                <p class="wrapped-lead wrapped-enter wrapped-enter-five">4 meses siendo mi destino favorito</p>
+                <div class="wrapped-cover-ribbon wrapped-enter wrapped-enter-five" aria-label="Risas sin cuenta, abrazos infinitos y tú">
+                    <span>Risas sin cuenta</span><span>Abrazos infinitos</span><span>Tú, siempre tú</span>
+                </div>
+            </section>
+
+            <section class="wrapped-slide wrapped-stats" data-slide="1" aria-hidden="true" aria-labelledby="wrappedStatsTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">EL TIEMPO A TU LADO SUENA MEJOR</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedStatsTitle">Desde el <span>21 de agosto</span></h2>
+                <div class="wrapped-stats-grid">
+                    <article class="wrapped-stat-card wrapped-enter wrapped-enter-three">
+                        <strong data-count="0">0</strong>
+                        <span>días juntos</span>
+                    </article>
+                    <article class="wrapped-stat-card wrapped-stat-card-hours wrapped-enter wrapped-enter-four">
+                        <strong data-count="0">0</strong>
+                        <span>horas pensando en ti</span>
+                    </article>
+                    <article class="wrapped-stat-card wrapped-stat-card-months wrapped-enter wrapped-enter-five">
+                        <strong>4</strong>
+                        <span>meses eligiéndonos</span>
+                    </article>
+                </div>
+                <p class="wrapped-infinite-laughs wrapped-enter wrapped-enter-five">Infinitas risas <span aria-hidden="true">∞</span></p>
+                <p class="wrapped-stats-footnote">Y todavía no existe una cifra para todo lo que te quiero.</p>
+                <p class="wrapped-stats-extra wrapped-enter wrapped-enter-five">La estadística que más me gusta: todos los días puedo volver a elegirte.</p>
+            </section>
+
+            <section class="wrapped-slide wrapped-status" data-slide="2" aria-hidden="true" aria-labelledby="wrappedStatusTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">SOUND STATUS · AHORA MISMO</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedStatusTitle">Tu estado actual</h2>
+                <article class="wrapped-status-card wrapped-enter wrapped-enter-three">
+                    <div class="wrapped-status-orbit" aria-hidden="true"><span>100%</span></div>
+                    <p class="wrapped-status-label">INSEPARABLES<br>Y ENAMORADOS</p>
+                    <div class="wrapped-status-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <p class="wrapped-status-caption">Nuestra canción favorita: estar juntos.</p>
+                    <div class="wrapped-status-tags"><span>Mi lugar seguro</span><span>Mi mejor plan</span><span>Mi persona favorita</span></div>
+                    <p class="wrapped-status-extra">SUBESTADO: pensando en ti incluso cuando estoy haciendo otra cosa.</p>
+                </article>
+            </section>
+
+            <section class="wrapped-slide wrapped-moments" data-slide="3" aria-hidden="true" aria-labelledby="wrappedMomentsTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">NUESTROS GRANDES ÉXITOS</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedMomentsTitle">Top 3 momentos</h2>
+                <ol class="wrapped-tracklist">
+                    <li class="wrapped-track wrapped-enter wrapped-enter-three"><span class="wrapped-track-rank">01</span><span class="wrapped-track-play" aria-hidden="true">▶</span><span class="wrapped-track-copy"><strong>El día que nos hicimos novios</strong><small>El comienzo de nuestro favorito</small></span><span class="wrapped-track-wave" aria-hidden="true">♫</span></li>
+                    <li class="wrapped-track wrapped-enter wrapped-enter-four"><span class="wrapped-track-rank">02</span><span class="wrapped-track-play" aria-hidden="true">▶</span><span class="wrapped-track-copy"><strong>Nuestras charlas hasta la madrugada</strong><small>Una canción que nunca termina</small></span><span class="wrapped-track-wave" aria-hidden="true">♫</span></li>
+                    <li class="wrapped-track wrapped-enter wrapped-enter-five"><span class="wrapped-track-rank">03</span><span class="wrapped-track-play" aria-hidden="true">▶</span><span class="wrapped-track-copy"><strong>Ver películas juntos en diciembre</strong><small>Navidad sabe mejor contigo</small></span><span class="wrapped-track-wave" aria-hidden="true">♫</span></li>
+                </ol>
+                <p class="wrapped-bonus-track wrapped-enter wrapped-enter-five"><span>04 · BONUS TRACK</span> Ese abrazo que convierte cualquier día en uno mejor <span aria-hidden="true">♡</span></p>
+            </section>
+
+            <section class="wrapped-slide wrapped-receipt-slide" data-slide="4" aria-hidden="true" aria-labelledby="wrappedReceiptTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">UN RECIBO QUE GUARDAMOS PARA SIEMPRE</p>
+                <article class="wrapped-receipt wrapped-enter wrapped-enter-two">
+                    <header class="wrapped-receipt-header">
+                        <span class="wrapped-receipt-sparkle" aria-hidden="true">✦</span>
+                        <h2 id="wrappedReceiptTitle">RECUERDOS &amp; CO.</h2>
+                        <p>TIENDA: NUESTRA HISTORIA<br>FECHA: 21 AGO — 21 DIC 2026</p>
+                    </header>
+                    <div class="wrapped-receipt-rule" aria-hidden="true"></div>
+                    <ul class="wrapped-receipt-items">
+                        <li><span>01 · EL PRIMER «SÍ»</span><strong>INOLVIDABLE</strong></li>
+                        <li><span>02 · CHARLAS SIN FIN</span><strong>UNA MÁS</strong></li>
+                        <li><span>03 · PELÍCULAS EN DICIEMBRE</span><strong>PLAN PERFECTO</strong></li>
+                        <li><span>04 · RISAS Y ABRAZOS</span><strong>SIN LÍMITE</strong></li>
+                        <li><span>05 · FOTOS PARA VOLVER A VER</span><strong>OTRA VEZ</strong></li>
+                        <li><span>06 · PASEOS DE LA MANO</span><strong>MI RUTA</strong></li>
+                        <li><span>07 · ESTAR JUNTOS</span><strong>MI FAVORITO</strong></li>
+                    </ul>
+                    <div class="wrapped-receipt-rule" aria-hidden="true"></div>
+                    <div class="wrapped-receipt-total"><span>TOTAL</span><strong>4 MESES MÁS ENAMORADOS</strong></div>
+                    <footer class="wrapped-receipt-footer">
+                        <p>GRACIAS POR ELEGIRNOS</p>
+                        <span aria-hidden="true">♡ ♡ ♡</span>
+                        <p>ESTE AMOR NO TIENE DEVOLUCIÓN</p>
+                    </footer>
+                </article>
+            </section>
+
+            <section class="wrapped-slide wrapped-aura-slide" data-slide="5" aria-hidden="true" aria-labelledby="wrappedAuraTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">TU ENERGÍA FAVORITA</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedAuraTitle">Tu aura</h2>
+                <div class="wrapped-aura wrapped-enter wrapped-enter-three" aria-label="Ternura, paciencia, mi refugio y la mejor novia">
+                    <span class="wrapped-aura-glow"></span>
+                    <span class="wrapped-aura-word wrapped-aura-word-one">Ternura</span>
+                    <span class="wrapped-aura-word wrapped-aura-word-two">Paciencia</span>
+                    <span class="wrapped-aura-word wrapped-aura-word-three">Mi refugio</span>
+                    <span class="wrapped-aura-word wrapped-aura-word-four">La mejor novia</span>
+                    <span class="wrapped-aura-core" aria-hidden="true">✦</span>
+                </div>
+                <p class="wrapped-aura-caption wrapped-enter wrapped-enter-four">Contigo, todo se siente un poquito más bonito.</p>
+                <p class="wrapped-aura-extra wrapped-enter wrapped-enter-five">Tu superpoder secreto: hacer que lo cotidiano se sienta especial.</p>
+            </section>
+
+            <section class="wrapped-slide wrapped-song-slide" data-slide="6" aria-hidden="true" aria-labelledby="wrappedSongTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">EN REPETICIÓN TODO EL AÑO</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedSongTitle">Nuestra canción</h2>
+                <article class="wrapped-song-card wrapped-enter wrapped-enter-three">
+                    <div class="wrapped-song-photo">
+                        <img src="Imagenes/Imagen2.jpeg" alt="Miguel y Aleja compartiendo un beso al aire libre" loading="eager" decoding="async">
+                        <span class="wrapped-song-disc" aria-hidden="true">♫</span>
+                    </div>
+                    <div class="wrapped-song-copy">
+                        <strong>Nuestra canción</strong>
+                        <span>La banda sonora de estar juntos</span>
+                    </div>
+                    <div class="wrapped-song-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="wrapped-song-progress" aria-hidden="true"><span></span></div>
+                    <div class="wrapped-song-time" aria-hidden="true"><span>0:21</span><span>∞</span></div>
+                </article>
+                <p class="wrapped-hint wrapped-enter wrapped-enter-four">Una melodía que siempre nos encuentra.</p>
+                <div class="wrapped-song-tags wrapped-enter wrapped-enter-five"><span>El comienzo</span><span>Nuestras tardes</span><span>Siempre</span></div>
+                <p class="wrapped-song-memory wrapped-enter wrapped-enter-five">Reproducir en bucle: nuestras risas, nuestras charlas y cada reencuentro.</p>
+            </section>
+
+            <section class="wrapped-slide wrapped-small-things-slide" data-slide="7" aria-hidden="true" aria-labelledby="wrappedSmallThingsTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">LO MEJOR TAMBIÉN ESTÁ EN LO COTIDIANO</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedSmallThingsTitle">Nuestro lenguaje</h2>
+                <div class="wrapped-small-things">
+                    <article class="wrapped-small-thing wrapped-enter wrapped-enter-three"><span aria-hidden="true">☾</span><strong>Charlas sin mirar la hora</strong><small>Y siempre queda algo más por contar.</small></article>
+                    <article class="wrapped-small-thing wrapped-enter wrapped-enter-four"><span aria-hidden="true">♡</span><strong>Risas que aparecen solas</strong><small>Los mejores momentos no se planean.</small></article>
+                    <article class="wrapped-small-thing wrapped-enter wrapped-enter-five"><span aria-hidden="true">✦</span><strong>Elegirnos, una y otra vez</strong><small>Ese es nuestro pequeño gran ritual.</small></article>
+                    <article class="wrapped-small-thing wrapped-enter wrapped-enter-four"><span aria-hidden="true">♫</span><strong>Una canción que nos encuentra</strong><small>Y hace que cualquier momento tenga banda sonora.</small></article>
+                    <article class="wrapped-small-thing wrapped-enter wrapped-enter-five"><span aria-hidden="true">☀</span><strong>Un paseo que se vuelve recuerdo</strong><small>Lo bonito es descubrir el mundo a tu lado.</small></article>
+                </div>
+            </section>
+
+            <section class="wrapped-slide wrapped-next-slide" data-slide="8" aria-hidden="true" aria-labelledby="wrappedNextTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">EL PRÓXIMO CAPÍTULO NOS ESPERA</p>
+                <div class="wrapped-next-orbit wrapped-enter wrapped-enter-two" aria-hidden="true"><span>∞</span></div>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-three" id="wrappedNextTitle">Lo más bonito aún está por sonar</h2>
+                <p class="wrapped-lead wrapped-enter wrapped-enter-four">Gracias por estos cuatro meses. Me encanta todo lo que todavía nos queda por vivir.</p>
+                <div class="wrapped-next-moments wrapped-enter wrapped-enter-five" aria-label="Paseos, abrazos y nuevos recuerdos"><span>Próximos paseos</span><span>Más abrazos</span><span>Mil recuerdos nuevos</span></div>
+                <a class="wrapped-next-link wrapped-enter wrapped-enter-five" href="cuatro-meses.html">Volver a nuestra historia <span aria-hidden="true">↗</span></a>
+            </section>
+
+            <section class="wrapped-slide wrapped-photo-wall-slide" data-slide="9" aria-hidden="true" aria-labelledby="wrappedPhotoWallTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">UNA FOTO, MIL VECES «QUÉ BONITO FUE»</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedPhotoWallTitle">Nuestro rollo de cámara</h2>
+                <div class="wrapped-photo-wall">
+                    <figure class="wrapped-photo-tile wrapped-enter wrapped-enter-three">
+                        <img src="Imagenes3meses/WhatsApp%20Image%202026-11-10%20at%207.30.02%20PM%20(2).jpeg" alt="Miguel y Aleja paseando bajo paraguas de colores" loading="eager" decoding="async">
+                        <figcaption>Un paseo bajo los colores</figcaption>
+                    </figure>
+                    <figure class="wrapped-photo-tile wrapped-photo-tile-portrait wrapped-enter wrapped-enter-four">
+                        <img src="Imagenes3meses/WhatsApp%20Image%202026-11-10%20at%207.30.06%20PM%20(3).jpeg" alt="Las manos de ambos formando un corazón entre flores" loading="eager" decoding="async">
+                        <figcaption>Un corazón entre flores</figcaption>
+                    </figure>
+                    <figure class="wrapped-photo-tile wrapped-enter wrapped-enter-five">
+                        <img src="Imagenes3meses/WhatsApp%20Image%202026-11-10%20at%207.30.07%20PM%20(1).jpeg" alt="Aleja y Miguel sonriendo con una vista de las montañas" loading="eager" decoding="async">
+                        <figcaption>Una vista para compartir</figcaption>
+                    </figure>
+                    <figure class="wrapped-photo-tile wrapped-photo-tile-close wrapped-enter wrapped-enter-three">
+                        <img src="Imagenes3meses/WhatsApp%20Image%202026-11-10%20at%207.30.08%20PM.jpeg" alt="Un beso tierno de Miguel y Aleja al aire libre" loading="eager" decoding="async">
+                        <figcaption>Un beso para guardar</figcaption>
+                    </figure>
+                </div>
+                <p class="wrapped-photo-wall-note wrapped-enter wrapped-enter-five">Este álbum siempre tiene espacio para una foto más.</p>
+                <div class="wrapped-photo-wall-stats wrapped-enter wrapped-enter-five"><span>1 cámara</span><span>2 corazones</span><span>mil recuerdos</span></div>
+            </section>
+
+            <section class="wrapped-slide wrapped-timeline-slide" data-slide="10" aria-hidden="true" aria-labelledby="wrappedTimelineTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">EL MAPA DE NUESTRO PEQUEÑO UNIVERSO</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedTimelineTitle">Tres escenas, una historia</h2>
+                <div class="wrapped-timeline">
+                    <article class="wrapped-timeline-stop wrapped-enter wrapped-enter-three">
+                        <span class="wrapped-timeline-marker">01</span>
+                        <div><small>21 DE AGOSTO</small><strong>El día que empezó nuestro «nosotros»</strong><p>El primer capítulo de mi historia favorita.</p></div>
+                        <img src="Imagenes/Imagen1.jpeg" alt="Una selfie de Miguel y Aleja" loading="eager" decoding="async">
+                    </article>
+                    <article class="wrapped-timeline-stop wrapped-enter wrapped-enter-four">
+                        <span class="wrapped-timeline-marker">02</span>
+                        <div><small>EN CADA CONVERSACIÓN</small><strong>Siempre hay algo más que contarnos</strong><p>Las horas pasan; las ganas de hablar, no.</p></div>
+                        <img src="Imagenes/Imagen3.jpeg" alt="Aleja y Miguel abrazados junto a un peluche" loading="eager" decoding="async">
+                    </article>
+                    <article class="wrapped-timeline-stop wrapped-enter wrapped-enter-five">
+                        <span class="wrapped-timeline-marker">03</span>
+                        <div><small>DICIEMBRE Y LOS DÍAS QUE VIENEN</small><strong>Más planes para guardar juntos</strong><p>Que nunca nos falten historias que contar.</p></div>
+                        <img src="Imagenes/Imagen2.jpeg" alt="Un beso compartido al aire libre" loading="eager" decoding="async">
+                    </article>
+                </div>
+            </section>
+
+            <section class="wrapped-slide wrapped-memory-flip-slide" data-slide="11" aria-hidden="true" aria-labelledby="wrappedFlipTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">TOCA UNA FOTO PARA ABRIR EL RECUERDO</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedFlipTitle">Pequeñas postales secretas</h2>
+                <p class="wrapped-flip-instruction wrapped-enter wrapped-enter-three">Cada imagen guarda una razón para volver a sonreír.</p>
+                <div class="wrapped-flip-gallery">
+                    <button class="wrapped-memory-card wrapped-enter wrapped-enter-three" type="button" aria-label="Revelar postal: la primera foto de muchas" aria-pressed="false">
+                        <span class="wrapped-memory-card-inner">
+                            <span class="wrapped-memory-card-front"><img src="Imagenes/Imagen1.jpeg" alt="" loading="eager" decoding="async"><span>Gira esta postal ✦</span></span>
+                            <span class="wrapped-memory-card-back"><span>01</span><strong>La primera foto de muchas</strong><small>Un recuerdo que siempre merece otra mirada.</small></span>
+                        </span>
+                    </button>
+                    <button class="wrapped-memory-card wrapped-enter wrapped-enter-four" type="button" aria-label="Revelar postal: un beso que dice todo" aria-pressed="false">
+                        <span class="wrapped-memory-card-inner">
+                            <span class="wrapped-memory-card-front"><img src="Imagenes/Imagen2.jpeg" alt="" loading="eager" decoding="async"><span>Gira esta postal ✦</span></span>
+                            <span class="wrapped-memory-card-back"><span>02</span><strong>Un beso que dice todo</strong><small>Mi parte favorita es tenerte cerquita.</small></span>
+                        </span>
+                    </button>
+                    <button class="wrapped-memory-card wrapped-enter wrapped-enter-five" type="button" aria-label="Revelar postal: un abrazo que se siente hogar" aria-pressed="false">
+                        <span class="wrapped-memory-card-inner">
+                            <span class="wrapped-memory-card-front"><img src="Imagenes/Imagen3.jpeg" alt="" loading="eager" decoding="async"><span>Gira esta postal ✦</span></span>
+                            <span class="wrapped-memory-card-back"><span>03</span><strong>Un abrazo que se siente hogar</strong><small>Contigo, hasta lo sencillo es especial.</small></span>
+                        </span>
+                    </button>
+                </div>
+                <p class="wrapped-flip-footnote">Puedes abrir las tres; aquí no hay límite de repeticiones.</p>
+            </section>
+
+            <section class="wrapped-slide wrapped-recipe-slide" data-slide="12" aria-hidden="true" aria-labelledby="wrappedRecipeTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">RECETA PARA SENTIRNOS EN CASA</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedRecipeTitle">Un poquito de ti, un poquito de mí</h2>
+                <article class="wrapped-recipe-card wrapped-enter wrapped-enter-three">
+                    <div class="wrapped-recipe-stamp" aria-hidden="true">M <span>+</span> A</div>
+                    <p class="wrapped-recipe-intro">Mezclar con calma y compartir sin medida:</p>
+                    <ul>
+                        <li><span>∞</span><strong>Charlas hasta tarde</strong><small>al gusto</small></li>
+                        <li><span>♡</span><strong>Risas que aparecen solas</strong><small>una buena porción</small></li>
+                        <li><span>✦</span><strong>Paciencia y ternura</strong><small>todos los días</small></li>
+                        <li><span>☀</span><strong>Un abrazo de mi persona favorita</strong><small>para terminar</small></li>
+                    </ul>
+                    <footer>Servir con un «te quiero» y repetir siempre.</footer>
+                </article>
+                <div class="wrapped-recipe-sparkles" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span><span>♫</span></div>
+            </section>
+
+            <section class="wrapped-slide wrapped-mood-slide" data-slide="13" aria-hidden="true" aria-labelledby="wrappedMoodTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">UNA PREGUNTA MUY IMPORTANTE</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedMoodTitle">Elige nuestro mood</h2>
+                <p class="wrapped-mood-prompt wrapped-enter wrapped-enter-three">Si hoy fuera una cita nuestra, ¿qué plan ponemos en repeat?</p>
+                <div class="wrapped-mood-choices">
+                    <button class="wrapped-mood-choice wrapped-enter wrapped-enter-three" type="button" data-mood="cine" aria-pressed="false">
+                        <span aria-hidden="true">🍿</span><strong>Modo peli</strong><small>Manta, palomitas y cerquita</small>
+                    </button>
+                    <button class="wrapped-mood-choice wrapped-enter wrapped-enter-four" type="button" data-mood="paseo" aria-pressed="false">
+                        <span aria-hidden="true">🌙</span><strong>Modo paseo</strong><small>Sin ruta, pero de la mano</small>
+                    </button>
+                    <button class="wrapped-mood-choice wrapped-enter wrapped-enter-five" type="button" data-mood="charla" aria-pressed="false">
+                        <span aria-hidden="true">💬</span><strong>Modo charla</strong><small>“Un ratito más” hasta tarde</small>
+                    </button>
+                </div>
+                <p class="wrapped-mood-result" id="wrappedMoodResult" role="status" aria-live="polite" aria-atomic="true">Elige un mood y te preparo el plan perfecto 💚</p>
+                <p class="wrapped-mood-footnote wrapped-enter wrapped-enter-five">Spoiler: cualquier plan contigo ya empieza ganando.</p>
+            </section>
+
+            <section class="wrapped-slide wrapped-bingo-slide" data-slide="14" aria-hidden="true" aria-labelledby="wrappedBingoTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">MINIJUEGO · BINGO DE NOSOTROS</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedBingoTitle">¿Cuántas nos pasan?</h2>
+                <p class="wrapped-bingo-prompt wrapped-enter wrapped-enter-three">Marca las que sí nos representan (o las que queremos repetir).</p>
+                <div class="wrapped-bingo-board wrapped-enter wrapped-enter-four" id="wrappedBingoBoard" role="group" aria-label="Casillas del bingo de nosotros">
+                    <button class="wrapped-bingo-cell" type="button" aria-pressed="false">Una charla se vuelve madrugada</button>
+                    <button class="wrapped-bingo-cell" type="button" aria-pressed="false">Nos reímos por cualquier cosa</button>
+                    <button class="wrapped-bingo-cell" type="button" aria-pressed="false">“Un ratito más”</button>
+                    <button class="wrapped-bingo-cell" type="button" aria-pressed="false">Un abrazo arregla el día</button>
+                    <button class="wrapped-bingo-cell wrapped-bingo-center" type="button" aria-pressed="false"><span>♡</span>Nos elegimos</button>
+                    <button class="wrapped-bingo-cell" type="button" aria-pressed="false">Una canción trae recuerdos</button>
+                    <button class="wrapped-bingo-cell" type="button" aria-pressed="false">Las fotos nos hacen volver</button>
+                    <button class="wrapped-bingo-cell" type="button" aria-pressed="false">Ya estamos planeando otra cita</button>
+                    <button class="wrapped-bingo-cell" type="button" aria-pressed="false">Estar juntos es el mejor plan</button>
+                </div>
+                <p class="wrapped-bingo-status" id="wrappedBingoStatus" role="status" aria-live="polite" aria-atomic="true">Completa una línea para cantar ¡BINGO!</p>
+                <button class="wrapped-bingo-reset" id="wrappedBingoReset" type="button">Limpiar tablero ↻</button>
+            </section>
+
+            <section class="wrapped-slide wrapped-date-slide" data-slide="15" aria-hidden="true" aria-labelledby="wrappedDateTitle" inert>
+                <p class="wrapped-kicker wrapped-enter wrapped-enter-one">EL AZAR YA TIENE UN PLAN</p>
+                <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedDateTitle">Ruleta de nuestra próxima cita</h2>
+                <p class="wrapped-date-prompt wrapped-enter wrapped-enter-three">Toca el dado y deja que Cupido elija el siguiente recuerdo.</p>
+                <div class="wrapped-date-dice wrapped-enter wrapped-enter-three" id="wrappedDateDice" aria-hidden="true">🎲</div>
+                <article class="wrapped-date-result" id="wrappedDateResult" aria-live="polite" aria-atomic="true">
+                    <span id="wrappedDateEmoji" aria-hidden="true">✨</span>
+                    <div><strong id="wrappedDatePlan">Tu próxima cita está esperando</strong><p id="wrappedDateDescription">Lanza el dado para descubrir el plan.</p></div>
+                </article>
+                <button class="wrapped-date-roll wrapped-enter wrapped-enter-four" id="wrappedDateRoll" type="button">¡Sorpréndeme! 🎲</button>
+                <p class="wrapped-date-footnote wrapped-enter wrapped-enter-five">Regla del juego: el premio siempre es pasar tiempo juntos.</p>
+            </section>
+
+            <section class="wrapped-slide wrapped-summary-slide" data-slide="16" aria-hidden="true" aria-labelledby="wrappedSummaryTitle" inert>
+                <div class="wrapped-summary-content" id="wrappedSummaryContent" hidden>
+                    <p class="wrapped-kicker wrapped-enter wrapped-enter-one">UN RECUERDO FAVORITO, LISTO PARA GUARDAR</p>
+                    <article class="wrapped-poster wrapped-enter wrapped-enter-two" id="wrappedPoster">
+                        <header class="wrapped-poster-header">
+                            <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+                                <circle cx="40" cy="40" r="36" fill="#101b18" stroke="#d6b66f" stroke-width="1.5"/>
+                                <circle cx="40" cy="40" r="31" fill="none" stroke="#1db954" stroke-opacity=".72"/>
+                                <path d="M17 25h5l3-5 4 10 4-7h4" fill="none" stroke="#d6b66f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+                                <text x="40" y="46" fill="#fff8e9" font-family="Montserrat, sans-serif" font-size="17" font-weight="700" letter-spacing="-1" text-anchor="middle">M · A</text>
+                                <text x="40" y="59" fill="#b9ffd0" font-family="Montserrat, sans-serif" font-size="7" font-weight="600" letter-spacing="2" text-anchor="middle">21.08</text>
+                                <path d="m60 17 1.4 3.6L65 22l-3.6 1.4L60 27l-1.4-3.6L55 22l3.6-1.4L60 17Z" fill="#f3ce76"/>
+                            </svg>
+                            <span>NUESTRO WRAPPED <small>MIGUEL + ALEJA · EDICIÓN 2026</small></span>
+                            <span class="wrapped-poster-year" aria-hidden="true">’26</span>
+                        </header>
+                        <div class="wrapped-poster-title">
+                            <p>CUATRO MESES DE</p>
+                            <h2 id="wrappedSummaryTitle">Elegirnos, una y otra vez</h2>
+                        </div>
+                        <img class="wrapped-poster-photo" src="Imagenes/Imagen2.jpeg" alt="Miguel y Aleja compartiendo un beso al aire libre" loading="eager" decoding="async">
+                        <div class="wrapped-poster-photo-strip" aria-label="Más recuerdos de estos cuatro meses">
+                            <figure><img src="Imagenes/Imagen1.jpeg" alt="Una selfie de Miguel y Aleja" loading="eager" decoding="async"><figcaption>El comienzo</figcaption></figure>
+                            <figure><img src="Imagenes/Imagen3.jpeg" alt="Miguel y Aleja abrazados junto a un peluche" loading="eager" decoding="async"><figcaption>Mi lugar seguro</figcaption></figure>
+                            <figure><img src="Imagenes3meses/WhatsApp%20Image%202026-11-10%20at%207.30.02%20PM%20(2).jpeg" alt="Miguel y Aleja paseando bajo paraguas de colores" loading="eager" decoding="async"><figcaption>Un paseo juntos</figcaption></figure>
+                        </div>
+                        <div class="wrapped-poster-stats">
+                            <div><strong data-summary-count="days">0</strong><span>días juntos</span></div>
+                            <div><strong data-summary-count="hours">0</strong><span>horas pensando en ti</span></div>
+                            <div><strong>∞</strong><span>risas que guardar</span></div>
+                            <div><strong>100%</strong><span>inseparables</span></div>
+                        </div>
+                        <section class="wrapped-poster-highlights" aria-label="Momentos destacados">
+                            <p>LOS MOMENTOS QUE REPETIRÍAMOS</p>
+                            <div><span>01 · EL INICIO</span><strong>El día que nos hicimos novios</strong></div>
+                            <div><span>02 · NUESTRA COSTUMBRE</span><strong>Charlas que le ganan al reloj</strong></div>
+                            <div><span>03 · DICIEMBRE</span><strong>Películas, manta y tú cerquita</strong></div>
+                        </section>
+                        <div class="wrapped-poster-song">
+                            <span class="wrapped-poster-song-icon" aria-hidden="true">♫</span>
+                            <span><small>NUESTRA CANCIÓN</small><strong>La banda sonora de estar juntos</strong></span>
+                            <span class="wrapped-poster-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="wrapped-poster-connection">
+                            <div><span>NIVEL DE CONEXIÓN</span><strong>100% · INSEPARABLES</strong></div>
+                            <div class="wrapped-poster-meter" aria-hidden="true"><span></span></div>
+                        </div>
+                        <blockquote class="wrapped-poster-quote">“A tu lado, los días corren bonito y las horas siempre se quedan cortas.”</blockquote>
+                        <footer class="wrapped-poster-seal">Nuestro Wrapped 2026 <span>•</span> 4 Meses <span>•</span> Hecho con amor</footer>
+                    </article>
+                    <button class="wrapped-download-button wrapped-enter wrapped-enter-four" id="wrappedDownload" type="button">Descargar mi Resumen 📸</button>
+                    <a class="wrapped-download-fallback" id="wrappedDownloadFallback" href="#" download="nuestro-wrapped-2026.png" hidden>Si no comenzó automáticamente, toca aquí para guardar el PNG.</a>
+                    <p class="wrapped-download-status" id="wrappedDownloadStatus" role="status" aria-live="polite"></p>
+                </div>
+            </section>
+        </main>
+        <div class="wrapped-footer" aria-live="polite">
+            <button class="wrapped-wait-prompt" id="wrappedContinuePrompt" type="button" aria-label="Desliza o toca para continuar">Desliza o toca para continuar ➜</button>
+        </div>
     </div>
 
     <nav class="chapter-nav" id="chapterNav" aria-label="Cambiar capítulo" hidden>
@@ -385,5 +932,6 @@
     </main>
 
     <script src="script.js?v=20261129-chapter3-launch-v1" defer></script>
+    <script src="wrapped.js?v=20261202-wrapped-v22" defer></script>
 </body>
 </html>
