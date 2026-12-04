@@ -56,7 +56,7 @@
         'wrapped-track-12.mp3'
     ].map(fileName => ({
         fileName,
-        src: `musica%20wrapped/${encodeURIComponent(fileName)}`
+        src: `musica%20wrapped/${encodeURIComponent(fileName)}?v=96k`
     }));
     const trackStartRegions = [
         { name: 'inicio', start: 0.02, end: 0.2 },
@@ -247,7 +247,6 @@
         activeTrackIndex = trackIndex;
         audio.preload = 'metadata';
         audio.src = track.src;
-        audio.load();
         const startAfterMetadata = () => {
             soundtrackMetadataHandler = null;
             const targetSlide = soundtrackPendingSlideIndex;
@@ -266,6 +265,7 @@
         soundtrackPendingSlideIndex = slideIndex;
         soundtrackMetadataHandler = startAfterMetadata;
         audio.addEventListener('loadedmetadata', startAfterMetadata, { once: true });
+        audio.load();
     }
 
     function scheduleSoundtrackForSlide(slideIndex) {

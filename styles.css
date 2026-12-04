@@ -9383,6 +9383,63 @@
         .wrapped-experience.wrapped-theme-15 .wrapped-shapes { filter: hue-rotate(210deg) saturate(1.15); }
         .wrapped-experience.wrapped-theme-16 .wrapped-shapes { filter: hue-rotate(285deg) saturate(1.12); }
         .wrapped-experience.wrapped-theme-17 .wrapped-shapes { filter: hue-rotate(35deg) saturate(1.12); }
+        .wrapped-experience.wrapped-theme-1,
+        .wrapped-experience.wrapped-theme-7,
+        .wrapped-experience.wrapped-theme-13 { --wrapped-story-accent: 245, 93, 184; }
+        .wrapped-experience.wrapped-theme-2,
+        .wrapped-experience.wrapped-theme-8,
+        .wrapped-experience.wrapped-theme-14 { --wrapped-story-accent: 29, 215, 96; }
+        .wrapped-experience.wrapped-theme-3,
+        .wrapped-experience.wrapped-theme-9,
+        .wrapped-experience.wrapped-theme-15 { --wrapped-story-accent: 255, 209, 102; }
+        .wrapped-experience.wrapped-theme-4,
+        .wrapped-experience.wrapped-theme-10,
+        .wrapped-experience.wrapped-theme-16 { --wrapped-story-accent: 167, 112, 255; }
+        .wrapped-experience.wrapped-theme-5,
+        .wrapped-experience.wrapped-theme-11,
+        .wrapped-experience.wrapped-theme-17 { --wrapped-story-accent: 71, 220, 207; }
+        .wrapped-experience.wrapped-theme-6,
+        .wrapped-experience.wrapped-theme-12,
+        .wrapped-experience.wrapped-theme-18 { --wrapped-story-accent: 255, 138, 116; }
+        .wrapped-slide { position: relative; isolation: isolate; }
+        .wrapped-slide::before {
+            position: absolute;
+            z-index: -1;
+            inset: 9% 12%;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(var(--wrapped-story-accent, 245, 93, 184), 0.24), transparent 68%);
+            content: "";
+            opacity: 0.5;
+            pointer-events: none;
+            transform: scale(0.82);
+        }
+        .wrapped-slide.is-active::before { animation: wrapped-story-aura 6s ease-in-out infinite alternate; }
+        @keyframes wrapped-story-aura {
+            from { opacity: 0.34; transform: scale(0.82) translate3d(-2%, 1%, 0); }
+            to { opacity: 0.82; transform: scale(1.12) translate3d(2%, -1%, 0); }
+        }
+        .wrapped-slide.is-active .wrapped-title.wrapped-enter,
+        .wrapped-slide.is-active .wrapped-heading.wrapped-enter {
+            animation-name: wrapped-kinetic-title, wrapped-entry-glow;
+            animation-duration: 1.05s, 4.6s;
+            animation-timing-function: var(--wrapped-ease), ease-in-out;
+            animation-iteration-count: 1, infinite;
+            animation-fill-mode: both, none;
+        }
+        @keyframes wrapped-kinetic-title {
+            0% { opacity: 0; filter: blur(10px); transform: perspective(900px) translate3d(0, 40px, 0) rotateX(-18deg) scale(0.84); }
+            72% { opacity: 1; filter: blur(0); transform: perspective(900px) translate3d(0, -5px, 0) rotateX(2deg) scale(1.035); }
+            100% { opacity: 1; filter: none; transform: perspective(900px) translate3d(0, 0, 0) rotateX(0) scale(1); }
+        }
+        .wrapped-cover-snapshots figure,
+        .wrapped-photo-tile {
+            transition: box-shadow 0.35s ease, filter 0.35s ease;
+        }
+        .wrapped-cover-snapshots figure:hover,
+        .wrapped-photo-tile:hover {
+            filter: brightness(1.08) saturate(1.12);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), 0 0 28px rgba(var(--wrapped-story-accent, 245, 93, 184), 0.28);
+        }
         @media (max-width: 520px) {
             .wrapped-cover-ribbon { gap: 0.3rem; }
             .wrapped-cover-ribbon span,
@@ -9396,6 +9453,9 @@
             .wrapped-date-result > span { width: 2.4rem; }
         }
         @media (prefers-reduced-motion: reduce) {
+            .wrapped-slide.is-active::before { animation-duration: 24s !important; }
+            .wrapped-slide.is-active .wrapped-title.wrapped-enter,
+            .wrapped-slide.is-active .wrapped-heading.wrapped-enter { animation-duration: 0.01ms, 24s !important; }
             .wrapped-date-dice.is-spinning { animation-duration: 0.01ms; }
             .wrapped-mood-choice,
             .wrapped-bingo-cell,
