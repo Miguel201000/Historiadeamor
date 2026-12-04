@@ -42,18 +42,18 @@
     const chapterAudio = document.getElementById('chapterSelectionAudio');
     const relationshipStartDate = new Date(2026, 7, 21);
     const wrappedTrackFiles = [
-        'WhatsApp Audio 2026-12-04 at 7.30.35 AM (1).mpeg',
-        'WhatsApp Audio 2026-12-04 at 7.30.35 AM.mpeg',
-        'WhatsApp Audio 2026-12-04 at 7.30.45 AM (1).mpeg',
-        'WhatsApp Audio 2026-12-04 at 7.30.45 AM.mpeg',
-        'WhatsApp Audio 2026-12-04 at 7.30.57 AM (1).mpeg',
-        'WhatsApp Audio 2026-12-04 at 7.30.57 AM.mpeg',
-        'WhatsApp Audio 2026-12-04 at 7.30.58 AM (1).mpeg',
-        'WhatsApp Audio 2026-12-04 at 7.30.58 AM (2).mpeg',
-        'WhatsApp Audio 2026-12-04 at 7.30.58 AM (3).mpeg',
-        'WhatsApp Audio 2026-12-04 at 7.30.58 AM.mpeg',
-        'WhatsApp Audio 2026-12-04 at 7.31.02 AM.mpeg',
-        'WhatsApp Audio 2026-12-04 at 7.31.08 AM.mpeg'
+        'wrapped-track-01.mp3',
+        'wrapped-track-02.mp3',
+        'wrapped-track-03.mp3',
+        'wrapped-track-04.mp3',
+        'wrapped-track-05.mp3',
+        'wrapped-track-06.mp3',
+        'wrapped-track-07.mp3',
+        'wrapped-track-08.mp3',
+        'wrapped-track-09.mp3',
+        'wrapped-track-10.mp3',
+        'wrapped-track-11.mp3',
+        'wrapped-track-12.mp3'
     ].map(fileName => ({
         fileName,
         src: `musica%20wrapped/${encodeURIComponent(fileName)}`
