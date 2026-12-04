@@ -1,10 +1,5 @@
 (() => {
     const launchButton = document.getElementById('wrappedLaunch');
-    const launchCaption = document.getElementById('wrappedLaunchCaption');
-    const preview = document.getElementById('wrappedPreview');
-    const previewCloseButton = document.getElementById('wrappedPreviewClose');
-    const previewMoodAnswer = document.getElementById('wrappedPreviewMoodAnswer');
-    const previewRevealButton = document.getElementById('wrappedPreviewReveal');
     const experience = document.getElementById('wrappedExperience');
     const yearIntro = document.getElementById('wrappedYearIntro');
     const voiceReveal = document.getElementById('wrappedVoiceReveal');
@@ -46,8 +41,6 @@
     const voiceSlideIndex = slides.findIndex(slide => slide.classList.contains('wrapped-voice-slide'));
     const chapterAudio = document.getElementById('chapterSelectionAudio');
     const relationshipStartDate = new Date(2026, 7, 21);
-    const wrappedUnlockDate = new Date(2026, 11, 31);
-    const localHosts = new Set(['localhost', '127.0.0.1', '::1']);
     const wrappedTrackFiles = [
         'WhatsApp Audio 2026-12-04 at 7.30.35 AM (1).mpeg',
         'WhatsApp Audio 2026-12-04 at 7.30.35 AM.mpeg',
@@ -71,8 +64,6 @@
         { name: 'final', start: 0.74, end: 0.9 }
     ];
     const trackStartHistoryKey = 'wrapped-track-start-regions-v1';
-    const isLocalPreview = new URLSearchParams(window.location.search).get('preview') === '1'
-        && localHosts.has(window.location.hostname);
     const slideDuration = 8000;
     const counterDuration = 1400;
     const longPressThreshold = 500;
@@ -120,19 +111,9 @@
         return new Date(date.getFullYear(), date.getMonth(), date.getDate());
     }
 
-    function isWrappedUnlocked(now = new Date()) {
-        return isLocalPreview || normalizeLocalDate(now) >= wrappedUnlockDate;
-    }
-
     function updateLaunchAvailability() {
-        const isUnlocked = isWrappedUnlocked();
-        launchCaption.textContent = isUnlocked
-            ? '4 meses juntos · 18 historias'
-            : 'Adelanto disponible · estreno 31 dic';
-        launchButton.setAttribute('aria-controls', isUnlocked ? 'wrappedExperience' : 'wrappedPreview');
-        launchButton.setAttribute('aria-label', isUnlocked
-            ? 'Abrir Nuestro Wrapped 2026 completo'
-            : 'Abrir adelanto de Nuestro Wrapped 2026');
+        launchButton.setAttribute('aria-controls', 'wrappedExperience');
+        launchButton.setAttribute('aria-label', 'Abrir Nuestro Wrapped 2026 completo');
     }
 
     function updateRelationshipStats(now = new Date()) {
@@ -145,40 +126,6 @@
         });
         poster.querySelector('[data-summary-count="days"]').textContent = new Intl.NumberFormat('es').format(elapsedDays);
         poster.querySelector('[data-summary-count="hours"]').textContent = new Intl.NumberFormat('es').format(elapsedHours);
-    }
-
-    function openPreview() {
-        updateLaunchAvailability();
-        if (isWrappedUnlocked()) {
-            openExperience();
-            return;
-        }
-        wasChapterAudioPlaying = Boolean(chapterAudio && !chapterAudio.paused);
-        if (wasChapterAudioPlaying) chapterAudio.pause();
-        preview.hidden = false;
-        preview.setAttribute('aria-hidden', 'false');
-        preview.classList.remove('is-opening');
-        document.body.classList.add('wrapped-open');
-        void preview.offsetWidth;
-        preview.classList.add('is-opening');
-        previewCloseButton.focus();
-    }
-
-    function closePreview() {
-        if (preview.hidden) return;
-        preview.hidden = true;
-        preview.setAttribute('aria-hidden', 'true');
-        preview.classList.remove('is-opening');
-        document.body.classList.remove('wrapped-open');
-        updateLaunchAvailability();
-        if (wasChapterAudioPlaying && chapterAudio) {
-            chapterAudio.play().catch(error => {
-                if (!error || (error.name !== 'NotAllowedError' && error.name !== 'AbortError')) {
-                    console.error('No se pudo reanudar la música de la selección de capítulos.', error);
-                }
-            });
-        }
-        launchButton.focus();
     }
 
     function renderProgress() {
@@ -713,41 +660,10 @@
         }
     }
 
-    launchButton.addEventListener('click', () => {
-        updateLaunchAvailability();
-        if (isWrappedUnlocked()) openExperience();
-        else openPreview();
-    });
+    launchButton.addEventListener('click', openExperience);
     closeButton.addEventListener('click', closeExperience);
     finalCloseButton.addEventListener('click', closeExperience);
     voiceCloseButton.addEventListener('click', closeExperience);
-    previewCloseButton.addEventListener('click', closePreview);
-    const previewMoodMessages = {
-        laugh: 'La vibra elegida: reírnos tanto que cualquier plan sencillo termine siendo una anécdota nuestra.',
-        calm: 'La vibra elegida: ir sin prisa, cerquita, y dejar que el mundo espere un ratito.',
-        adventure: 'La vibra elegida: tomar cualquier camino y convertirlo en una pequeña aventura juntos.'
-    };
-    preview.querySelectorAll('[data-preview-mood]').forEach(button => {
-        button.addEventListener('click', event => {
-            event.stopPropagation();
-            preview.querySelectorAll('[data-preview-mood]').forEach(choice => {
-                choice.setAttribute('aria-pressed', String(choice === button));
-            });
-            previewMoodAnswer.textContent = previewMoodMessages[button.dataset.previewMood];
-        });
-    });
-    [previewRevealButton, ...preview.querySelectorAll('[data-preview-reveal]')].forEach(button => {
-        button.addEventListener('click', event => {
-            event.stopPropagation();
-            const isExpanded = button.getAttribute('aria-expanded') === 'true';
-            const clue = document.getElementById(button.getAttribute('aria-controls'));
-            button.setAttribute('aria-expanded', String(!isExpanded));
-            clue.hidden = isExpanded;
-            button.querySelector('[data-preview-reveal-label]').textContent = isExpanded
-                ? button.dataset.defaultLabel
-                : 'Ocultar pista';
-        });
-    });
     updateLaunchAvailability();
     experience.addEventListener('animationend', event => {
         if (event.target === experience && event.animationName === 'wrapped-open-from-launch') {
@@ -1000,24 +916,6 @@
     });
 
     document.addEventListener('keydown', event => {
-        if (!preview.hidden) {
-            if (event.key === 'Escape') {
-                event.preventDefault();
-                closePreview();
-            } else if (event.key === 'Tab') {
-                const focusable = Array.from(preview.querySelectorAll('button:not([disabled])'));
-                const first = focusable[0];
-                const last = focusable[focusable.length - 1];
-                if (event.shiftKey && document.activeElement === first) {
-                    event.preventDefault();
-                    last.focus();
-                } else if (!event.shiftKey && document.activeElement === last) {
-                    event.preventDefault();
-                    first.focus();
-                }
-            }
-            return;
-        }
         if (experience.hidden) return;
         if (!voiceReveal.hidden) {
             if (event.key === 'Escape') {
