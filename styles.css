@@ -10501,6 +10501,10 @@
             .wrapped-recipe-card { transform: none; }
             .wrapped-final-stage:not(.wrapped-final-year-stage) { border-radius: 26px; }
             .wrapped-voice-reveal { padding: max(0.7rem, env(safe-area-inset-top)) max(0.7rem, env(safe-area-inset-right)) max(0.7rem, env(safe-area-inset-bottom)) max(0.7rem, env(safe-area-inset-left)); }
+            .wrapped-experience::after,
+            .wrapped-year-intro::after,
+            .wrapped-final-reveal::after,
+            .wrapped-voice-reveal::after { display: none; }
         }
         @media (max-width: 390px) {
             .wrapped-topbar { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0.4rem; }
