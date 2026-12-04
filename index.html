@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
-    <link rel="stylesheet" href="styles.css?v=20261203-mobile-v5">
+    <link rel="stylesheet" href="styles.css?v=20261204-wrapped-motion-v2">
 </head>
 <body>
 
@@ -213,7 +213,7 @@
                     <span class="wrapped-word-sparkle wrapped-word-sparkle-one" aria-hidden="true">✦</span>
                     <span class="wrapped-word-sparkle wrapped-word-sparkle-two" aria-hidden="true">✧</span>
                 </div>
-                <div class="wrapped-word-badges"><span>4 MESES JUNTOS</span><span>17 HISTORIAS</span><span>2026</span></div>
+                <div class="wrapped-word-badges"><span>4 MESES JUNTOS</span><span>18 HISTORIAS</span><span>2026</span></div>
                 <p class="wrapped-word-signoff">ESTO ES NUESTRO WRAPPED</p>
             </div>
         </div>
@@ -248,6 +248,48 @@
                 <div class="wrapped-final-memory-seal" aria-hidden="true">UN RECUERDO<br>PARA LLEVAR<br>CONTIGO <span>♡</span></div>
             </section>
         </div>
+        <div class="wrapped-voice-reveal" id="wrappedVoiceReveal" role="dialog" aria-modal="true" aria-label="Nota de voz de Miguel para Aleja" aria-hidden="true" hidden>
+            <button class="wrapped-final-close" id="wrappedVoiceClose" type="button" aria-label="Cerrar Wrapped">×</button>
+            <div class="wrapped-voice-reveal-intro" id="wrappedVoiceIntro">
+                <div class="wrapped-voice-intro-orbit" aria-hidden="true"><span>♡</span></div>
+                <p class="wrapped-final-kicker">UN MENSAJE SOLO PARA TI</p>
+                <h2 id="wrappedVoiceRevealTitle">Alguien quiere decirte algo<span class="wrapped-voice-ellipsis" aria-hidden="true">...</span></h2>
+                <p>Hay palabras que se escuchan mejor de cerca.</p>
+                <div class="wrapped-final-year-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <button class="wrapped-voice-continue wrapped-voice-intro-skip" id="wrappedVoiceIntroSkip" type="button">Ir al mensaje →</button>
+            </div>
+            <div class="wrapped-voice-reveal-player" id="wrappedVoicePlayerStage" hidden>
+                <p class="wrapped-final-kicker">UN MENSAJE ESPECIAL PARA TI 🎙️✨</p>
+                <h2 id="wrappedVoiceTitle">Un mensaje especial para ti</h2>
+                <p class="wrapped-voice-subtitle">Toca play para escuchar lo que tengo que decirte</p>
+                <article class="wrapped-voice-card">
+                    <div class="wrapped-voice-portrait">
+                        <span class="wrapped-voice-ring" aria-hidden="true"></span>
+                        <img src="Imagenes/Imagen2.jpeg" alt="Miguel y Aleja compartiendo un beso al aire libre" loading="eager" decoding="async">
+                        <span class="wrapped-voice-heart" aria-hidden="true">♡</span>
+                    </div>
+                    <div class="wrapped-voice-wave" aria-hidden="true">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <audio id="wrappedVoiceAudio" preload="metadata" aria-label="Mensaje de voz de Miguel">
+                        <source src="audios/otro%20audio.mp3" type="audio/mpeg">
+                        Tu navegador no puede reproducir este audio.
+                    </audio>
+                    <div class="wrapped-voice-player">
+                        <button class="wrapped-voice-toggle" id="wrappedVoiceToggle" type="button" aria-label="Reproducir mensaje de voz" aria-pressed="false">
+                            <span class="wrapped-voice-play-icon" aria-hidden="true">▶</span>
+                            <span class="wrapped-voice-pause-icon" aria-hidden="true">Ⅱ</span>
+                        </button>
+                        <div class="wrapped-voice-timeline">
+                            <input class="wrapped-voice-progress" id="wrappedVoiceProgress" type="range" min="0" max="1000" step="1" value="0" aria-label="Posición del mensaje de voz" disabled>
+                            <div class="wrapped-voice-time" aria-live="off"><span id="wrappedVoiceCurrentTime">0:00</span><span aria-hidden="true">/</span><span id="wrappedVoiceDuration">0:00</span></div>
+                        </div>
+                    </div>
+                    <p class="wrapped-voice-status" id="wrappedVoiceStatus" role="status" aria-live="polite">Con todo mi amor, para ti. 💚</p>
+                </article>
+                <button class="wrapped-voice-continue" id="wrappedVoiceContinue" type="button">Continuar cuando termines →</button>
+            </div>
+        </div>
         <div class="wrapped-topbar">
             <a class="wrapped-brand" href="index.html?capitulos=1" aria-label="Miguel y Aleja, 21 de agosto">
                 <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
@@ -259,7 +301,8 @@
                     <path d="m60 17 1.4 3.6L65 22l-3.6 1.4L60 27l-1.4-3.6L55 22l3.6-1.4L60 17Z" fill="#f3ce76"/>
                 </svg>
             </a>
-            <div class="wrapped-progress" id="wrappedProgress" role="group" aria-label="Progreso de 17 historias">
+            <div class="wrapped-progress" id="wrappedProgress" role="group" aria-label="Progreso de 18 historias">
+                <span class="wrapped-progress-segment"><span></span></span>
                 <span class="wrapped-progress-segment"><span></span></span>
                 <span class="wrapped-progress-segment"><span></span></span>
                 <span class="wrapped-progress-segment"><span></span></span>
@@ -279,13 +322,10 @@
                 <span class="wrapped-progress-segment"><span></span></span>
             </div>
             <div class="wrapped-controls">
-                <button class="wrapped-music-button" id="wrappedMusicToggle" type="button" aria-pressed="false" aria-label="Reproducir nuestra canción">♫ <span>Música</span></button>
+                <button class="wrapped-music-button" id="wrappedMusicToggle" type="button" aria-pressed="false" aria-label="Reproducir música de Wrapped">♫ <span>Música</span></button>
                 <button class="wrapped-close" id="wrappedClose" type="button" aria-label="Cerrar Wrapped">×</button>
             </div>
-            <audio id="wrappedAudio" loop preload="none" aria-label="Nuestra canción">
-                <source src="audios/Cancion.mp3" type="audio/mpeg">
-                Tu navegador no puede reproducir este audio.
-            </audio>
+            <audio id="wrappedAudio" preload="none" aria-label="Música aleatoria de Wrapped"></audio>
             <p class="wrapped-audio-status sr-only" id="wrappedAudioStatus" role="status" aria-live="polite"></p>
         </div>
 
@@ -430,7 +470,11 @@
                 <p class="wrapped-song-memory wrapped-enter wrapped-enter-five">Reproducir en bucle: nuestras risas, nuestras charlas y cada reencuentro.</p>
             </section>
 
-            <section class="wrapped-slide wrapped-small-things-slide" data-slide="7" aria-hidden="true" aria-labelledby="wrappedSmallThingsTitle" inert>
+            <section class="wrapped-slide wrapped-voice-slide" data-slide="7" aria-hidden="true" aria-labelledby="wrappedVoiceSlideTitle" inert>
+                <h2 class="sr-only" id="wrappedVoiceSlideTitle">Un mensaje especial para ti 🎙️✨</h2>
+            </section>
+
+            <section class="wrapped-slide wrapped-small-things-slide" data-slide="8" aria-hidden="true" aria-labelledby="wrappedSmallThingsTitle" inert>
                 <p class="wrapped-kicker wrapped-enter wrapped-enter-one">LO MEJOR TAMBIÉN ESTÁ EN LO COTIDIANO</p>
                 <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedSmallThingsTitle">Nuestro lenguaje</h2>
                 <div class="wrapped-small-things">
@@ -442,7 +486,7 @@
                 </div>
             </section>
 
-            <section class="wrapped-slide wrapped-next-slide" data-slide="8" aria-hidden="true" aria-labelledby="wrappedNextTitle" inert>
+            <section class="wrapped-slide wrapped-next-slide" data-slide="9" aria-hidden="true" aria-labelledby="wrappedNextTitle" inert>
                 <p class="wrapped-kicker wrapped-enter wrapped-enter-one">EL PRÓXIMO CAPÍTULO NOS ESPERA</p>
                 <div class="wrapped-next-orbit wrapped-enter wrapped-enter-two" aria-hidden="true"><span>∞</span></div>
                 <h2 class="wrapped-heading wrapped-enter wrapped-enter-three" id="wrappedNextTitle">Lo más bonito aún está por sonar</h2>
@@ -451,7 +495,7 @@
                 <a class="wrapped-next-link wrapped-enter wrapped-enter-five" href="cuatro-meses.html">Volver a nuestra historia <span aria-hidden="true">↗</span></a>
             </section>
 
-            <section class="wrapped-slide wrapped-photo-wall-slide" data-slide="9" aria-hidden="true" aria-labelledby="wrappedPhotoWallTitle" inert>
+            <section class="wrapped-slide wrapped-photo-wall-slide" data-slide="10" aria-hidden="true" aria-labelledby="wrappedPhotoWallTitle" inert>
                 <p class="wrapped-kicker wrapped-enter wrapped-enter-one">UNA FOTO, MIL VECES «QUÉ BONITO FUE»</p>
                 <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedPhotoWallTitle">Nuestro rollo de cámara</h2>
                 <div class="wrapped-photo-wall">
@@ -476,7 +520,7 @@
                 <div class="wrapped-photo-wall-stats wrapped-enter wrapped-enter-five"><span>1 cámara</span><span>2 corazones</span><span>mil recuerdos</span></div>
             </section>
 
-            <section class="wrapped-slide wrapped-timeline-slide" data-slide="10" aria-hidden="true" aria-labelledby="wrappedTimelineTitle" inert>
+            <section class="wrapped-slide wrapped-timeline-slide" data-slide="11" aria-hidden="true" aria-labelledby="wrappedTimelineTitle" inert>
                 <p class="wrapped-kicker wrapped-enter wrapped-enter-one">EL MAPA DE NUESTRO PEQUEÑO UNIVERSO</p>
                 <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedTimelineTitle">Tres escenas, una historia</h2>
                 <div class="wrapped-timeline">
@@ -498,7 +542,7 @@
                 </div>
             </section>
 
-            <section class="wrapped-slide wrapped-memory-flip-slide" data-slide="11" aria-hidden="true" aria-labelledby="wrappedFlipTitle" inert>
+            <section class="wrapped-slide wrapped-memory-flip-slide" data-slide="12" aria-hidden="true" aria-labelledby="wrappedFlipTitle" inert>
                 <p class="wrapped-kicker wrapped-enter wrapped-enter-one">TOCA UNA FOTO PARA ABRIR EL RECUERDO</p>
                 <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedFlipTitle">Pequeñas postales secretas</h2>
                 <p class="wrapped-flip-instruction wrapped-enter wrapped-enter-three">Cada imagen guarda una razón para volver a sonreír.</p>
@@ -525,7 +569,7 @@
                 <p class="wrapped-flip-footnote">Puedes abrir las tres; aquí no hay límite de repeticiones.</p>
             </section>
 
-            <section class="wrapped-slide wrapped-recipe-slide" data-slide="12" aria-hidden="true" aria-labelledby="wrappedRecipeTitle" inert>
+            <section class="wrapped-slide wrapped-recipe-slide" data-slide="13" aria-hidden="true" aria-labelledby="wrappedRecipeTitle" inert>
                 <p class="wrapped-kicker wrapped-enter wrapped-enter-one">RECETA PARA SENTIRNOS EN CASA</p>
                 <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedRecipeTitle">Un poquito de ti, un poquito de mí</h2>
                 <article class="wrapped-recipe-card wrapped-enter wrapped-enter-three">
@@ -542,7 +586,7 @@
                 <div class="wrapped-recipe-sparkles" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span><span>♫</span></div>
             </section>
 
-            <section class="wrapped-slide wrapped-mood-slide" data-slide="13" aria-hidden="true" aria-labelledby="wrappedMoodTitle" inert>
+            <section class="wrapped-slide wrapped-mood-slide" data-slide="14" aria-hidden="true" aria-labelledby="wrappedMoodTitle" inert>
                 <p class="wrapped-kicker wrapped-enter wrapped-enter-one">UNA PREGUNTA MUY IMPORTANTE</p>
                 <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedMoodTitle">Elige nuestro mood</h2>
                 <p class="wrapped-mood-prompt wrapped-enter wrapped-enter-three">Si hoy fuera una cita nuestra, ¿qué plan ponemos en repeat?</p>
@@ -561,7 +605,7 @@
                 <p class="wrapped-mood-footnote wrapped-enter wrapped-enter-five">Spoiler: cualquier plan contigo ya empieza ganando.</p>
             </section>
 
-            <section class="wrapped-slide wrapped-bingo-slide" data-slide="14" aria-hidden="true" aria-labelledby="wrappedBingoTitle" inert>
+            <section class="wrapped-slide wrapped-bingo-slide" data-slide="15" aria-hidden="true" aria-labelledby="wrappedBingoTitle" inert>
                 <p class="wrapped-kicker wrapped-enter wrapped-enter-one">MINIJUEGO · BINGO DE NOSOTROS</p>
                 <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedBingoTitle">¿Cuántas nos pasan?</h2>
                 <p class="wrapped-bingo-prompt wrapped-enter wrapped-enter-three">Marca las que sí nos representan (o las que queremos repetir).</p>
@@ -580,7 +624,7 @@
                 <button class="wrapped-bingo-reset" id="wrappedBingoReset" type="button">Limpiar tablero ↻</button>
             </section>
 
-            <section class="wrapped-slide wrapped-date-slide" data-slide="15" aria-hidden="true" aria-labelledby="wrappedDateTitle" inert>
+            <section class="wrapped-slide wrapped-date-slide" data-slide="16" aria-hidden="true" aria-labelledby="wrappedDateTitle" inert>
                 <p class="wrapped-kicker wrapped-enter wrapped-enter-one">EL AZAR YA TIENE UN PLAN</p>
                 <h2 class="wrapped-heading wrapped-enter wrapped-enter-two" id="wrappedDateTitle">Ruleta de nuestra próxima cita</h2>
                 <p class="wrapped-date-prompt wrapped-enter wrapped-enter-three">Toca el dado y deja que Cupido elija el siguiente recuerdo.</p>
@@ -593,7 +637,7 @@
                 <p class="wrapped-date-footnote wrapped-enter wrapped-enter-five">Regla del juego: el premio siempre es pasar tiempo juntos.</p>
             </section>
 
-            <section class="wrapped-slide wrapped-summary-slide" data-slide="16" aria-hidden="true" aria-labelledby="wrappedSummaryTitle" inert>
+            <section class="wrapped-slide wrapped-summary-slide" data-slide="17" aria-hidden="true" aria-labelledby="wrappedSummaryTitle" inert>
                 <div class="wrapped-summary-content" id="wrappedSummaryContent" hidden>
                     <p class="wrapped-kicker wrapped-enter wrapped-enter-one">UN RECUERDO FAVORITO, LISTO PARA GUARDAR</p>
                     <article class="wrapped-poster wrapped-enter wrapped-enter-two" id="wrappedPoster">
@@ -941,6 +985,6 @@
     </main>
 
     <script src="script.js?v=20261203-selection-transition-v2" defer></script>
-    <script src="wrapped.js?v=20261203-wrapped-local-preview-v1" defer></script>
+    <script src="wrapped.js?v=20261204-wrapped-soundtrack-v3" defer></script>
 </body>
 </html>

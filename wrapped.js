@@ -7,10 +7,22 @@
     const previewRevealButton = document.getElementById('wrappedPreviewReveal');
     const experience = document.getElementById('wrappedExperience');
     const yearIntro = document.getElementById('wrappedYearIntro');
+    const voiceReveal = document.getElementById('wrappedVoiceReveal');
+    const voiceIntro = document.getElementById('wrappedVoiceIntro');
+    const voicePlayerStage = document.getElementById('wrappedVoicePlayerStage');
+    const voiceIntroSkip = document.getElementById('wrappedVoiceIntroSkip');
+    const voiceCloseButton = document.getElementById('wrappedVoiceClose');
     const closeButton = document.getElementById('wrappedClose');
     const musicButton = document.getElementById('wrappedMusicToggle');
     const audio = document.getElementById('wrappedAudio');
     const audioStatus = document.getElementById('wrappedAudioStatus');
+    const voiceAudio = document.getElementById('wrappedVoiceAudio');
+    const voiceToggle = document.getElementById('wrappedVoiceToggle');
+    const voiceProgress = document.getElementById('wrappedVoiceProgress');
+    const voiceCurrentTime = document.getElementById('wrappedVoiceCurrentTime');
+    const voiceDuration = document.getElementById('wrappedVoiceDuration');
+    const voiceStatus = document.getElementById('wrappedVoiceStatus');
+    const voiceContinue = document.getElementById('wrappedVoiceContinue');
     const downloadButton = document.getElementById('wrappedDownload');
     const downloadFallback = document.getElementById('wrappedDownloadFallback');
     const downloadStatus = document.getElementById('wrappedDownloadStatus');
@@ -31,10 +43,34 @@
     const datePlanDescription = document.getElementById('wrappedDateDescription');
     const slides = Array.from(experience.querySelectorAll('.wrapped-slide'));
     const progressSegments = Array.from(experience.querySelectorAll('.wrapped-progress-segment > span'));
+    const voiceSlideIndex = slides.findIndex(slide => slide.classList.contains('wrapped-voice-slide'));
     const chapterAudio = document.getElementById('chapterSelectionAudio');
     const relationshipStartDate = new Date(2026, 7, 21);
     const wrappedUnlockDate = new Date(2026, 11, 31);
     const localHosts = new Set(['localhost', '127.0.0.1', '::1']);
+    const wrappedTrackFiles = [
+        'WhatsApp Audio 2026-12-04 at 7.30.35 AM (1).mpeg',
+        'WhatsApp Audio 2026-12-04 at 7.30.35 AM.mpeg',
+        'WhatsApp Audio 2026-12-04 at 7.30.45 AM (1).mpeg',
+        'WhatsApp Audio 2026-12-04 at 7.30.45 AM.mpeg',
+        'WhatsApp Audio 2026-12-04 at 7.30.57 AM (1).mpeg',
+        'WhatsApp Audio 2026-12-04 at 7.30.57 AM.mpeg',
+        'WhatsApp Audio 2026-12-04 at 7.30.58 AM (1).mpeg',
+        'WhatsApp Audio 2026-12-04 at 7.30.58 AM (2).mpeg',
+        'WhatsApp Audio 2026-12-04 at 7.30.58 AM (3).mpeg',
+        'WhatsApp Audio 2026-12-04 at 7.30.58 AM.mpeg',
+        'WhatsApp Audio 2026-12-04 at 7.31.02 AM.mpeg',
+        'WhatsApp Audio 2026-12-04 at 7.31.08 AM.mpeg'
+    ].map(fileName => ({
+        fileName,
+        src: `musica%20wrapped/${encodeURIComponent(fileName)}`
+    }));
+    const trackStartRegions = [
+        { name: 'inicio', start: 0.02, end: 0.2 },
+        { name: 'medio', start: 0.34, end: 0.64 },
+        { name: 'final', start: 0.74, end: 0.9 }
+    ];
+    const trackStartHistoryKey = 'wrapped-track-start-regions-v1';
     const isLocalPreview = new URLSearchParams(window.location.search).get('preview') === '1'
         && localHosts.has(window.location.hostname);
     const slideDuration = 8000;
@@ -48,6 +84,7 @@
     };
     const introPhaseTransitionDuration = reducedMotion ? 150 : 450;
     const yearIntroExitDuration = reducedMotion ? 250 : 650;
+    const voiceIntroDuration = reducedMotion ? 1800 : 3600;
     const finalRevealPhases = ['year', 'farewell', 'save'];
     const finalRevealPhaseDurations = { year: 6000, farewell: 8000, save: 6500 };
     const finalRevealTransitionDuration = reducedMotion ? 150 : 450;
@@ -57,6 +94,15 @@
     let animationFrame = 0;
     let yearIntroTimer = 0;
     let yearIntroExitTimer = 0;
+    let voiceIntroTimer = 0;
+    let soundtrackMetadataHandler = null;
+    let soundtrackPendingSlideIndex = -1;
+    let soundtrackDeck = [];
+    let activeTrackIndex = -1;
+    let lastSelectedTrackIndex = -1;
+    let soundtrackEnabled = true;
+    const slideTrackAssignments = new Map();
+    let trackStartHistory = loadTrackStartHistory();
     let finalRevealTimer = 0;
     let finalRevealTransitionTimer = 0;
     let summaryObjectUrl = '';
@@ -81,7 +127,7 @@
     function updateLaunchAvailability() {
         const isUnlocked = isWrappedUnlocked();
         launchCaption.textContent = isUnlocked
-            ? '4 meses juntos · 17 historias'
+            ? '4 meses juntos · 18 historias'
             : 'Adelanto disponible · estreno 31 dic';
         launchButton.setAttribute('aria-controls', isUnlocked ? 'wrappedExperience' : 'wrappedPreview');
         launchButton.setAttribute('aria-label', isUnlocked
@@ -144,6 +190,255 @@
                     : 0;
             segment.style.width = `${progress}%`;
         });
+    }
+
+    function loadTrackStartHistory() {
+        try {
+            const storedHistory = window.localStorage.getItem(trackStartHistoryKey);
+            if (!storedHistory) return {};
+            const parsedHistory = JSON.parse(storedHistory);
+            if (!parsedHistory || typeof parsedHistory !== 'object' || Array.isArray(parsedHistory)) {
+                throw new TypeError('El historial de inicio de las canciones no tiene un formato válido.');
+            }
+            return parsedHistory;
+        } catch (error) {
+            console.error('No se pudo leer el historial de reproducción aleatoria.', error);
+            return {};
+        }
+    }
+
+    function updateMusicButton() {
+        musicButton.setAttribute('aria-pressed', String(soundtrackEnabled));
+        musicButton.setAttribute('aria-label', soundtrackEnabled
+            ? 'Pausar música de Wrapped'
+            : 'Reproducir música de Wrapped');
+    }
+
+    function saveTrackStartHistory() {
+        try {
+            window.localStorage.setItem(trackStartHistoryKey, JSON.stringify(trackStartHistory));
+        } catch (error) {
+            console.error('No se pudo guardar el historial de inicio de las canciones.', error);
+        }
+    }
+
+    function chooseTrackStartTime(trackIndex, duration) {
+        const previousRegion = trackStartHistory[String(trackIndex)];
+        const availableRegions = trackStartRegions.filter(region => region.name !== previousRegion);
+        const selectedRegion = availableRegions[Math.floor(Math.random() * availableRegions.length)];
+        const position = selectedRegion.start + Math.random() * (selectedRegion.end - selectedRegion.start);
+        trackStartHistory[String(trackIndex)] = selectedRegion.name;
+        saveTrackStartHistory();
+        return duration * position;
+    }
+
+    function refillSoundtrackDeck() {
+        soundtrackDeck = wrappedTrackFiles.map((track, index) => index);
+        for (let index = soundtrackDeck.length - 1; index > 0; index -= 1) {
+            const swapIndex = Math.floor(Math.random() * (index + 1));
+            [soundtrackDeck[index], soundtrackDeck[swapIndex]] = [soundtrackDeck[swapIndex], soundtrackDeck[index]];
+        }
+        if (soundtrackDeck.length > 1 && soundtrackDeck[0] === lastSelectedTrackIndex) {
+            [soundtrackDeck[0], soundtrackDeck[1]] = [soundtrackDeck[1], soundtrackDeck[0]];
+        }
+    }
+
+    function getTrackForSlide(slideIndex) {
+        if (slideTrackAssignments.has(slideIndex)) {
+            const existingTrackIndex = slideTrackAssignments.get(slideIndex);
+            lastSelectedTrackIndex = existingTrackIndex;
+            return existingTrackIndex;
+        }
+        if (!soundtrackDeck.length) refillSoundtrackDeck();
+        const trackIndex = soundtrackDeck.shift();
+        slideTrackAssignments.set(slideIndex, trackIndex);
+        lastSelectedTrackIndex = trackIndex;
+        return trackIndex;
+    }
+
+    function clearPendingSoundtrackStart() {
+        if (soundtrackMetadataHandler) {
+            audio.removeEventListener('loadedmetadata', soundtrackMetadataHandler);
+            soundtrackMetadataHandler = null;
+        }
+        soundtrackPendingSlideIndex = -1;
+    }
+
+    function handleSoundtrackPlaybackError(error, track) {
+        if (error && error.name === 'AbortError') return;
+        if (error && error.name === 'NotAllowedError') {
+            soundtrackEnabled = false;
+            updateMusicButton();
+            audioStatus.textContent = 'El navegador bloqueó la música automática. Toca Música para activarla.';
+            return;
+        }
+        audioStatus.textContent = `No se pudo reproducir ${track.fileName}. Revisa la carpeta musica wrapped.`;
+        console.error(`No se pudo reproducir la pista ${track.fileName}.`, error);
+    }
+
+    function startSoundtrackTrack(trackIndex, slideIndex) {
+        if (!soundtrackEnabled || experience.hidden || activeSlide !== slideIndex || slideIndex === voiceSlideIndex) return;
+        const track = wrappedTrackFiles[trackIndex];
+        const sameTrack = activeTrackIndex === trackIndex && audio.getAttribute('src') === track.src;
+        if (sameTrack) {
+            if (soundtrackMetadataHandler) {
+                soundtrackPendingSlideIndex = slideIndex;
+                return;
+            }
+            if (audio.ended && Number.isFinite(audio.duration) && audio.duration > 0) {
+                audio.currentTime = chooseTrackStartTime(trackIndex, audio.duration);
+            }
+            if (!audio.paused) return;
+            audio.play().then(() => {
+                audioStatus.textContent = `Reproduciendo canción ${trackIndex + 1} de ${wrappedTrackFiles.length}.`;
+            }).catch(error => handleSoundtrackPlaybackError(error, track));
+            return;
+        }
+
+        clearPendingSoundtrackStart();
+        audio.pause();
+        activeTrackIndex = trackIndex;
+        audio.preload = 'metadata';
+        audio.src = track.src;
+        audio.load();
+        const startAfterMetadata = () => {
+            soundtrackMetadataHandler = null;
+            const targetSlide = soundtrackPendingSlideIndex;
+            soundtrackPendingSlideIndex = -1;
+            if (!soundtrackEnabled || experience.hidden || activeSlide !== targetSlide || targetSlide === voiceSlideIndex) return;
+            if (!Number.isFinite(audio.duration) || audio.duration <= 0) {
+                audioStatus.textContent = `No se pudo leer la duración de ${track.fileName}.`;
+                console.error(`La pista ${track.fileName} no tiene una duración válida.`, audio.error);
+                return;
+            }
+            audio.currentTime = chooseTrackStartTime(trackIndex, audio.duration);
+            audio.play().then(() => {
+                audioStatus.textContent = `Reproduciendo canción ${trackIndex + 1} de ${wrappedTrackFiles.length}.`;
+            }).catch(error => handleSoundtrackPlaybackError(error, track));
+        };
+        soundtrackPendingSlideIndex = slideIndex;
+        soundtrackMetadataHandler = startAfterMetadata;
+        audio.addEventListener('loadedmetadata', startAfterMetadata, { once: true });
+    }
+
+    function scheduleSoundtrackForSlide(slideIndex) {
+        if (slideIndex === voiceSlideIndex) {
+            clearPendingSoundtrackStart();
+            audio.pause();
+            audioStatus.textContent = 'Música en pausa mientras escuchas el mensaje.';
+            return;
+        }
+        if (!soundtrackEnabled || experience.hidden) return;
+
+        const trackIndex = getTrackForSlide(slideIndex);
+        const track = wrappedTrackFiles[trackIndex];
+        if (activeTrackIndex === trackIndex && audio.getAttribute('src') === track.src) {
+            if (soundtrackMetadataHandler) {
+                soundtrackPendingSlideIndex = slideIndex;
+                return;
+            }
+            if (!audio.paused) return;
+            startSoundtrackTrack(trackIndex, slideIndex);
+            return;
+        }
+
+        startSoundtrackTrack(trackIndex, slideIndex);
+    }
+
+    function resetSoundtrackRun() {
+        clearPendingSoundtrackStart();
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+        soundtrackDeck = [];
+        activeTrackIndex = -1;
+        lastSelectedTrackIndex = -1;
+        slideTrackAssignments.clear();
+        soundtrackEnabled = true;
+        updateMusicButton();
+    }
+
+    function formatAudioTime(time) {
+        if (!Number.isFinite(time) || time < 0) return '0:00';
+        const totalSeconds = Math.floor(time);
+        return `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, '0')}`;
+    }
+
+    function updateVoiceProgress() {
+        const duration = voiceAudio.duration;
+        const hasDuration = Number.isFinite(duration) && duration > 0;
+        const progress = hasDuration ? voiceAudio.currentTime / duration : 0;
+        voiceCurrentTime.textContent = formatAudioTime(voiceAudio.currentTime);
+        voiceDuration.textContent = formatAudioTime(duration);
+        voiceProgress.value = String(Math.round(progress * 1000));
+        voiceProgress.style.setProperty('--voice-progress', `${progress * 100}%`);
+        voiceProgress.disabled = !hasDuration;
+    }
+
+    function updateVoicePlaybackState(isPlaying) {
+        voiceToggle.setAttribute('aria-pressed', String(isPlaying));
+        voiceToggle.setAttribute('aria-label', isPlaying ? 'Pausar mensaje de voz' : 'Reproducir mensaje de voz');
+        voiceReveal.classList.toggle('is-playing', isPlaying);
+    }
+
+    function playVoiceMessage() {
+        if (voiceAudio.ended) voiceAudio.currentTime = 0;
+        if (!audio.paused) {
+            audio.pause();
+            audioStatus.textContent = 'Música pausada para escuchar el mensaje.';
+        }
+        voiceAudio.play().catch(error => {
+            if (error && error.name === 'AbortError') return;
+            voiceStatus.textContent = error && error.name === 'NotAllowedError'
+                ? 'Tu navegador bloqueó la reproducción automática. Toca play para escuchar el mensaje.'
+                : 'No se pudo reproducir otro audio.mp3. Revisa que el archivo esté en la carpeta audios.';
+            if (!error || error.name !== 'NotAllowedError') {
+                console.error('No se pudo reproducir el mensaje de voz de Wrapped.', error);
+            }
+        });
+    }
+
+    function revealVoicePlayer() {
+        if (voiceIntroTimer) window.clearTimeout(voiceIntroTimer);
+        voiceIntroTimer = 0;
+        if (activeSlide !== voiceSlideIndex || experience.hidden) return;
+        voiceIntro.hidden = true;
+        voicePlayerStage.hidden = false;
+        voiceToggle.focus();
+        playVoiceMessage();
+    }
+
+    function startVoiceReveal() {
+        if (voiceIntroTimer) window.clearTimeout(voiceIntroTimer);
+        voiceIntroTimer = 0;
+        voiceAudio.pause();
+        voiceAudio.currentTime = 0;
+        updateVoicePlaybackState(false);
+        updateVoiceProgress();
+        voiceIntro.hidden = false;
+        voicePlayerStage.hidden = true;
+        voiceReveal.hidden = false;
+        voiceReveal.setAttribute('aria-hidden', 'false');
+        voiceReveal.classList.remove('is-opening', 'is-playing');
+        voiceStatus.textContent = 'Con todo mi amor, para ti. 💚';
+        void voiceReveal.offsetWidth;
+        voiceReveal.classList.add('is-opening');
+        voiceIntroSkip.focus();
+        voiceIntroTimer = window.setTimeout(revealVoicePlayer, voiceIntroDuration);
+    }
+
+    function hideVoiceReveal() {
+        if (voiceIntroTimer) window.clearTimeout(voiceIntroTimer);
+        voiceIntroTimer = 0;
+        voiceAudio.pause();
+        voiceAudio.currentTime = 0;
+        updateVoicePlaybackState(false);
+        updateVoiceProgress();
+        voiceReveal.hidden = true;
+        voiceReveal.setAttribute('aria-hidden', 'true');
+        voiceReveal.classList.remove('is-opening', 'is-playing');
+        voiceIntro.hidden = false;
+        voicePlayerStage.hidden = true;
     }
 
     function renderCounter() {
@@ -238,7 +533,7 @@
     }
 
     function tick(timestamp) {
-        if (experience.hidden || experience.classList.contains('is-paused') || experience.classList.contains('is-final-reveal')) return;
+        if (experience.hidden || activeSlide === voiceSlideIndex || experience.classList.contains('is-paused') || experience.classList.contains('is-final-reveal')) return;
         elapsed = Math.min(elapsed + timestamp - lastFrameTime, slideDuration);
         lastFrameTime = timestamp;
         renderProgress();
@@ -254,7 +549,7 @@
 
     function startLoop() {
         stopLoop();
-        if (experience.hidden || experience.classList.contains('is-paused') || experience.classList.contains('is-waiting') || experience.classList.contains('is-final-reveal')) return;
+        if (experience.hidden || activeSlide === voiceSlideIndex || experience.classList.contains('is-paused') || experience.classList.contains('is-waiting') || experience.classList.contains('is-final-reveal')) return;
         lastFrameTime = performance.now();
         animationFrame = window.requestAnimationFrame(tick);
     }
@@ -262,6 +557,7 @@
     function showSlide(index, shouldStartLoop = true) {
         const previousSlide = activeSlide;
         activeSlide = Math.max(0, Math.min(index, slides.length - 1));
+        if (previousSlide === voiceSlideIndex && activeSlide !== voiceSlideIndex) hideVoiceReveal();
         resetFinalReveal();
         elapsed = 0;
         experience.classList.remove('is-paused', 'is-waiting');
@@ -284,6 +580,8 @@
         renderProgress();
         void slides[activeSlide].offsetWidth;
         const isFinalSlide = activeSlide === slides.length - 1;
+        scheduleSoundtrackForSlide(activeSlide);
+        if (activeSlide === voiceSlideIndex) startVoiceReveal();
         experience.classList.toggle('is-last-slide', isFinalSlide);
         if (isFinalSlide) startFinalReveal();
         if (shouldStartLoop && !isFinalSlide) startLoop();
@@ -365,14 +663,12 @@
         hideYearIntro();
         resetFinalReveal();
         clearOpenAnimation();
+        hideVoiceReveal();
+        resetSoundtrackRun();
         experience.hidden = true;
         experience.setAttribute('aria-hidden', 'true');
         experience.classList.remove('is-paused');
         document.body.classList.remove('wrapped-open');
-        audio.pause();
-        audio.currentTime = 0;
-        musicButton.setAttribute('aria-pressed', 'false');
-        musicButton.setAttribute('aria-label', 'Reproducir nuestra canción');
         if (wasChapterAudioPlaying && chapterAudio) {
             chapterAudio.play().catch(error => {
                 if (!error || (error.name !== 'NotAllowedError' && error.name !== 'AbortError')) {
@@ -392,6 +688,7 @@
         experience.classList.remove('is-opening');
         wasChapterAudioPlaying = Boolean(chapterAudio && !chapterAudio.paused);
         if (wasChapterAudioPlaying) chapterAudio.pause();
+        resetSoundtrackRun();
         experience.hidden = false;
         experience.setAttribute('aria-hidden', 'false');
         document.body.classList.add('wrapped-open');
@@ -423,6 +720,7 @@
     });
     closeButton.addEventListener('click', closeExperience);
     finalCloseButton.addEventListener('click', closeExperience);
+    voiceCloseButton.addEventListener('click', closeExperience);
     previewCloseButton.addEventListener('click', closePreview);
     const previewMoodMessages = {
         laugh: 'La vibra elegida: reírnos tanto que cualquier plan sencillo termine siendo una anécdota nuestra.',
@@ -465,6 +763,10 @@
             showSlide(activeSlide + 1);
         }
     });
+    voiceContinue.addEventListener('click', () => {
+        if (activeSlide === voiceSlideIndex && activeSlide < slides.length - 1) showSlide(activeSlide + 1);
+    });
+    voiceIntroSkip.addEventListener('click', revealVoicePlayer);
     experience.querySelectorAll('.wrapped-memory-card').forEach(card => {
         card.addEventListener('click', event => {
             event.stopPropagation();
@@ -599,42 +901,64 @@
         }
     });
     musicButton.addEventListener('click', () => {
-        if (!audio.paused) {
+        soundtrackEnabled = !soundtrackEnabled;
+        updateMusicButton();
+        if (!soundtrackEnabled) {
+            clearPendingSoundtrackStart();
             audio.pause();
-            musicButton.setAttribute('aria-pressed', 'false');
-            musicButton.setAttribute('aria-label', 'Reproducir nuestra canción');
-            audioStatus.textContent = 'Música pausada.';
+            audioStatus.textContent = 'Música pausada. Toca música para volver a activarla.';
             return;
         }
-        audio.play().then(() => {
-            musicButton.setAttribute('aria-pressed', 'true');
-            musicButton.setAttribute('aria-label', 'Pausar nuestra canción');
-            audioStatus.textContent = 'Nuestra canción está sonando.';
-        }).catch(error => {
-            if (error && error.name === 'AbortError') return;
-            audioStatus.textContent = error && error.name === 'NotAllowedError'
-                ? 'Tu navegador bloqueó la reproducción. Toca música para volver a intentarlo.'
-                : 'No se pudo reproducir Cancion.mp3. Revisa que el archivo esté en la carpeta audios.';
-            if (!error || error.name !== 'NotAllowedError') {
-                console.error('No se pudo reproducir la música de Wrapped.', error);
-            }
-        });
+        if (activeSlide === voiceSlideIndex) {
+            audioStatus.textContent = 'La música seguirá después de la nota de voz.';
+            return;
+        }
+        scheduleSoundtrackForSlide(activeSlide);
     });
-    audio.addEventListener('playing', () => {
-        musicButton.setAttribute('aria-pressed', 'true');
-        musicButton.setAttribute('aria-label', 'Pausar nuestra canción');
+    voiceToggle.addEventListener('click', () => {
+        if (!voiceAudio.paused) {
+            voiceAudio.pause();
+            voiceStatus.textContent = 'Mensaje pausado. Toca play para continuar.';
+            return;
+        }
+        playVoiceMessage();
     });
-    audio.addEventListener('pause', () => {
-        musicButton.setAttribute('aria-pressed', 'false');
-        musicButton.setAttribute('aria-label', 'Reproducir nuestra canción');
+    voiceProgress.addEventListener('input', () => {
+        if (Number.isFinite(voiceAudio.duration) && voiceAudio.duration > 0) {
+            voiceAudio.currentTime = Number(voiceProgress.value) / 1000 * voiceAudio.duration;
+        }
     });
+    ['loadedmetadata', 'durationchange', 'timeupdate', 'seeked'].forEach(eventName => {
+        voiceAudio.addEventListener(eventName, updateVoiceProgress);
+    });
+    voiceAudio.addEventListener('playing', () => {
+        updateVoicePlaybackState(true);
+        voiceStatus.textContent = 'Reproduciendo tu mensaje…';
+    });
+    voiceAudio.addEventListener('pause', () => updateVoicePlaybackState(false));
+    voiceAudio.addEventListener('ended', () => {
+        updateVoicePlaybackState(false);
+        voiceStatus.textContent = 'Mensaje terminado. Puedes volver a escucharlo o continuar. 💚';
+        updateVoiceProgress();
+    });
+    voiceAudio.addEventListener('error', () => {
+        voiceStatus.textContent = 'No se pudo cargar otro audio.mp3. Revisa que el archivo esté en la carpeta audios.';
+        console.error('No se pudo cargar el mensaje de voz de Wrapped.', voiceAudio.error);
+    });
+    updateVoiceProgress();
     audio.addEventListener('error', () => {
-        audioStatus.textContent = 'No se pudo cargar Cancion.mp3. Revisa que el archivo esté en la carpeta audios.';
-        console.error('No se pudo cargar la música de Wrapped.', audio.error);
+        const track = wrappedTrackFiles[activeTrackIndex];
+        if (!track) return;
+        audioStatus.textContent = `No se pudo cargar ${track.fileName}. Revisa la carpeta musica wrapped.`;
+        console.error(`No se pudo cargar la pista ${track.fileName}.`, audio.error);
+    });
+    audio.addEventListener('ended', () => {
+        if (activeTrackIndex < 0 || !soundtrackEnabled || experience.hidden || activeSlide === voiceSlideIndex) return;
+        startSoundtrackTrack(activeTrackIndex, activeSlide);
     });
 
     experience.addEventListener('pointerdown', event => {
-        if (yearIntro.hidden === false || !finalReveal.hidden || event.target.closest('a, button:not(#wrappedContinuePrompt), audio, .wrapped-topbar')) return;
+        if (yearIntro.hidden === false || !finalReveal.hidden || !voiceReveal.hidden || event.target.closest('a, button:not(#wrappedContinuePrompt), audio, input, .wrapped-topbar')) return;
         pointerIsDown = true;
         pointerDownAt = performance.now();
         pointerStartX = event.clientX;
@@ -695,6 +1019,28 @@
             return;
         }
         if (experience.hidden) return;
+        if (!voiceReveal.hidden) {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeExperience();
+            } else if (event.key === 'Tab') {
+                const focusable = Array.from(voiceReveal.querySelectorAll('button:not([disabled]), input:not([disabled])'))
+                    .filter(element => !element.closest('[hidden]'));
+                const currentIndex = focusable.indexOf(document.activeElement);
+                const nextIndex = event.shiftKey
+                    ? currentIndex <= 0 ? focusable.length - 1 : currentIndex - 1
+                    : currentIndex < 0 || currentIndex === focusable.length - 1 ? 0 : currentIndex + 1;
+                event.preventDefault();
+                if (focusable.length) focusable[nextIndex].focus();
+            } else if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End')
+                && event.target !== voiceProgress) {
+                event.preventDefault();
+            } else if (event.key === ' ' && !event.target.closest('button, input')) {
+                event.preventDefault();
+            }
+            return;
+        }
+        if (event.target === voiceProgress && (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End')) return;
         if (event.key === 'Escape') {
             event.preventDefault();
             closeExperience();
