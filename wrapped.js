@@ -2,6 +2,8 @@
     const launchButton = document.getElementById('wrappedLaunch');
     const experience = document.getElementById('wrappedExperience');
     const yearIntro = document.getElementById('wrappedYearIntro');
+    const connectionContinue = document.getElementById('wrappedConnectionContinue');
+    const connectionCancel = document.getElementById('wrappedConnectionCancel');
     const voiceReveal = document.getElementById('wrappedVoiceReveal');
     const voiceIntro = document.getElementById('wrappedVoiceIntro');
     const voicePlayerStage = document.getElementById('wrappedVoicePlayerStage');
@@ -92,6 +94,7 @@
     let activeTrackIndex = -1;
     let lastSelectedTrackIndex = -1;
     let soundtrackEnabled = true;
+    let connectionNoticePending = false;
     const slideTrackAssignments = new Map();
     let trackStartHistory = loadTrackStartHistory();
     let finalRevealTimer = 0;
@@ -113,7 +116,7 @@
 
     function updateLaunchAvailability() {
         launchButton.setAttribute('aria-controls', 'wrappedExperience');
-        launchButton.setAttribute('aria-label', 'Abrir Nuestro Wrapped 2026 completo');
+        launchButton.setAttribute('aria-label', 'Abrir Nuestro Wrapped 2026, ya disponible para ver');
     }
 
     function updateRelationshipStats(now = new Date()) {
@@ -269,6 +272,7 @@
     }
 
     function scheduleSoundtrackForSlide(slideIndex) {
+        if (connectionNoticePending) return;
         if (slideIndex === voiceSlideIndex) {
             clearPendingSoundtrackStart();
             audio.pause();
@@ -558,6 +562,7 @@
         if (yearIntroExitTimer) window.clearTimeout(yearIntroExitTimer);
         yearIntroTimer = 0;
         yearIntroExitTimer = 0;
+        connectionNoticePending = false;
         yearIntro.hidden = true;
         yearIntro.setAttribute('aria-hidden', 'true');
         yearIntro.removeAttribute('data-phase');
@@ -570,6 +575,17 @@
         yearIntro.querySelectorAll('[data-intro-stage]').forEach(stage => {
             stage.setAttribute('aria-hidden', String(stage.dataset.introStage !== phase));
         });
+    }
+
+    function continueFromConnectionNotice() {
+        if (yearIntro.hidden || yearIntro.dataset.phase !== 'connection' || yearIntroExitTimer) return;
+        yearIntro.classList.add('is-phase-exiting');
+        yearIntroExitTimer = window.setTimeout(() => {
+            yearIntroExitTimer = 0;
+            yearIntro.classList.remove('is-phase-exiting');
+            setYearIntroPhase('year');
+            scheduleYearIntroPhase('year');
+        }, introPhaseTransitionDuration);
     }
 
     function scheduleYearIntroPhase(phase) {
@@ -598,10 +614,9 @@
     function playYearIntro() {
         yearIntro.hidden = false;
         yearIntro.setAttribute('aria-hidden', 'false');
-        setYearIntroPhase('year');
+        setYearIntroPhase('connection');
         void yearIntro.offsetWidth;
         yearIntro.classList.add('is-playing');
-        scheduleYearIntroPhase('year');
     }
 
     function closeExperience() {
@@ -636,6 +651,7 @@
         wasChapterAudioPlaying = Boolean(chapterAudio && !chapterAudio.paused);
         if (wasChapterAudioPlaying) chapterAudio.pause();
         resetSoundtrackRun();
+        connectionNoticePending = true;
         experience.hidden = false;
         experience.setAttribute('aria-hidden', 'false');
         document.body.classList.add('wrapped-open');
@@ -643,7 +659,7 @@
         void experience.offsetWidth;
         experience.classList.add('is-opening');
         playYearIntro();
-        closeButton.focus();
+        connectionContinue.focus();
     }
 
     function navigateByTouch(clientX) {
@@ -661,6 +677,8 @@
     }
 
     launchButton.addEventListener('click', openExperience);
+    connectionContinue.addEventListener('click', continueFromConnectionNotice);
+    connectionCancel.addEventListener('click', closeExperience);
     closeButton.addEventListener('click', closeExperience);
     finalCloseButton.addEventListener('click', closeExperience);
     voiceCloseButton.addEventListener('click', closeExperience);
@@ -950,6 +968,21 @@
             }
             return;
         } else if (!yearIntro.hidden) {
+            if (yearIntro.dataset.phase === 'connection') {
+                if (event.key === 'Tab') {
+                    const focusable = [connectionContinue, connectionCancel];
+                    const currentIndex = focusable.indexOf(document.activeElement);
+                    const nextIndex = event.shiftKey
+                        ? currentIndex <= 0 ? focusable.length - 1 : currentIndex - 1
+                        : currentIndex < 0 || currentIndex === focusable.length - 1 ? 0 : currentIndex + 1;
+                    event.preventDefault();
+                    focusable[nextIndex].focus();
+                } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft' || event.key === 'Home' || event.key === 'End'
+                    || (event.key === ' ' && !event.target.closest('button'))) {
+                    event.preventDefault();
+                }
+                return;
+            }
             if (event.key === 'ArrowRight' || event.key === 'ArrowLeft' || event.key === ' ') event.preventDefault();
             return;
         } else if (event.key === 'ArrowRight') {
