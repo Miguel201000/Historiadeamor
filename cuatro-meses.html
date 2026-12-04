@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@600&family=Caveat:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261202-brand-v2">
+    <link rel="stylesheet" href="styles.css?v=20261203-mobile-v25">
 </head>
 <body class="four-month-page">
     <a class="site-brand" href="index.html?capitulos=1" aria-label="Miguel y Aleja: volver a nuestros capítulos">
@@ -540,7 +540,7 @@
 
         <div class="story-credits-entry">
             <button class="story-credits-play-button" id="storyCreditsPlay" type="button" aria-haspopup="dialog" aria-controls="storyCreditsFilm">
-                <span aria-hidden="true">▶</span> Ver créditos de película <span aria-hidden="true">✦</span>
+                <span aria-hidden="true">▶</span> Ver créditos finales <span aria-hidden="true">✦</span>
             </button>
         </div>
 
@@ -551,31 +551,53 @@
         </footer>
     </main>
 
-    <dialog class="story-credits-film" id="storyCreditsFilm" aria-labelledby="storyCreditsFilmTitle">
-        <button class="story-credits-film-close" id="storyCreditsFilmClose" type="button" aria-label="Cerrar créditos">×</button>
+    <dialog class="story-credits-film" id="storyCreditsFilm" aria-labelledby="storyCreditsPremiereTitle" tabindex="-1">
+        <audio id="storyCreditsTrackOne" preload="metadata" aria-label="Primera canción de los créditos" src="musicacreditos/audio%20%5Bmusic%5D.mp3" hidden></audio>
+        <audio id="storyCreditsTrackTwo" preload="metadata" aria-label="Segunda canción de los créditos" src="musicacreditos/audio%20%5Bmusic%5D%281%29.mp3" hidden></audio>
         <button class="story-credits-film-pause" id="storyCreditsFilmPause" type="button" aria-pressed="false">Pausar créditos ⏸</button>
+        <p class="story-credits-film-audio-status" id="storyCreditsFilmAudioStatus" role="status" aria-live="polite" hidden></p>
+        <div class="story-credits-premiere">
+            <div class="story-credits-premiere-content">
+                <p class="story-credits-premiere-studio">UNA PRODUCCIÓN DE MIGUEL · PARA ALEJA</p>
+                <span class="story-credits-premiere-mark">M <span>♥</span> A</span>
+                <div class="story-credits-premiere-photos">
+                    <img src="imagenes_0/WhatsApp%20Image%202026-12-03%20at%209.06.22%20AM%20(1).jpeg" alt="">
+                    <img src="imagenes_0/WhatsApp%20Image%202026-12-03%20at%209.06.21%20AM.jpeg" alt="">
+                    <img src="imagenes_0/WhatsApp%20Image%202026-12-03%20at%209.10.23%20AM.jpeg" alt="">
+                </div>
+                <p class="story-credits-premiere-presents">CRÉDITOS FINALES</p>
+                <h2 id="storyCreditsPremiereTitle">Una historia<br>que sigue brillando</h2>
+                <p class="story-credits-premiere-subtitle">TRES CAPÍTULOS · INFINITOS RECUERDOS</p>
+                <span class="story-credits-premiere-star" aria-hidden="true">✦</span>
+            </div>
+        </div>
+        <div class="story-credits-transition" aria-hidden="true">
+            <span>Y ahora…</span>
+            <strong>nuestra historia continúa</strong>
+            <i>✦</i>
+        </div>
         <div class="story-credits-film-viewport">
             <div class="story-credits-film-roll" id="storyCreditsFilmRoll">
-                <p class="story-credits-film-kicker">UNA HISTORIA EN TRES CAPÍTULOS</p>
-                <h2 id="storyCreditsFilmTitle">Créditos finales</h2>
-                <p class="story-credits-film-opening">Cada recuerdo nos trajo hasta aquí.<br>Y lo mejor de la historia todavía está por venir.</p>
+                <p class="story-credits-film-kicker">CRÉDITOS FINALES · UNA PRODUCCIÓN HECHA CON AMOR</p>
+                <h2 id="storyCreditsFilmTitle">Nuestra historia</h2>
+                <p class="story-credits-film-opening">Aleja, esta película tiene una sola protagonista:<br>la persona que hizo que cada momento valiera la pena guardar.</p>
                 <span class="story-credits-film-divider" aria-hidden="true">✦　♥　✦</span>
 
                 <section class="story-credits-film-block" aria-labelledby="storyCreditsChapterOne">
                     <p class="story-credits-film-label">CAPÍTULO 1 · DOS MESES</p>
                     <h3 id="storyCreditsChapterOne">El comienzo</h3>
-                    <p>Un primer capítulo para celebrar lo que sentimos y todo lo que empezábamos a construir.</p>
+                    <p>La primera página de esta colección: una forma de celebrar lo que sentíamos y de guardar, en un mismo lugar, las razones, palabras y pequeños detalles que empezábamos a construir.</p>
                     <h4>Banda sonora</h4>
                     <ul>
                         <li>«La Princesa y el Sapo»<span>Alex Zurdo, Redimi2 &amp; Funky</span></li>
                     </ul>
-                    <p class="story-credits-film-note">También se guarda un mensaje de voz especial para Aleja.</p>
+                    <p class="story-credits-film-note">Entre sus recuerdos también vive un mensaje de voz especial para Aleja: una voz real para volver a sentir cerquita, incluso desde una pantalla.</p>
                 </section>
 
                 <section class="story-credits-film-block" aria-labelledby="storyCreditsChapterTwo">
                     <p class="story-credits-film-label">CAPÍTULO 2 · TRES MESES</p>
                     <h3 id="storyCreditsChapterTwo">Marea de amor</h3>
-                    <p>Recuerdos, promesas y canciones para acompañar nuestro viaje.</p>
+                    <p>Un capítulo con ritmo propio: fotos, juegos y una playlist que cambia de energía como cambian nuestros planes. Cada canción acompaña una parte distinta del viaje y cada recuerdo suma una nueva ola a esta marea.</p>
                     <h4>Playlist del capítulo</h4>
                     <ul>
                         <li>«El Fin del Mundo»<span>La La Love You &amp; Axolotes Mexicanos</span></li>
@@ -592,17 +614,72 @@
                 <section class="story-credits-film-block" aria-labelledby="storyCreditsChapterThree">
                     <p class="story-credits-film-label">CAPÍTULO 3 · CUATRO MESES</p>
                     <h3 id="storyCreditsChapterThree">El último capítulo del año</h3>
-                    <p>Un remix de nuestras fotos, actividades, regalos y pequeños grandes momentos.</p>
+                    <p>Una edición navideña que mezcla el camino recorrido con todo lo que aún queremos vivir: postales, cartas, juegos, luces y planes para seguir escribiendo juntos. El árbol convierte seis recuerdos en pequeñas escenas; cada reto añade una excusa para jugar y cada actividad es una invitación a imaginar la próxima aventura.</p>
                     <h4>Música de la cinemática</h4>
                     <ul>
                         <li>«Alegremos Corazones»<span>Versión instrumental</span></li>
                         <li>«¡Salvemos hoy la Navidad!»<span>Mikecrack · versión instrumental</span></li>
                     </ul>
+                    <p class="story-credits-film-note">La cinemática y el recorrido completo esperan su fecha de estreno: el 21 de diciembre de 2026.</p>
+                </section>
+
+                <section class="story-credits-film-block" aria-labelledby="storyCreditsFilmExperience">
+                    <p class="story-credits-film-label">NO SOLO SE MIRA: SE VIVE</p>
+                    <h3 id="storyCreditsFilmExperience">Pequeños mundos para explorar</h3>
+                    <ul>
+                        <li>El árbol de los recuerdos<span>Seis esferas interactivas guardan mensajes únicos y, al encenderlas todas, abren una carta de cuatro meses.</span></li>
+                        <li>Juegos para compartir<span>Una secuencia de luces, una prueba de reflejos, una misión de estrellas y una ruleta convierten la página en una pequeña sala de juegos.</span></li>
+                        <li>Un álbum que se descubre<span>El memorama mezcla postales de nuestros capítulos; encontrar parejas es otra forma de volver a recorrerlas.</span></li>
+                        <li>Una película hecha a nuestra medida<span>El taller permite combinar protagonistas, escenario, estilo, emblema y dedicatoria para crear un póster navideño.</span></li>
+                        <li>Un deseo para guardar<span>Una frase escrita por ti queda en el centro de una bola de nieve digital, como una promesa para lo que viene.</span></li>
+                    </ul>
+                </section>
+
+                <section class="story-credits-film-block" aria-labelledby="storyCreditsFilmTechnical">
+                    <p class="story-credits-film-label">FICHA TÉCNICA · DETRÁS DE LA PANTALLA</p>
+                    <h3 id="storyCreditsFilmTechnical">Un pequeño sitio, muchos detalles</h3>
+                    <ul>
+                        <li>Formato<span>Experiencia web estática, creada para abrirse en un navegador de escritorio o móvil. No necesita cuenta, base de datos ni aplicación que instalar.</span></li>
+                        <li>Estructura<span>HTML semántico organiza capítulos, secciones, galerías, formularios, botones y diálogos para que cada parte tenga su lugar.</span></li>
+                        <li>Vestuario visual<span>CSS dibuja la atmósfera: nieve, auroras, luces, tarjetas, transiciones y maquetación adaptable a diferentes tamaños de pantalla.</span></li>
+                        <li>Interactividad<span>JavaScript conecta los controles, actualiza contadores, mezcla cartas, comprueba respuestas y coordina los juegos, las ventanas y la secuencia de créditos.</span></li>
+                        <li>Arte vectorial<span>Ilustraciones SVG integradas en la página dan forma a adornos, estrellas y motivos navideños sin depender de imágenes externas para esos dibujos.</span></li>
+                        <li>Recursos<span>Las fotografías, las pistas de audio y los demás recuerdos se guardan como archivos del proyecto; las tipografías se cargan desde Google Fonts.</span></li>
+                    </ul>
+                </section>
+
+                <section class="story-credits-film-block" aria-labelledby="storyCreditsFilmSoundtrack">
+                    <p class="story-credits-film-label">MONTAJE Y BANDA SONORA</p>
+                    <h3 id="storyCreditsFilmSoundtrack">Dos canciones, un mismo recorrido</h3>
+                    <p>La primera pista abre la función y la segunda entra cuando termina la primera. El navegador lee la duración real de ambos archivos y suma sus tiempos para marcar el paso de los créditos: juntas duran casi cinco minutos.</p>
+                    <p>La animación acompaña ese recorrido hasta su última línea; cuando llega el final de la música, aparece la dedicatoria y comienza el fundido. Si necesitas detenerte, el botón de pausa congela a la vez la canción y el desplazamiento, para que ambos retomen juntos.</p>
+                    <p class="story-credits-film-note">La música empieza al abrir esta ventana, con el gesto que también da inicio a la película.</p>
+                </section>
+
+                <section class="story-credits-film-block" aria-labelledby="storyCreditsFilmTimeline">
+                    <p class="story-credits-film-label">UN ÁLBUM QUE CRECE CON NOSOTROS</p>
+                    <h3 id="storyCreditsFilmTimeline">Tres capítulos, una sola historia</h3>
+                    <p>El contador guarda el comienzo de esta aventura: el 21 de agosto de 2026. Desde ese día, cada capítulo suma una nueva forma de decir «me alegra compartir esto contigo».</p>
+                    <ul>
+                        <li>Dos meses<span>Las primeras razones, una carta y una voz que conserva el cariño más allá de la pantalla.</span></li>
+                        <li>Tres meses<span>Una marea de recuerdos, canciones, acertijos y regalos elegidos para volver a jugar.</span></li>
+                        <li>Cuatro meses<span>Un árbol de seis mensajes, retos navideños, postales y deseos para las aventuras que todavía no vivimos.</span></li>
+                    </ul>
+                    <p>Cada página puede recorrerse por separado, pero juntas forman un álbum digital: una pequeña cápsula de tiempo para regresar a las risas, a las fotos y a todo lo que seguimos construyendo.</p>
+                </section>
+
+                <section class="story-credits-film-block" aria-labelledby="storyCreditsFilmCraft">
+                    <p class="story-credits-film-label">DIRECCIÓN DE ARTE Y CUIDADO</p>
+                    <h3 id="storyCreditsFilmCraft">Hecho para sentirse cercano</h3>
+                    <p>El azul de la noche y el verde del árbol ponen el escenario; los tonos cálidos de las luces y los destellos rosados llevan el corazón de la historia. Montserrat acompaña los detalles y controles, Playfair Display da aire de película a los títulos y Caveat conserva la calidez de una nota escrita a mano.</p>
+                    <p>La experiencia también cuida el ritmo de quien la visita: botones grandes, etiquetas claras, navegación con teclado, textos alternativos para las fotografías y una opción para pausar los créditos. En dispositivos que solicitan menos movimiento, las animaciones se reducen para que la historia siga siendo cómoda de recorrer.</p>
+                    <p class="story-credits-film-note">La vista previa se puede consultar en este equipo antes del estreno; el contador original sigue marcando la fecha elegida para abrir el capítulo.</p>
                 </section>
 
                 <section class="story-credits-film-block" aria-labelledby="storyCreditsExtraMusic">
                     <p class="story-credits-film-label">ANTES DE QUE EMPIECE LA PELÍCULA</p>
                     <h3 id="storyCreditsExtraMusic">La bienvenida navideña</h3>
+                    <p>Una primera nota para entrar en ambiente, preparar el corazón y dejar que empiece el viaje.</p>
                     <ul>
                         <li>«Hoy Es Navidad»<span>Versión instrumental · selección de capítulos</span></li>
                     </ul>
@@ -611,6 +688,7 @@
                 <section class="story-credits-film-block" aria-labelledby="storyCreditsFilmGalleryTitle">
                     <p class="story-credits-film-label">IMÁGENES DE NUESTRO RECORRIDO</p>
                     <h3 id="storyCreditsFilmGalleryTitle">Postales de los tres capítulos</h3>
+                    <p>Tres paradas entre tantas: el primer comienzo, una marea de aventuras y un diciembre lleno de planes. Las fotos completas siguen en sus álbumes; estas postales son apenas una probadita de todo lo que guardamos.</p>
                     <div class="story-credits-film-gallery">
                         <figure>
                             <img src="Imagenes/Imagen1.jpeg" alt="Un recuerdo de nuestro primer capítulo, dos meses juntos" loading="lazy" decoding="async">
@@ -627,36 +705,89 @@
                     </div>
                 </section>
 
+                <section class="story-credits-film-block" aria-labelledby="storyCreditsFilmKeepsakes">
+                    <p class="story-credits-film-label">OBJETOS DE ESCENA CON HISTORIA</p>
+                    <h3 id="storyCreditsFilmKeepsakes">Los detalles también son protagonistas</h3>
+                    <p>Las luces no están solo para decorar: cada esfera tiene una frase propia y el árbol completo guarda una carta. La bola de nieve recibe un deseo; la ruleta propone un plan; el póster deja combinar una historia para verla convertida en película.</p>
+                    <p>Hay postales que se voltean, patrones de colores que se memorizan, estrellas que se persiguen y una señal que pide esperar antes de reaccionar. Son mecánicas sencillas, pensadas para que cada visita tenga algo nuevo que tocar, descubrir o recordar.</p>
+                    <p class="story-credits-film-note">Si una partida sale distinta cada vez, también está bien: lo importante es reírnos mientras la jugamos.</p>
+                </section>
+
                 <section class="story-credits-film-block" aria-labelledby="storyCreditsFilmSourcesTitle">
                     <p class="story-credits-film-label">FUENTES Y AGRADECIMIENTOS</p>
                     <h3 id="storyCreditsFilmSourcesTitle">Materiales y bibliografía</h3>
                     <ul>
-                        <li>Fotografías: recuerdos del archivo local del proyecto, reunidos a lo largo de los tres capítulos.</li>
+                        <li>Fotografías e ilustraciones: recuerdos del archivo local del proyecto y dibujos SVG creados para acompañar la historia.</li>
                         <li>Música: obras de sus respectivos autores e intérpretes; todos los derechos corresponden a sus titulares.</li>
                         <li>Tipografías:
                             <span><a href="https://fonts.google.com/specimen/Montserrat" target="_blank" rel="noopener noreferrer">Montserrat</a>, <a href="https://fonts.google.com/specimen/Playfair+Display" target="_blank" rel="noopener noreferrer">Playfair Display</a> y <a href="https://fonts.google.com/specimen/Caveat" target="_blank" rel="noopener noreferrer">Caveat</a>, servidas por Google Fonts.</span>
                         </li>
                         <li>Desarrollo: HTML, CSS, JavaScript e ilustraciones SVG integradas en el sitio.</li>
+                        <li>Idea central: transformar recuerdos cotidianos en una experiencia para volver a visitar, jugar y compartir.</li>
                     </ul>
                 </section>
 
                 <section class="story-credits-film-block story-credits-film-team" aria-labelledby="storyCreditsTeam">
                     <p class="story-credits-film-label">HECHO CON AMOR</p>
                     <h3 id="storyCreditsTeam">Un proyecto de Miguel Angel Patiño Blandon</h3>
-                    <p>Idea, diseño y desarrollo: Miguel Angel Patiño Blandon</p>
-                    <p>Dedicado a Aleja, mi persona favorita.</p>
-                    <p>Asistencia en ideas y programación: Copilot, asistente de IA.</p>
-                    <p>Primera fecha registrada: 11 de noviembre de 2026.</p>
-                    <p>Horas de trabajo: no se llevó un registro exacto; cada detalle se hizo con cariño.</p>
+                    <ul>
+                        <li>Idea original, dirección y guion<span>Miguel Angel Patiño Blandon</span></li>
+                        <li>Diseño visual, montaje y desarrollo<span>Miguel Angel Patiño Blandon</span></li>
+                        <li>Protagonista, inspiración y persona favorita<span>Aleja</span></li>
+                        <li>Asistencia en ideas y programación<span>Copilot, asistente de IA</span></li>
+                        <li>Primera fecha registrada<span>11 de noviembre de 2026</span></li>
+                        <li>Horas de trabajo<span>No se llevó un registro exacto: cada detalle se hizo con cariño.</span></li>
+                    </ul>
+                    <p>Reparto principal: Miguel y Aleja, protagonistas de una historia que todavía continúa. Gracias por cada recuerdo, por cada risa y por convertir los días sencillos en algo que vale la pena guardar.</p>
                 </section>
 
                 <span class="story-credits-film-divider" aria-hidden="true">✦　♥　✦</span>
                 <p class="story-credits-film-ending">FIN<br><span>DE ESTE CAPÍTULO, NO DE NUESTRA HISTORIA</span></p>
                 <p class="story-credits-film-thanks" id="storyCreditsFilmThanks">Gracias por cada recuerdo, cada risa y cada instante que hemos compartido. Gracias por todo, Aleja; contigo, cada capítulo de mi vida es más bonito. <span aria-hidden="true">♥</span></p>
             </div>
+            <aside class="story-credits-film-side-photos" aria-label="Fotografías que acompañan los créditos">
+                <figure class="story-credits-film-side-photo is-left">
+                    <img src="imagenes_0/WhatsApp%20Image%202026-12-03%20at%209.06.22%20AM%20(1).jpeg" alt="Aleja y yo sonriendo juntos en una selfie durante una salida" width="1032" height="774" loading="lazy" decoding="async">
+                    <figcaption>Una pausa para sonreír</figcaption>
+                </figure>
+                <figure class="story-credits-film-side-photo is-right">
+                    <img src="imagenes_0/WhatsApp%20Image%202026-12-03%20at%209.06.23%20AM.jpeg" alt="Aleja sostiene un ramo junto a la pista después de correr" width="960" height="1280" loading="lazy" decoding="async">
+                    <figcaption>Flores después de correr</figcaption>
+                </figure>
+                <figure class="story-credits-film-side-photo is-left">
+                    <img src="imagenes_0/WhatsApp%20Image%202026-12-03%20at%209.06.21%20AM.jpeg" alt="Un abrazo en un jardín cubierto de raíces colgantes y vegetación" width="3060" height="4080" loading="lazy" decoding="async">
+                    <figcaption>Un instante bajo las raíces</figcaption>
+                </figure>
+                <figure class="story-credits-film-side-photo is-right">
+                    <img src="imagenes_0/WhatsApp%20Image%202026-12-03%20at%209.06.22%20AM.jpeg" alt="Un abrazo en una puerta abierta, con la luz del exterior detrás" width="3060" height="4080" loading="lazy" decoding="async">
+                    <figcaption>La luz que nos encuentra</figcaption>
+                </figure>
+                <figure class="story-credits-film-side-photo is-left">
+                    <img src="imagenes_0/WhatsApp%20Image%202026-12-03%20at%209.06.21%20AM%20(1).jpeg" alt="Canicas en primer plano y nosotros compartiendo un momento al fondo" width="3060" height="4080" loading="lazy" decoding="async">
+                    <figcaption>Entre canicas y recuerdos</figcaption>
+                </figure>
+                <figure class="story-credits-film-side-photo is-right">
+                    <img src="imagenes_0/WhatsApp%20Image%202026-12-03%20at%209.10.23%20AM.jpeg" alt="Aleja y yo posando juntos con ropa formal en una pared amarilla y verde" width="3060" height="4080" loading="lazy" decoding="async">
+                    <figcaption>Un día para celebrar</figcaption>
+                </figure>
+            </aside>
         </div>
-        <p class="story-credits-film-hint">Pausa los créditos si necesitas más tiempo · Pulsa Esc para cerrar</p>
-        <div class="story-credits-film-fade" aria-hidden="true"></div>
+        <p class="story-credits-film-hint">Las dos canciones acompañan los créditos hasta el final · Puedes pausar para leer</p>
+        <div class="story-credits-film-fade">
+            <section class="story-credits-final-scene" aria-labelledby="storyCreditsFinalTitle">
+                <p class="story-credits-final-kicker">GRACIAS POR LLEGAR HASTA AQUÍ</p>
+                <span class="story-credits-final-heart" aria-hidden="true">♥</span>
+                <h2 id="storyCreditsFinalTitle">Y la historia<br>continúa</h2>
+                <p class="story-credits-final-message">Gracias por ser mi capítulo favorito, Aleja. Lo más bonito todavía nos espera.</p>
+                <div class="story-credits-final-photos" aria-hidden="true">
+                    <img src="imagenes_0/WhatsApp%20Image%202026-12-03%20at%209.06.22%20AM%20(1).jpeg" alt="">
+                    <img src="imagenes_0/WhatsApp%20Image%202026-12-03%20at%209.06.21%20AM.jpeg" alt="">
+                    <img src="imagenes_0/WhatsApp%20Image%202026-12-03%20at%209.10.23%20AM.jpeg" alt="">
+                </div>
+                <p class="story-credits-final-signature">Con todo mi amor, Miguel</p>
+                <p class="story-credits-final-note">FIN DE LOS CRÉDITOS · NO DE NUESTRA HISTORIA</p>
+            </section>
+        </div>
     </dialog>
 
     <div class="christmas-memory-modal" id="memoryModal" role="dialog" aria-modal="true" aria-labelledby="memoryModalTitle" aria-describedby="memoryModalText" hidden>
@@ -688,6 +819,6 @@
             <button class="four-month-back christmas-letter-close" type="button" data-close-letter>Guardar en mi corazón</button>
         </article>
     </div>
-    <script src="cuatro-meses.js?v=20261129-credits-finale-v14" defer></script>
+    <script src="cuatro-meses.js?v=20261203-fullscreen-premiere-v11" defer></script>
 </body>
 </html>

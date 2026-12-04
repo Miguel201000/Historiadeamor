@@ -120,50 +120,158 @@
 
     const storyCreditsFilm = document.getElementById('storyCreditsFilm');
     const storyCreditsFilmRoll = document.getElementById('storyCreditsFilmRoll');
+    const storyCreditsFilmViewport = storyCreditsFilm.querySelector('.story-credits-film-viewport');
+    const storyCreditsFilmSidePhotos = storyCreditsFilm.querySelectorAll('.story-credits-film-side-photo');
     const storyCreditsFilmPause = document.getElementById('storyCreditsFilmPause');
-    const storyCreditsFilmClose = document.getElementById('storyCreditsFilmClose');
+    const storyCreditsFilmAudioStatus = document.getElementById('storyCreditsFilmAudioStatus');
+    const storyCreditsTracks = [
+        document.getElementById('storyCreditsTrackOne'),
+        document.getElementById('storyCreditsTrackTwo')
+    ];
     const storyCreditsFilmThanks = document.getElementById('storyCreditsFilmThanks');
     const storyCreditsFilmFade = storyCreditsFilm.querySelector('.story-credits-film-fade');
-    let storyCreditsEndingTimeout = null;
-    let storyCreditsTrackingFrame = null;
+    const storyCreditsReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const storyCreditsFallbackDuration = 299.816054;
     let storyCreditsPaused = false;
+    let storyCreditsAudioIndex = -1;
+    let storyCreditsAudioFinished = false;
+    let storyCreditsRollFinished = false;
+    let storyCreditsPremiereTimer = null;
 
     const finishStoryCreditsRoll = () => {
         if (!storyCreditsFilm.open || storyCreditsFilm.classList.contains('is-final-centered')) return;
-        if (storyCreditsTrackingFrame !== null) {
-            window.cancelAnimationFrame(storyCreditsTrackingFrame);
-            storyCreditsTrackingFrame = null;
-        }
         storyCreditsFilmRoll.hidden = true;
         storyCreditsFilmRoll.classList.remove('is-rolling');
+        storyCreditsFilm.classList.remove('is-rolling');
         storyCreditsFilmPause.hidden = true;
-        storyCreditsFilmClose.focus();
+        storyCreditsFilm.focus();
         storyCreditsFilm.append(storyCreditsFilmThanks);
         storyCreditsFilm.classList.add('is-final-centered');
-        storyCreditsEndingTimeout = window.setTimeout(() => {
-            storyCreditsEndingTimeout = null;
-            if (storyCreditsFilm.open) storyCreditsFilm.classList.add('is-fading');
-        }, 7500);
+        storyCreditsFilm.classList.add('is-fading');
     };
-    const trackStoryCreditsFinalPhrase = () => {
-        storyCreditsTrackingFrame = null;
-        if (!storyCreditsFilm.open || storyCreditsPaused || !storyCreditsFilmRoll.classList.contains('is-rolling')) return;
-        const phraseBounds = storyCreditsFilmThanks.getBoundingClientRect();
-        if (phraseBounds.top + phraseBounds.height / 2 <= window.innerHeight / 2) {
-            finishStoryCreditsRoll();
-            return;
+    const updateStoryCreditsCompletion = () => {
+        if (!storyCreditsFilm.open) return;
+        if (storyCreditsReduceMotion && !storyCreditsRollFinished) {
+            const phraseBounds = storyCreditsFilmThanks.getBoundingClientRect();
+            storyCreditsRollFinished = phraseBounds.top + phraseBounds.height / 2 <= window.innerHeight / 2;
         }
-        storyCreditsTrackingFrame = window.requestAnimationFrame(trackStoryCreditsFinalPhrase);
+        if (storyCreditsAudioFinished && storyCreditsRollFinished) finishStoryCreditsRoll();
+    };
+    const showStoryCreditsAudioError = (message, error) => {
+        storyCreditsFilmAudioStatus.textContent = message;
+        storyCreditsFilmAudioStatus.hidden = false;
+        console.error(message, error || new Error(message));
+    };
+    const getStoryCreditsTrackDuration = audio => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) return Promise.resolve(audio.duration);
+        return new Promise(resolve => {
+            const handleMetadata = () => {
+                audio.removeEventListener('error', handleError);
+                resolve(audio.duration);
+            };
+            const handleError = () => {
+                audio.removeEventListener('loadedmetadata', handleMetadata);
+                resolve(Number.NaN);
+            };
+            audio.addEventListener('loadedmetadata', handleMetadata, { once: true });
+            audio.addEventListener('error', handleError, { once: true });
+            if (audio.networkState === HTMLMediaElement.NETWORK_EMPTY) audio.load();
+        });
+    };
+    const startStoryCreditsRoll = async durationsPromise => {
+        const durations = await durationsPromise;
+        if (!storyCreditsFilm.open) return;
+        const hasValidDurations = durations.every(duration => Number.isFinite(duration) && duration > 0);
+        const totalDuration = hasValidDurations
+            ? durations.reduce((sum, duration) => sum + duration, 0)
+            : storyCreditsFallbackDuration;
+        if (!hasValidDurations) {
+            showStoryCreditsAudioError(
+                'No se pudo leer la duración de las dos canciones. Los créditos usarán una duración aproximada de cinco minutos.'
+            );
+        }
+        storyCreditsFilmRoll.style.setProperty('--story-credits-roll-duration', `${totalDuration.toFixed(3)}s`);
+        const sidePhotoStarts = [0.06, 0.21, 0.36, 0.51, 0.66, 0.81];
+        storyCreditsFilmSidePhotos.forEach((photo, index) => {
+            photo.style.setProperty('--story-credits-photo-duration', `${(totalDuration / 7).toFixed(3)}s`);
+            photo.style.setProperty('--story-credits-photo-delay', `${(totalDuration * sidePhotoStarts[index]).toFixed(3)}s`);
+        });
+        const finalPhraseCenter = storyCreditsFilmThanks.offsetTop + storyCreditsFilmThanks.offsetHeight / 2;
+        const finalPhraseOffset = window.innerHeight / 2 - finalPhraseCenter;
+        storyCreditsFilmRoll.style.setProperty('--story-credits-roll-end', `${finalPhraseOffset}px`);
+        storyCreditsFilmRoll.style.animationPlayState = storyCreditsPaused ? 'paused' : 'running';
+        void storyCreditsFilmRoll.offsetWidth;
+        storyCreditsFilm.classList.add('is-rolling');
+        storyCreditsFilmRoll.classList.add('is-rolling');
+        void playStoryCreditsTrack(0);
+    };
+    const playStoryCreditsTrack = index => {
+        const audio = storyCreditsTracks[index];
+        storyCreditsAudioIndex = index;
+        return audio.play().then(() => true).catch(error => {
+            if (error && error.name === 'AbortError' && storyCreditsPaused) return false;
+            storyCreditsAudioIndex = -1;
+            storyCreditsAudioFinished = true;
+            showStoryCreditsAudioError(
+                'No se pudo reproducir la música de los créditos. La animación seguirá y podrás leerlos hasta el final.',
+                error
+            );
+            updateStoryCreditsCompletion();
+            return false;
+        });
+    };
+
+    storyCreditsTracks.forEach((audio, index) => {
+        audio.addEventListener('ended', () => {
+            if (!storyCreditsFilm.open || storyCreditsAudioIndex !== index) return;
+            if (index + 1 < storyCreditsTracks.length) {
+                playStoryCreditsTrack(index + 1);
+                return;
+            }
+            storyCreditsAudioIndex = -1;
+            storyCreditsAudioFinished = true;
+            updateStoryCreditsCompletion();
+        });
+        audio.addEventListener('error', () => {
+            if (!storyCreditsFilm.open || storyCreditsAudioIndex !== index) return;
+            storyCreditsAudioIndex = -1;
+            storyCreditsAudioFinished = true;
+            showStoryCreditsAudioError(
+                `No se pudo cargar la canción ${index + 1} de los créditos. La animación seguirá y podrás leerlos hasta el final.`,
+                audio.error
+            );
+            updateStoryCreditsCompletion();
+        });
+    });
+    storyCreditsFilmRoll.addEventListener('animationend', event => {
+        if (event.animationName !== 'story-credits-film-roll-up') return;
+        storyCreditsRollFinished = true;
+        updateStoryCreditsCompletion();
+    });
+    storyCreditsFilmViewport.addEventListener('scroll', updateStoryCreditsCompletion, { passive: true });
+
+    const resetStoryCreditsAudio = () => {
+        storyCreditsTracks.forEach(audio => {
+            audio.pause();
+            audio.currentTime = 0;
+        });
+        storyCreditsAudioIndex = -1;
+        storyCreditsAudioFinished = false;
+        storyCreditsFilmAudioStatus.hidden = true;
+        storyCreditsFilmAudioStatus.textContent = '';
+        storyCreditsFilm.classList.remove('is-rolling');
     };
 
     document.getElementById('storyCreditsPlay').addEventListener('click', () => {
-        window.clearTimeout(storyCreditsEndingTimeout);
-        if (storyCreditsTrackingFrame !== null) {
-            window.cancelAnimationFrame(storyCreditsTrackingFrame);
-            storyCreditsTrackingFrame = null;
+        if (storyCreditsFilm.open) return;
+        if (storyCreditsPremiereTimer !== null) {
+            window.clearTimeout(storyCreditsPremiereTimer);
+            storyCreditsPremiereTimer = null;
         }
+        resetStoryCreditsAudio();
         storyCreditsPaused = false;
-        storyCreditsFilmPause.hidden = false;
+        storyCreditsRollFinished = false;
+        storyCreditsFilmPause.hidden = true;
         storyCreditsFilmPause.textContent = 'Pausar créditos ⏸';
         storyCreditsFilmPause.setAttribute('aria-pressed', 'false');
         storyCreditsFilmRoll.hidden = false;
@@ -175,9 +283,24 @@
         storyCreditsFilmRoll.classList.remove('is-rolling');
         void storyCreditsFilm.offsetWidth;
         storyCreditsFilm.showModal();
+        storyCreditsFilm.focus({ preventScroll: true });
+        storyCreditsFilmViewport.scrollTop = 0;
+        storyCreditsFilm.classList.add('is-premiering');
         document.documentElement.classList.add('story-credits-film-open');
-        storyCreditsFilmRoll.classList.add('is-rolling');
-        storyCreditsTrackingFrame = window.requestAnimationFrame(trackStoryCreditsFinalPhrase);
+        const trackDurationsPromise = Promise.all(storyCreditsTracks.map(getStoryCreditsTrackDuration));
+        storyCreditsPremiereTimer = window.setTimeout(() => {
+            storyCreditsPremiereTimer = null;
+            if (!storyCreditsFilm.open) return;
+            storyCreditsFilm.classList.remove('is-premiering');
+            storyCreditsFilm.classList.add('is-premiere-transitioning');
+            storyCreditsPremiereTimer = window.setTimeout(() => {
+                storyCreditsPremiereTimer = null;
+                if (!storyCreditsFilm.open) return;
+                storyCreditsFilm.classList.remove('is-premiere-transitioning');
+                storyCreditsFilmPause.hidden = false;
+                void startStoryCreditsRoll(trackDurationsPromise);
+            }, storyCreditsReduceMotion ? 100 : 1400);
+        }, storyCreditsReduceMotion ? 100 : 5200);
     });
     storyCreditsFilmPause.addEventListener('click', () => {
         storyCreditsPaused = !storyCreditsPaused;
@@ -185,11 +308,11 @@
         storyCreditsFilm.classList.toggle('is-paused', storyCreditsPaused);
         storyCreditsFilmPause.textContent = storyCreditsPaused ? 'Reanudar créditos ▶' : 'Pausar créditos ⏸';
         storyCreditsFilmPause.setAttribute('aria-pressed', String(storyCreditsPaused));
-        if (storyCreditsPaused && storyCreditsTrackingFrame !== null) {
-            window.cancelAnimationFrame(storyCreditsTrackingFrame);
-            storyCreditsTrackingFrame = null;
-        } else if (!storyCreditsPaused && storyCreditsFilmRoll.classList.contains('is-rolling')) {
-            storyCreditsTrackingFrame = window.requestAnimationFrame(trackStoryCreditsFinalPhrase);
+        const currentAudio = storyCreditsTracks[storyCreditsAudioIndex];
+        if (storyCreditsPaused) {
+            if (currentAudio) currentAudio.pause();
+        } else if (currentAudio && !storyCreditsAudioFinished) {
+            playStoryCreditsTrack(storyCreditsAudioIndex);
         }
     });
     storyCreditsFilmFade.addEventListener('animationend', event => {
@@ -197,13 +320,14 @@
         window.location.href = 'index.html?capitulos=1';
     });
     storyCreditsFilm.addEventListener('close', () => {
-        window.clearTimeout(storyCreditsEndingTimeout);
-        storyCreditsEndingTimeout = null;
-        if (storyCreditsTrackingFrame !== null) {
-            window.cancelAnimationFrame(storyCreditsTrackingFrame);
-            storyCreditsTrackingFrame = null;
+        if (storyCreditsPremiereTimer !== null) {
+            window.clearTimeout(storyCreditsPremiereTimer);
+            storyCreditsPremiereTimer = null;
         }
+        storyCreditsPaused = true;
+        resetStoryCreditsAudio();
         storyCreditsPaused = false;
+        storyCreditsFilm.classList.remove('is-premiering');
         storyCreditsFilmPause.hidden = false;
         storyCreditsFilmPause.textContent = 'Pausar créditos ⏸';
         storyCreditsFilmPause.setAttribute('aria-pressed', 'false');
@@ -211,14 +335,8 @@
         storyCreditsFilm.classList.remove('is-paused');
         document.documentElement.classList.remove('story-credits-film-open');
     });
-    storyCreditsFilmClose.addEventListener('click', () => {
-        storyCreditsFilm.close();
-    });
-    storyCreditsFilm.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-            event.preventDefault();
-            storyCreditsFilm.close();
-        }
+    storyCreditsFilm.addEventListener('cancel', event => {
+        event.preventDefault();
     });
 
     const storyStartDate = new Date('2026-08-21T00:00:00');

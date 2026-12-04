@@ -34,6 +34,9 @@
     const chapterAudio = document.getElementById('chapterSelectionAudio');
     const relationshipStartDate = new Date(2026, 7, 21);
     const wrappedUnlockDate = new Date(2026, 11, 31);
+    const localHosts = new Set(['localhost', '127.0.0.1', '::1']);
+    const isLocalPreview = new URLSearchParams(window.location.search).get('preview') === '1'
+        && localHosts.has(window.location.hostname);
     const slideDuration = 8000;
     const counterDuration = 1400;
     const longPressThreshold = 500;
@@ -72,7 +75,7 @@
     }
 
     function isWrappedUnlocked(now = new Date()) {
-        return normalizeLocalDate(now) >= wrappedUnlockDate;
+        return isLocalPreview || normalizeLocalDate(now) >= wrappedUnlockDate;
     }
 
     function updateLaunchAvailability() {

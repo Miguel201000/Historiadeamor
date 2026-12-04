@@ -271,7 +271,13 @@
             chapterNav.hidden = true;
             storyWelcomeScreen.hidden = true;
             splashScreen.classList.remove('is-leaving');
+            splashScreen.classList.add('is-arriving');
             splashScreen.hidden = false;
+            splashScreen.addEventListener('animationend', event => {
+                if (event.target === splashScreen && event.animationName === 'chapter-selection-arrive') {
+                    splashScreen.classList.remove('is-arriving');
+                }
+            });
             hasEnteredChapterSelection = true;
             splashScreen.querySelector('.chapter-choice').focus();
             startChapterSelectionAudio();
