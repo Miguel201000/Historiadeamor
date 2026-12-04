@@ -7513,6 +7513,34 @@
             outline: 2px solid #fff1bd;
             outline-offset: 3px;
         }
+        .chapter-four-cinematic-return-link {
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+            margin: 0.4rem auto 0;
+            padding: 0.65rem 1rem;
+            border: 1px solid rgba(255, 232, 170, 0.72);
+            border-radius: 999px;
+            background: linear-gradient(110deg, rgba(13, 61, 43, 0.96), rgba(31, 76, 51, 0.96));
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.14);
+            color: #fff8e6;
+            font: 700 0.78rem 'Montserrat', sans-serif;
+            text-align: center;
+            text-decoration: none;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+        .chapter-four-cinematic-return-link:hover {
+            transform: translateY(-2px);
+            border-color: #fff1bd;
+            background: linear-gradient(110deg, #1a7047, #32683f);
+        }
+        .chapter-four-cinematic-return-link:focus-visible {
+            outline: 2px solid #fff1bd;
+            outline-offset: 3px;
+        }
         @keyframes chapter-four-pine-glow {
             0%, 100% { filter: drop-shadow(0 0 12px rgba(27, 85, 57, 0.34)); }
             50% { filter: drop-shadow(0 0 24px rgba(93, 164, 103, 0.52)); }
