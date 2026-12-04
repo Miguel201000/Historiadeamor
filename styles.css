@@ -10605,3 +10605,22 @@
             .wrapped-final-close,
             .wrapped-small-thing { transition: none; }
         }
+
+        @media (max-width: 700px) {
+            .wrapped-experience,
+            .wrapped-experience *,
+            .wrapped-experience::before,
+            .wrapped-experience::after,
+            .wrapped-experience *::before,
+            .wrapped-experience *::after {
+                filter: none !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                will-change: auto !important;
+            }
+            .wrapped-experience.is-opening { animation: wrapped-mobile-open 0.4s ease both; }
+            @keyframes wrapped-mobile-open {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+        }
