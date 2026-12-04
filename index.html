@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
-    <link rel="stylesheet" href="styles.css?v=20261204-mobile-welcome-v1">
+    <link rel="stylesheet" href="styles.css?v=20261204-wrapped-cinematic-v3">
 </head>
 <body>
 
@@ -131,8 +131,18 @@
                 <p class="wrapped-year-kicker">UNA RECOMENDACIÓN ANTES DE EMPEZAR</p>
                 <h2 id="wrappedConnectionTitle">Prepara tu mejor conexión</h2>
                 <p>Para disfrutar las canciones sin interrupciones, te recomiendo una buena conexión a internet; preferiblemente, Wi-Fi. Con una conexión lenta, la música podría tardar más en iniciar.</p>
+                <div class="wrapped-soundtrack-preload" aria-label="Preparación de las canciones">
+                    <div class="wrapped-soundtrack-preload-heading">
+                        <span class="wrapped-soundtrack-preload-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                        <strong id="wrappedSoundtrackPreloadCount">Preparando 0 de 12 canciones</strong>
+                    </div>
+                    <div class="wrapped-soundtrack-preload-bar" id="wrappedSoundtrackPreloadProgress" role="progressbar" aria-label="Canciones preparadas" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-valuetext="0 de 12 canciones preparadas">
+                        <span id="wrappedSoundtrackPreloadProgressFill"></span>
+                    </div>
+                    <p class="wrapped-soundtrack-preload-message" id="wrappedSoundtrackPreloadMessage" aria-live="polite">Revisamos la información de cada canción para que empiece más rápido. Puedes entrar ahora y la preparación continuará mientras ves la introducción.</p>
+                </div>
                 <div class="wrapped-connection-actions">
-                    <button class="wrapped-connection-continue" id="wrappedConnectionContinue" type="button">Entrar al Wrapped <span aria-hidden="true">→</span></button>
+                    <button class="wrapped-connection-continue" id="wrappedConnectionContinue" type="button"><span id="wrappedConnectionContinueLabel">Entrar sin esperar</span><span aria-hidden="true">→</span></button>
                     <button class="wrapped-connection-cancel" id="wrappedConnectionCancel" type="button">Ahora no</button>
                 </div>
             </section>
@@ -941,6 +951,6 @@
     </main>
 
     <script src="script.js?v=20261203-selection-transition-v2" defer></script>
-    <script src="wrapped.js?v=20261204-wrapped-soundtrack-v7" defer></script>
+    <script src="wrapped.js?v=20261204-wrapped-soundtrack-v9" defer></script>
 </body>
 </html>

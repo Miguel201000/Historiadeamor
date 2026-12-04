@@ -3,7 +3,12 @@
     const experience = document.getElementById('wrappedExperience');
     const yearIntro = document.getElementById('wrappedYearIntro');
     const connectionContinue = document.getElementById('wrappedConnectionContinue');
+    const connectionContinueLabel = document.getElementById('wrappedConnectionContinueLabel');
     const connectionCancel = document.getElementById('wrappedConnectionCancel');
+    const soundtrackPreloadCount = document.getElementById('wrappedSoundtrackPreloadCount');
+    const soundtrackPreloadProgress = document.getElementById('wrappedSoundtrackPreloadProgress');
+    const soundtrackPreloadProgressFill = document.getElementById('wrappedSoundtrackPreloadProgressFill');
+    const soundtrackPreloadMessage = document.getElementById('wrappedSoundtrackPreloadMessage');
     const voiceReveal = document.getElementById('wrappedVoiceReveal');
     const voiceIntro = document.getElementById('wrappedVoiceIntro');
     const voicePlayerStage = document.getElementById('wrappedVoicePlayerStage');
@@ -95,6 +100,8 @@
     let lastSelectedTrackIndex = -1;
     let soundtrackEnabled = true;
     let connectionNoticePending = false;
+    let soundtrackPreloadRun = null;
+    let soundtrackPreloadReady = false;
     const slideTrackAssignments = new Map();
     let trackStartHistory = loadTrackStartHistory();
     let finalRevealTimer = 0;
@@ -212,6 +219,126 @@
             soundtrackMetadataHandler = null;
         }
         soundtrackPendingSlideIndex = -1;
+    }
+
+    function updateSoundtrackPreload(run, currentTrackIndex = -1) {
+        const completed = run.loaded + run.failed;
+        const total = wrappedTrackFiles.length;
+        soundtrackPreloadCount.textContent = currentTrackIndex >= 0
+            ? `Preparando canción ${currentTrackIndex + 1} de ${total}`
+            : `Preparando ${run.loaded} de ${total} canciones`;
+        soundtrackPreloadProgress.setAttribute('aria-valuenow', String(completed));
+        soundtrackPreloadProgress.setAttribute('aria-valuetext', `${completed} de ${total} canciones revisadas`);
+        soundtrackPreloadProgressFill.style.width = `${(completed / total) * 100}%`;
+        connectionContinueLabel.textContent = completed === total && run.failed === 0
+            ? 'Entrar al Wrapped'
+            : 'Entrar sin esperar';
+
+        if (completed === total) {
+            soundtrackPreloadMessage.textContent = run.failed === 0
+                ? '¡La banda sonora está lista! Entrando al Wrapped…'
+                : `${run.loaded} de ${total} canciones quedaron preparadas; las demás se cargarán al reproducirlas.`;
+        } else {
+            soundtrackPreloadMessage.textContent = 'Revisamos la información de cada canción para que empiece más rápido. Puedes entrar ahora y la preparación continuará mientras ves la introducción.';
+        }
+    }
+
+    function preloadTrackMetadata(trackIndex, preloader, run) {
+        return new Promise(resolve => {
+            let settled = false;
+            const track = wrappedTrackFiles[trackIndex];
+            const finish = loaded => {
+                if (settled) return;
+                settled = true;
+                window.clearTimeout(timeoutId);
+                preloader.removeEventListener('loadedmetadata', onLoaded);
+                preloader.removeEventListener('error', onError);
+                run.cancelWaiters.delete(cancelWait);
+                if (loaded) {
+                    run.loaded += 1;
+                } else if (!run.cancelled) {
+                    run.failed += 1;
+                    console.warn(`No se pudo preparar la información de ${track.fileName}.`, preloader.error);
+                    preloader.pause();
+                    preloader.removeAttribute('src');
+                    preloader.load();
+                }
+                resolve();
+            };
+            const onLoaded = () => finish(Number.isFinite(preloader.duration) && preloader.duration > 0);
+            const onError = () => finish(false);
+            const cancelWait = () => finish(false);
+            const timeoutId = window.setTimeout(() => finish(false), 12000);
+
+            run.cancelWaiters.add(cancelWait);
+            preloader.addEventListener('loadedmetadata', onLoaded, { once: true });
+            preloader.addEventListener('error', onError, { once: true });
+            preloader.preload = 'metadata';
+            preloader.src = track.src;
+            preloader.load();
+        });
+    }
+
+    async function preloadWrappedSoundtrack(run) {
+        let nextTrackIndex = 0;
+        const preloaders = wrappedTrackFiles.map(() => new Audio());
+        run.preloaders = preloaders;
+
+        const workerCount = Math.min(2, wrappedTrackFiles.length);
+        await Promise.all(Array.from({ length: workerCount }, async () => {
+            while (!run.cancelled && nextTrackIndex < wrappedTrackFiles.length) {
+                const trackIndex = nextTrackIndex;
+                nextTrackIndex += 1;
+                updateSoundtrackPreload(run, trackIndex);
+                await preloadTrackMetadata(trackIndex, preloaders[trackIndex], run);
+                if (run.cancelled) return;
+                updateSoundtrackPreload(run);
+            }
+        }));
+
+        if (run.cancelled) return;
+        run.finished = true;
+        soundtrackPreloadReady = run.failed === 0;
+        updateSoundtrackPreload(run);
+        run.autoContinueTimer = window.setTimeout(() => {
+            run.autoContinueTimer = 0;
+            if (!experience.hidden && yearIntro.dataset.phase === 'connection') {
+                continueFromConnectionNotice();
+            }
+        }, run.failed === 0 ? 900 : 1500);
+    }
+
+    function startSoundtrackPreload() {
+        if (soundtrackPreloadReady) {
+            soundtrackPreloadCount.textContent = `Preparando ${wrappedTrackFiles.length} de ${wrappedTrackFiles.length} canciones`;
+            soundtrackPreloadProgress.setAttribute('aria-valuenow', String(wrappedTrackFiles.length));
+            soundtrackPreloadProgress.setAttribute('aria-valuetext', `${wrappedTrackFiles.length} de ${wrappedTrackFiles.length} canciones revisadas`);
+            soundtrackPreloadProgressFill.style.width = '100%';
+            soundtrackPreloadMessage.textContent = '¡La banda sonora está lista! Puedes entrar cuando quieras.';
+            connectionContinueLabel.textContent = 'Entrar al Wrapped';
+            return;
+        }
+
+        const run = { loaded: 0, failed: 0, cancelled: false, finished: false, autoContinueTimer: 0, cancelWaiters: new Set(), preloaders: [] };
+        soundtrackPreloadRun = run;
+        updateSoundtrackPreload(run);
+        void preloadWrappedSoundtrack(run);
+    }
+
+    function cancelSoundtrackPreload() {
+        const run = soundtrackPreloadRun;
+        if (!run || run.cancelled) return;
+        if (run.autoContinueTimer) window.clearTimeout(run.autoContinueTimer);
+        run.autoContinueTimer = 0;
+        if (run.finished) return;
+        run.cancelled = true;
+        run.cancelWaiters.forEach(cancelWait => cancelWait());
+        run.preloaders.forEach(preloader => {
+            preloader.pause();
+            preloader.removeAttribute('src');
+            preloader.load();
+        });
+        soundtrackPreloadRun = null;
     }
 
     function handleSoundtrackPlaybackError(error, track) {
@@ -579,6 +706,12 @@
 
     function continueFromConnectionNotice() {
         if (yearIntro.hidden || yearIntro.dataset.phase !== 'connection' || yearIntroExitTimer) return;
+        if (soundtrackPreloadRun && soundtrackPreloadRun.autoContinueTimer) {
+            window.clearTimeout(soundtrackPreloadRun.autoContinueTimer);
+            soundtrackPreloadRun.autoContinueTimer = 0;
+        }
+        connectionNoticePending = false;
+        scheduleSoundtrackForSlide(activeSlide);
         yearIntro.classList.add('is-phase-exiting');
         yearIntroExitTimer = window.setTimeout(() => {
             yearIntroExitTimer = 0;
@@ -626,6 +759,7 @@
         resetFinalReveal();
         clearOpenAnimation();
         hideVoiceReveal();
+        cancelSoundtrackPreload();
         resetSoundtrackRun();
         experience.hidden = true;
         experience.setAttribute('aria-hidden', 'true');
@@ -659,6 +793,7 @@
         void experience.offsetWidth;
         experience.classList.add('is-opening');
         playYearIntro();
+        startSoundtrackPreload();
         connectionContinue.focus();
     }
 
