@@ -4041,26 +4041,138 @@
             letter-spacing: 0.16em;
         }
         .story-credits-film-thanks {
-            width: min(90%, 760px);
+            display: grid;
+            justify-items: center;
+            gap: 0.65rem;
+            width: min(88%, 700px);
             margin: 5rem auto 0;
-            max-width: 760px;
-            color: #ffd5e4;
-            font: 600 clamp(1.65rem, 3.2vw, 2.3rem)/1.45 'Caveat', cursive;
+            padding: clamp(0.9rem, 2.4vw, 1.35rem);
+            border: 1px solid rgba(242, 214, 154, 0.4);
+            border-radius: 1.3rem;
+            background: radial-gradient(ellipse at 50% 0, rgba(114, 224, 161, 0.12), transparent 65%), rgba(7, 17, 15, 0.92);
+            color: #fff3da;
+            font-family: 'Montserrat', sans-serif;
             opacity: 1;
             text-align: center;
-            text-shadow: 0 0 22px rgba(255, 157, 198, 0.34);
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.36), inset 0 1px rgba(255, 255, 255, 0.08);
         }
-        .story-credits-film-thanks span {
-            display: inline-block;
+        .story-credits-brand-kicker {
+            margin: 0;
+            color: #f2d69a;
+            font-size: 0.55rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+        }
+        .story-credits-brand-logos {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        .story-credits-brand-logo {
+            display: grid;
+            min-width: 4.25rem;
+            justify-items: center;
+            gap: 0.3rem;
+            color: rgba(238, 238, 225, 0.84);
+        }
+        .story-credits-brand-logo img {
+            display: block;
+            width: clamp(52px, 6vw, 68px);
+            aspect-ratio: 1;
+            border: 1px solid rgba(255, 255, 255, 0.58);
+            border-radius: 0.8rem;
+            background: #fff;
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.25);
+            object-fit: contain;
+        }
+        .story-credits-brand-logo small {
+            font-size: 0.58rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+        }
+        .story-credits-brand-caption {
+            margin: -0.1rem 0 0;
+            color: rgba(232, 238, 224, 0.68);
+            font-size: 0.58rem;
+            letter-spacing: 0.04em;
+        }
+        .story-credits-tech-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.42rem;
+        }
+        .story-credits-tech-logo {
+            display: inline-flex;
+            min-width: 3.65rem;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.22rem;
+            padding: 0.38rem 0.48rem;
+            border: 1px solid rgba(225, 238, 222, 0.15);
+            border-radius: 0.65rem;
+            background: rgba(255, 255, 255, 0.045);
+        }
+        .story-credits-tech-logo b {
+            display: grid;
+            min-width: 1.5rem;
+            height: 1.5rem;
+            place-items: center;
+            color: #f2d69a;
+            font-size: 0.85rem;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+        }
+        .story-credits-tech-logo:nth-child(2) b { color: #a9e7ee; }
+        .story-credits-tech-logo:nth-child(3) b { color: #ffe28e; }
+        .story-credits-tech-logo:nth-child(4) b { color: #e7d4ff; }
+        .story-credits-tech-logo small {
+            color: rgba(238, 238, 225, 0.78);
+            font-size: 0.48rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+        .story-credits-copyright {
+            display: flex;
+            align-items: center;
+            gap: 0.34rem;
+            margin: 0.08rem 0 0;
+            color: rgba(250, 239, 218, 0.86);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+        .story-credits-copyright span {
+            color: #f2d69a;
+            font-size: 1.15rem;
+        }
+        .story-credits-rights {
+            max-width: 34rem;
+            margin: -0.35rem 0 0;
+            color: rgba(232, 238, 224, 0.62);
+            font-size: 0.5rem;
+            line-height: 1.5;
+        }
+        .story-credits-closing {
+            max-width: 42rem;
+            margin: 0.35rem 0 0;
+            padding-top: 0.65rem;
+            border-top: 1px solid rgba(242, 214, 154, 0.2);
+            color: #fff0d3;
+            font: 600 clamp(1rem, 1.8vw, 1.2rem)/1.45 'Caveat', cursive;
+        }
+        .story-credits-closing span {
             color: #ff9fc6;
-            animation: story-credits-heartbeat 1.8s ease-in-out infinite;
+            white-space: nowrap;
         }
         .story-credits-film.is-final-centered .story-credits-film-thanks {
             position: absolute;
             z-index: 2;
             top: 50%;
             left: 50%;
-            width: min(calc(100% - 3rem), 760px);
+            width: min(calc(100% - 3rem), 700px);
             margin: 0;
             transform: translate(-50%, -50%);
             animation: story-credits-thanks-glow 3.4s ease-in-out infinite alternate;
@@ -4130,8 +4242,8 @@
             to { filter: saturate(1.12) brightness(1.06); transform: translateY(-5px) scale(1.015); }
         }
         @keyframes story-credits-thanks-glow {
-            from { text-shadow: 0 0 12px rgba(255, 157, 198, 0.18); }
-            to { text-shadow: 0 0 28px rgba(255, 157, 198, 0.58); }
+            from { border-color: rgba(242, 214, 154, 0.32); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), 0 0 16px rgba(114, 224, 161, 0.08); }
+            to { border-color: rgba(242, 214, 154, 0.7); box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42), 0 0 34px rgba(114, 224, 161, 0.2); }
         }
         @keyframes story-credits-film-fade-dark {
             from { opacity: 0; }
@@ -4768,9 +4880,9 @@
             color: rgba(238, 232, 215, 0.82);
         }
         .story-credits-film-thanks {
-            width: min(86%, 700px);
-            color: #ffd7dc;
-            font-size: clamp(1.75rem, 3.5vw, 2.55rem);
+            width: min(94%, 700px);
+            border-color: rgba(242, 214, 154, 0.48);
+            background: radial-gradient(ellipse at 50% 0, rgba(114, 224, 161, 0.14), transparent 68%), rgba(7, 17, 15, 0.94);
         }
         .story-credits-film-fade {
             display: grid;

@@ -132,11 +132,13 @@
     const storyCreditsFilmFade = storyCreditsFilm.querySelector('.story-credits-film-fade');
     const storyCreditsReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const storyCreditsFallbackDuration = 299.816054;
+    const storyCreditsBrandingHoldDuration = 5000;
     let storyCreditsPaused = false;
     let storyCreditsAudioIndex = -1;
     let storyCreditsAudioFinished = false;
     let storyCreditsRollFinished = false;
     let storyCreditsPremiereTimer = null;
+    let storyCreditsBrandingHoldTimer = null;
 
     const finishStoryCreditsRoll = () => {
         if (!storyCreditsFilm.open || storyCreditsFilm.classList.contains('is-final-centered')) return;
@@ -147,7 +149,10 @@
         storyCreditsFilm.focus();
         storyCreditsFilm.append(storyCreditsFilmThanks);
         storyCreditsFilm.classList.add('is-final-centered');
-        storyCreditsFilm.classList.add('is-fading');
+        storyCreditsBrandingHoldTimer = window.setTimeout(() => {
+            storyCreditsBrandingHoldTimer = null;
+            if (storyCreditsFilm.open) storyCreditsFilm.classList.add('is-fading');
+        }, storyCreditsBrandingHoldDuration);
     };
     const updateStoryCreditsCompletion = () => {
         if (!storyCreditsFilm.open) return;
@@ -268,6 +273,10 @@
             window.clearTimeout(storyCreditsPremiereTimer);
             storyCreditsPremiereTimer = null;
         }
+        if (storyCreditsBrandingHoldTimer !== null) {
+            window.clearTimeout(storyCreditsBrandingHoldTimer);
+            storyCreditsBrandingHoldTimer = null;
+        }
         resetStoryCreditsAudio();
         storyCreditsPaused = false;
         storyCreditsRollFinished = false;
@@ -323,6 +332,10 @@
         if (storyCreditsPremiereTimer !== null) {
             window.clearTimeout(storyCreditsPremiereTimer);
             storyCreditsPremiereTimer = null;
+        }
+        if (storyCreditsBrandingHoldTimer !== null) {
+            window.clearTimeout(storyCreditsBrandingHoldTimer);
+            storyCreditsBrandingHoldTimer = null;
         }
         storyCreditsPaused = true;
         resetStoryCreditsAudio();
