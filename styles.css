@@ -6593,11 +6593,12 @@
         }
         .wrapped-experience.is-opening {
             transform-origin: var(--wrapped-origin-x, 50%) var(--wrapped-origin-y, 50%);
-            animation: wrapped-open-from-launch 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: wrapped-open-from-launch 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         @keyframes wrapped-open-from-launch {
-            from { opacity: 0; transform: scale(0); }
-            to { opacity: 1; transform: scale(1); }
+            0% { opacity: 0; transform: scale(1.045) translateY(12px); }
+            62% { opacity: 1; transform: scale(1.012) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
         }
         .wrapped-year-intro[hidden] { display: none; }
         .wrapped-year-intro {
@@ -6625,7 +6626,7 @@
             content: "";
             animation: wrapped-year-aura 8s linear infinite;
         }
-        .wrapped-year-intro.is-playing { animation: wrapped-year-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .wrapped-year-intro.is-playing { animation: wrapped-year-reveal 0.82s cubic-bezier(0.22, 1, 0.36, 1) both; }
         .wrapped-year-intro.is-phase-exiting [data-intro-stage] { animation: wrapped-intro-stage-out 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
         .wrapped-year-intro.is-exiting { animation: wrapped-year-exit 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; pointer-events: none; }
         .wrapped-intro-stage { position: relative; z-index: 1; display: none; width: min(100%, 850px); }
@@ -6750,6 +6751,7 @@
         .wrapped-year-kicker { opacity: 0; }
         .wrapped-year-digits { display: flex; gap: clamp(0.03em, 1vw, 0.13em); margin: 0; color: #fff; font: 900 clamp(6rem, 28vw, 15rem)/0.82 'Montserrat', sans-serif; letter-spacing: -0.11em; }
         .wrapped-year-digits span { display: inline-block; opacity: 0; transform: translateY(75px) scale(0.2) rotate(-16deg); text-shadow: 0 0 30px rgba(29, 185, 84, 0.38), 0 0 75px rgba(239, 64, 194, 0.24); }
+        .wrapped-year-intro[data-phase="year"] .wrapped-year-memory { animation: wrapped-year-memory-arrive 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both; }
         .wrapped-year-memory { position: relative; width: clamp(128px, 22vw, 166px); margin: -0.45rem 0 -0.2rem; padding: 5px 5px 23px; border: 1px solid rgba(255, 255, 255, 0.78); border-radius: 14px; background: linear-gradient(145deg, #fffdf5, #e8ddc8); box-shadow: 0 17px 45px rgba(0, 0, 0, 0.35), 0 0 32px rgba(255, 209, 102, 0.15); transform: rotate(-4deg); }
         .wrapped-year-memory img { display: block; width: 100%; height: clamp(62px, 9vh, 78px); border-radius: 9px; object-fit: cover; }
         .wrapped-year-memory figcaption { position: absolute; right: 0.25rem; bottom: 0.35rem; left: 0.25rem; color: #4a3b2d; font-size: 0.47rem; font-weight: 900; letter-spacing: 0.13em; text-align: center; }
@@ -6809,7 +6811,16 @@
         .wrapped-year-intro[data-phase="wrapped"] .wrapped-word-badges span:nth-child(2) { animation-delay: 0.9s; }
         .wrapped-year-intro[data-phase="wrapped"] .wrapped-word-badges span:nth-child(3) { animation-delay: 1.05s; }
         .wrapped-year-intro[data-phase="wrapped"] .wrapped-word-signoff { animation: wrapped-year-copy-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both; }
-        @keyframes wrapped-year-reveal { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes wrapped-year-reveal {
+            0% { opacity: 0; transform: scale(0.985) translateY(8px); }
+            68% { opacity: 1; transform: scale(1.008) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes wrapped-year-memory-arrive {
+            0% { opacity: 0; transform: translateY(18px) rotate(-10deg) scale(0.82); }
+            72% { opacity: 1; transform: translateY(-4px) rotate(1deg) scale(1.04); }
+            100% { opacity: 1; transform: translateY(0) rotate(-4deg) scale(1); }
+        }
         @keyframes wrapped-year-exit { to { opacity: 0; transform: scale(1.08); filter: blur(8px); } }
         @keyframes wrapped-intro-stage-in { from { opacity: 0; transform: translateY(26px) scale(0.94); filter: blur(8px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
         @keyframes wrapped-intro-stage-out { to { opacity: 0; transform: translateY(-22px) scale(1.05); filter: blur(8px); } }
@@ -10389,6 +10400,25 @@
         .wrapped-voice-reveal.is-opening { animation: wrapped-overlay-arrive 0.82s var(--wrapped-ease) both; }
         .wrapped-final-reveal.is-phase-exiting .wrapped-final-stage:not([hidden]) { animation: wrapped-overlay-leave 0.42s var(--wrapped-ease) both; }
         .wrapped-final-reveal.is-exiting { animation: wrapped-overlay-dismiss 0.55s var(--wrapped-ease) both; }
+        .wrapped-voice-reveal.is-opening .wrapped-voice-reveal-intro,
+        .wrapped-voice-reveal-player:not([hidden]) { animation: wrapped-voice-stage-arrive 0.76s var(--wrapped-ease) both; }
+        .wrapped-final-stage:not([hidden]) .wrapped-final-memories figure {
+            --wrapped-memory-angle: -5deg;
+            --wrapped-memory-lift: 0px;
+            animation: wrapped-final-memory-arrive 0.76s var(--wrapped-ease) 0.12s both;
+        }
+        .wrapped-final-stage:not([hidden]) .wrapped-final-memories figure:nth-child(2) {
+            --wrapped-memory-angle: 2deg;
+            --wrapped-memory-lift: -7px;
+            animation-delay: 0.24s;
+        }
+        .wrapped-final-stage:not([hidden]) .wrapped-final-memories figure:nth-child(3) {
+            --wrapped-memory-angle: 5deg;
+            animation-delay: 0.36s;
+        }
+        .wrapped-voice-reveal.is-playing .wrapped-voice-card { animation: wrapped-voice-card-breathe 2.8s ease-in-out infinite alternate; }
+        .wrapped-voice-reveal.is-playing .wrapped-voice-portrait img { animation: wrapped-voice-photo-pulse 2.8s ease-in-out infinite alternate; }
+        .wrapped-slide.is-active .wrapped-song-disc { animation: wrapped-vinyl-turn 9s linear infinite; }
         .wrapped-final-close {
             border-color: rgba(230, 234, 211, 0.3);
             background: rgba(12, 21, 17, 0.68);
@@ -10450,8 +10480,9 @@
         .wrapped-footer { padding-top: 0.4rem; }
 
         @keyframes wrapped-premium-arrive {
-            from { opacity: 0; filter: blur(9px); transform: translate3d(0, 22px, 0) scale(0.97); }
-            to { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) scale(1); }
+            0% { opacity: 0; filter: blur(9px); transform: translate3d(0, 26px, 0) scale(0.94); }
+            72% { opacity: 1; filter: blur(0); transform: translate3d(0, -4px, 0) scale(1.02); }
+            100% { opacity: 1; filter: none; transform: translate3d(0, 0, 0) scale(1); }
         }
         @keyframes wrapped-title-arrive {
             0% { opacity: 0; filter: blur(13px); transform: perspective(900px) translate3d(0, 34px, 0) rotateX(-14deg) scale(0.9); }
@@ -10459,20 +10490,29 @@
             100% { opacity: 1; filter: none; transform: perspective(900px) translate3d(0, 0, 0) rotateX(0) scale(1); }
         }
         @keyframes wrapped-slide-arrive {
-            from { opacity: 0; filter: blur(10px); transform: translate3d(0, 24px, 0) scale(0.98); }
-            to { opacity: 1; filter: none; transform: translate3d(0, 0, 0) scale(1); }
+            0% { opacity: 0; filter: blur(10px); transform: translate3d(0, 20px, 0) scale(0.975); }
+            68% { opacity: 1; filter: blur(0); transform: translate3d(0, -3px, 0) scale(1.012); }
+            100% { opacity: 1; filter: none; transform: translate3d(0, 0, 0) scale(1); }
         }
         @keyframes wrapped-cover-arrive {
             0% { opacity: 0; filter: blur(10px); transform: translate3d(0, 32px, 0) rotate(-11deg) scale(0.76); }
             72% { opacity: 1; filter: blur(0); transform: translate3d(0, -4px, 0) rotate(2deg) scale(1.04); }
             100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-3deg) scale(1); }
         }
-        @keyframes wrapped-overlay-arrive { from { opacity: 0; filter: blur(14px); transform: scale(1.045); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
+        @keyframes wrapped-overlay-arrive { 0% { opacity: 0; filter: blur(14px); transform: scale(1.035) translateY(10px); } 68% { opacity: 1; filter: blur(0); transform: scale(0.995) translateY(-2px); } 100% { opacity: 1; filter: none; transform: scale(1) translateY(0); } }
         @keyframes wrapped-overlay-leave { to { opacity: 0; filter: blur(10px); transform: translate3d(0, -18px, 0) scale(0.98); } }
         @keyframes wrapped-overlay-dismiss { to { opacity: 0; filter: blur(8px); transform: scale(0.985); } }
         @keyframes wrapped-vinyl-turn { to { transform: rotate(360deg); } }
         @keyframes wrapped-audio-bars { to { transform: scaleY(0.55); } }
         @keyframes wrapped-intro-note { 50% { transform: translateY(-4px) scale(1.045); box-shadow: 0 0 0 13px rgba(114, 224, 161, 0.025), 0 0 56px rgba(114, 224, 161, 0.2); } }
+        @keyframes wrapped-voice-stage-arrive { 0% { opacity: 0; transform: translateY(18px) scale(0.96); } 72% { opacity: 1; transform: translateY(-3px) scale(1.015); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes wrapped-final-memory-arrive {
+            0% { opacity: 0; transform: translateY(20px) rotate(calc(var(--wrapped-memory-angle) - 8deg)) scale(0.84); }
+            72% { opacity: 1; transform: translateY(calc(var(--wrapped-memory-lift) - 3px)) rotate(calc(var(--wrapped-memory-angle) + 2deg)) scale(1.045); }
+            100% { opacity: 1; transform: translateY(var(--wrapped-memory-lift)) rotate(var(--wrapped-memory-angle)) scale(1); }
+        }
+        @keyframes wrapped-voice-card-breathe { to { transform: scale(1.012); border-color: rgba(242, 214, 154, 0.4); } }
+        @keyframes wrapped-voice-photo-pulse { to { transform: scale(1.035); box-shadow: 0 10px 38px rgba(0, 0, 0, 0.32), 0 0 34px rgba(114, 224, 161, 0.28); } }
 
         @media (min-width: 900px) and (min-height: 700px) {
             .wrapped-slide.wrapped-cover.is-active {
@@ -10594,6 +10634,7 @@
             .wrapped-slide.is-active .wrapped-photo-wall,
             .wrapped-slide.is-active .wrapped-mood-choices,
             .wrapped-song-disc,
+            .wrapped-year-memory,
             .wrapped-year-intro::before,
             .wrapped-year-intro::after,
             .wrapped-year-orbit,
@@ -10606,7 +10647,12 @@
             .wrapped-final-year-orbit > i,
             .wrapped-final-year-equalizer i,
             .wrapped-final-equalizer i,
+            .wrapped-final-stage:not([hidden]) .wrapped-final-memories figure,
             .wrapped-voice-reveal.is-playing .wrapped-voice-wave i,
+            .wrapped-voice-reveal.is-playing .wrapped-voice-card,
+            .wrapped-voice-reveal.is-playing .wrapped-voice-portrait img,
+            .wrapped-voice-reveal.is-opening .wrapped-voice-reveal-intro,
+            .wrapped-voice-reveal-player:not([hidden]),
             .wrapped-connection-icon,
             .wrapped-soundtrack-preload-equalizer i,
             .wrapped-launch::before,
@@ -10650,7 +10696,7 @@
             }
             .wrapped-experience .wrapped-enter { will-change: transform, opacity; }
             .wrapped-experience.is-opening {
-                animation: wrapped-mobile-overlay-in 0.5s ease-out both !important;
+                animation: wrapped-mobile-launch 0.82s cubic-bezier(0.22, 1, 0.36, 1) both !important;
             }
             .wrapped-slide.is-active .wrapped-enter:not(.wrapped-cover-art) {
                 animation-name: wrapped-mobile-enter !important;
@@ -10661,9 +10707,11 @@
                 animation-name: wrapped-mobile-title !important;
                 animation-duration: 0.65s !important;
             }
-            .wrapped-slide.is-active.wrapped-transition-forward,
+            .wrapped-slide.is-active.wrapped-transition-forward {
+                animation: wrapped-mobile-slide-forward 0.62s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+            }
             .wrapped-slide.is-active.wrapped-transition-backward {
-                animation: wrapped-mobile-slide 0.48s ease-out both !important;
+                animation: wrapped-mobile-slide-backward 0.62s cubic-bezier(0.22, 1, 0.36, 1) both !important;
             }
             .wrapped-slide.is-active .wrapped-cover-art {
                 animation: wrapped-mobile-cover 0.62s ease-out 0.12s both, wrapped-cover-float 5s ease-in-out 0.8s infinite alternate !important;
@@ -10695,31 +10743,46 @@
                 filter: none !important;
             }
         }
+        @keyframes wrapped-mobile-launch {
+            0% { opacity: 0; transform: scale(1.045) translateY(12px); }
+            62% { opacity: 1; transform: scale(1.012) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
         @keyframes wrapped-mobile-enter {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
+            0% { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.94); }
+            72% { opacity: 1; transform: translate3d(0, -3px, 0) scale(1.018); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
         @keyframes wrapped-mobile-title {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
+            0% { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.91); }
+            70% { opacity: 1; transform: translate3d(0, -4px, 0) scale(1.025); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
-        @keyframes wrapped-mobile-slide {
-            from { opacity: 0.72; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes wrapped-mobile-slide-forward {
+            0% { opacity: 0; transform: translate3d(7%, 8px, 0) scale(0.975); }
+            68% { opacity: 1; transform: translate3d(-1%, -2px, 0) scale(1.008); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        @keyframes wrapped-mobile-slide-backward {
+            0% { opacity: 0; transform: translate3d(-7%, 8px, 0) scale(0.975); }
+            68% { opacity: 1; transform: translate3d(1%, -2px, 0) scale(1.008); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
         @keyframes wrapped-mobile-cover {
-            from { opacity: 0; transform: translateY(14px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            0% { opacity: 0; transform: translate3d(0, 24px, 0) rotate(-8deg) scale(0.82); }
+            72% { opacity: 1; transform: translate3d(0, -4px, 0) rotate(2deg) scale(1.045); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-3deg) scale(1); }
         }
         @keyframes wrapped-mobile-overlay-in {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+            0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.985); }
+            68% { opacity: 1; transform: translate3d(0, -2px, 0) scale(1.008); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
         @keyframes wrapped-mobile-overlay-out {
-            to { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 0; transform: translate3d(0, -10px, 0) scale(1.015); }
         }
         @keyframes wrapped-mobile-exit {
-            to { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.985); }
         }
         @media (max-width: 700px) and (prefers-reduced-motion: reduce) {
             .wrapped-experience,
@@ -10730,5 +10793,27 @@
             .wrapped-experience *::after {
                 animation: none !important;
                 transition: none !important;
+            }
+            .wrapped-experience.is-opening,
+            .wrapped-experience .wrapped-slide.is-active .wrapped-enter:not(.wrapped-cover-art),
+            .wrapped-experience .wrapped-slide.is-active .wrapped-title.wrapped-enter,
+            .wrapped-experience .wrapped-slide.is-active .wrapped-heading.wrapped-enter,
+            .wrapped-experience .wrapped-slide.is-active.wrapped-transition-forward,
+            .wrapped-experience .wrapped-slide.is-active.wrapped-transition-backward,
+            .wrapped-experience .wrapped-slide.is-active .wrapped-cover-art,
+            .wrapped-experience .wrapped-year-intro.is-playing,
+            .wrapped-experience .wrapped-final-reveal.is-playing,
+            .wrapped-experience .wrapped-voice-reveal.is-opening,
+            .wrapped-experience .wrapped-year-intro.is-exiting,
+            .wrapped-experience .wrapped-final-reveal.is-exiting,
+            .wrapped-experience .wrapped-year-intro.is-phase-exiting [data-intro-stage],
+            .wrapped-experience .wrapped-final-reveal.is-phase-exiting .wrapped-final-stage:not([hidden]),
+            .wrapped-experience .wrapped-summary-content.is-revealed,
+            .wrapped-experience .wrapped-final-stage:not([hidden]),
+            .wrapped-experience .wrapped-year-intro [data-intro-stage] {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1;
+                transform: none;
             }
         }

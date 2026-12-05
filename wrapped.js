@@ -83,7 +83,7 @@
     const yearIntroExitDuration = reducedMotion ? 250 : 650;
     const voiceIntroDuration = reducedMotion ? 1800 : 3600;
     const soundtrackVolume = 1;
-    const soundtrackVoiceVolume = 0.14;
+    const soundtrackVoiceVolume = 0.1;
     const finalRevealPhases = ['year', 'farewell', 'save'];
     const finalRevealPhaseDurations = { year: 6000, farewell: 8000, save: 6500 };
     const finalRevealTransitionDuration = reducedMotion ? 150 : 450;
