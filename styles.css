@@ -10636,6 +10636,90 @@
 
         @media (max-width: 700px) {
             .wrapped-experience,
+            .wrapped-experience::before,
+            .wrapped-experience::after,
+            .wrapped-experience *::before,
+            .wrapped-experience *::after,
+            .wrapped-experience * {
+                filter: none !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+            .wrapped-experience .wrapped-enter { will-change: transform, opacity; }
+            .wrapped-experience.is-opening {
+                animation: wrapped-mobile-overlay-in 0.5s ease-out both !important;
+            }
+            .wrapped-slide.is-active .wrapped-enter:not(.wrapped-cover-art) {
+                animation-name: wrapped-mobile-enter !important;
+                animation-duration: 0.55s !important;
+            }
+            .wrapped-slide.is-active .wrapped-title.wrapped-enter,
+            .wrapped-slide.is-active .wrapped-heading.wrapped-enter {
+                animation-name: wrapped-mobile-title !important;
+                animation-duration: 0.65s !important;
+            }
+            .wrapped-slide.is-active.wrapped-transition-forward,
+            .wrapped-slide.is-active.wrapped-transition-backward {
+                animation: wrapped-mobile-slide 0.48s ease-out both !important;
+            }
+            .wrapped-slide.is-active .wrapped-cover-art {
+                animation: wrapped-mobile-cover 0.62s ease-out 0.12s both, wrapped-cover-float 5s ease-in-out 0.8s infinite alternate !important;
+            }
+            .wrapped-year-intro.is-playing,
+            .wrapped-final-reveal.is-playing,
+            .wrapped-voice-reveal.is-opening {
+                animation: wrapped-mobile-overlay-in 0.5s ease-out both !important;
+            }
+            .wrapped-year-intro.is-exiting,
+            .wrapped-final-reveal.is-exiting {
+                animation: wrapped-mobile-overlay-out 0.38s ease-in both !important;
+            }
+            .wrapped-year-intro.is-phase-exiting [data-intro-stage],
+            .wrapped-final-reveal.is-phase-exiting .wrapped-final-stage:not([hidden]) {
+                animation: wrapped-mobile-exit 0.3s ease-in both !important;
+            }
+            .wrapped-summary-content.is-revealed,
+            .wrapped-final-stage:not([hidden]) {
+                animation: wrapped-mobile-enter 0.55s ease-out both !important;
+            }
+            .wrapped-year-intro [data-intro-stage],
+            .wrapped-year-digits span,
+            .wrapped-message-copy > *,
+            .wrapped-word-title span,
+            .wrapped-word-badges span {
+                animation-name: wrapped-mobile-enter !important;
+                animation-duration: 0.55s !important;
+                filter: none !important;
+            }
+        }
+        @keyframes wrapped-mobile-enter {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes wrapped-mobile-title {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes wrapped-mobile-slide {
+            from { opacity: 0.72; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes wrapped-mobile-cover {
+            from { opacity: 0; transform: translateY(14px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes wrapped-mobile-overlay-in {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes wrapped-mobile-overlay-out {
+            to { opacity: 0; transform: translateY(-6px); }
+        }
+        @keyframes wrapped-mobile-exit {
+            to { opacity: 0; transform: translateY(-10px); }
+        }
+        @media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+            .wrapped-experience,
             .wrapped-experience *,
             .wrapped-experience::before,
             .wrapped-experience::after,
@@ -10643,25 +10727,5 @@
             .wrapped-experience *::after {
                 animation: none !important;
                 transition: none !important;
-                filter: none !important;
-                backdrop-filter: none !important;
-                -webkit-backdrop-filter: none !important;
-                will-change: auto !important;
             }
-            .wrapped-experience .wrapped-enter,
-            .wrapped-year-kicker,
-            .wrapped-year-caption,
-            .wrapped-year-equalizer,
-            .wrapped-year-digits span,
-            .wrapped-message-kicker,
-            .wrapped-message-ornament,
-            .wrapped-message-copy > span,
-            .wrapped-message-copy > strong,
-            .wrapped-message-signoff,
-            .wrapped-word-kicker,
-            .wrapped-word-signoff,
-            .wrapped-word-title span,
-            .wrapped-word-badges span { opacity: 1 !important; }
-            .wrapped-year-digits span,
-            .wrapped-word-title span { transform: none !important; }
         }
